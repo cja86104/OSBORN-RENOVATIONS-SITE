@@ -1,0 +1,533 @@
+# OSBORN RENOVATIONS — MASTER WEBSITE BLUEPRINT
+
+**Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
+
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 authorized; foundation installation and validation blocked by registry access and supported Node runtime availability. No application is built, integrated, verified or deployed by this document.
+
+**Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
+
+**Workspace:** `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`
+
+## 00 · Read this first
+
+1. Read repository instructions, this complete blueprint and actual affected files before making a plan or editing. Confirm the currently authorized numbered phase.
+2. Work on exactly one phase at a time. Correct root causes, preserve accepted behavior, and do not move to the next phase without Chris's sign-off.
+3. No invented data, fake integrations, mock success paths, placeholder production sections, unauthorized packages, provider changes, Git mutations or deployments. No suppressing errors or downgrading functionality to pass a check.
+4. A planned path or capability in this document is NOT evidence that it exists. Inspect the real implementation. Where a contract, asset, business fact or dependency is unavailable, stop that affected work and report the precise blocker. Do not guess.
+5. Read changes back, run the actual lint, strict TypeScript, relevant regression tests and production build. Verify affected mobile flows, especially physical iPhone Safari. Re-read this blueprint, report exact paths, changes/deletions, commands and outcomes, limitations and out-of-scope findings, then stop for Chris.
+6. Chris controls scope, architecture, packages, model/provider selection, Git, merge, production credentials and deployment. Keep client data and private onboarding materials out of public repositories.
+7. Approved amendments must change the affected diagrams, phase acceptance gates, contracts and decisions together. An AI's phase report cannot redefine the product.
+8. In this document, **locked** means established by Chris or inherited from the approved project mandate; **proposed** means specified here for review before implementation; **blocked** means a required decision or dependency is unavailable. Production requirements are goals, not statements of completed work.
+
+## 01 · Product vision
+
+Osborn Renovations is a full-service construction company. Its public website must make a prospective customer understand the breadth of its work, see how a build comes together, discover real examples of workmanship and comfortably request a project estimate. It must also offer a clear path to a licensed customer portal when that service is commissioned.
+
+This is not a glossy brochure with interchangeable stock photography and generic service cards. It is an architectural experience with a beginning, middle and end: structure, workmanship, transformation and confidence.
+
+**Creative north star:** The Anatomy of a Build meets Osborn in the Making.
+
+- The Anatomy of a Build supplies the signature, navigable, real-time architectural experience.
+- Osborn in the Making supplies the editorial craft, documentary photography, human detail and genuine project transformations.
+- The Project Table concept is retired; do not turn the site into a conventional dossier/dashboard interface.
+- Design for award-level originality and craft; there is no promise of winning an award.
+- Make the website valuable to customers even if they never touch a 3D control.
+- The public website is Osborn's identity. Contractor OS is Allen Code Co.'s independently licensed, reusable product.
+
+### Success criteria
+
+- A first-time visitor can identify the company and its core services without interacting with the 3D scene.
+- The signature interaction teaches what the company builds; changing interaction state has a clear, relevant consequence.
+- Real, authorized project content substantiates craftsmanship. No invented reviews, project locations, awards, licenses, prices, completion counts or years in business.
+- A customer can request an estimate without an account, interact with the website on a phone and receive a truthful response.
+- Existing customers reach the correct secure portal without exposing app sessions, jobs or private records on the public site.
+- The site remains useful and independently deployable when Contractor OS is unavailable or its license ends.
+- Keyboard, touch, reduced-motion and GPU-unavailable users can navigate equivalent public information and conversion paths.
+- Acquisition-ready source, traceable decisions, reproducible builds, independent release and evidence-based validation.
+
+## 02 · Sources and design authority
+
+| Reference | Purpose | Authority |
+| --- | --- | --- |
+| Website Design Concepts conversation, 11 December 2026 | Selected merger of concepts 01 and 02; React/Vite, grey palette, separate license | User-approved direction |
+| The Anatomy of a Build.png | Architectural composition, exploded layers, navigation and service exploration | Visual concept reference, not production asset or factual copy |
+| Osborn Renovations: Built With Purpose.png | Monochrome editorial treatment, transformation and typography | Visual concept reference, not production asset or factual copy |
+| CONTRACTOR-OS-BLUEPRINT.md, 7 December 2026 | App architecture, isolated installations, CRM intake, portal, consent-based publishing, security | Authoritative for app scope; not evidence endpoints are implemented |
+| Restored Antique Bald Eagle Emblem.png | Candidate Osborn identity asset | Verify original rights, approved revision and web-ready treatment before publishing |
+
+The references are in Chris's saved files. Approved design images and business assets may be imported into this repository only with authorization and documented provenance. Do not screenshot or ship the concept mockups as the actual site. Build the interface and its interactions. Never use generated construction imagery to imply completed client work.
+
+## 03 · Locked and proposed decisions
+
+| Decision | Status | Rule |
+| --- | --- | --- |
+| Public site framework | Locked | React + Vite; do not replace with Next.js merely because Contractor OS uses it. |
+| Languages | Locked | Strict TypeScript, semantic HTML, CSS design tokens; use the approved toolchain once established. |
+| Product independence | Locked | Separate source, deployment, environment and lifecycle for public site and Contractor OS. No embedded app, app database access or permanent attachment. |
+| License | Locked | Allen Code Co. owns Contractor OS source and can license it to other companies. Osborn receives its configured installation and agreed license. Website integration does not transfer software ownership. |
+| Brand | Locked | Grey-toned design; retain the Osborn eagle identity. Exact approved logo, fonts and production photography required. |
+| Visual approach | Locked | Combine architectural exploration and human craftsmanship; reject generic template styling. |
+| 3D approach | Proposed | Genuine interactive geometry, rendered on demand; DOM-first content. No video standing in for the interactive building. Renderer, asset pipeline and package versions require Chris's approval. |
+| App integration | Locked boundary | Public intake, public consent-approved content and portal navigation through narrow, revocable, verified interfaces only. App's real implementation determines contracts. |
+| Public runtime | Locked architecture | React Router framework mode with Vite prerendering; independent Vercel static deployment, with narrowly scoped Node.js server functions when intake is commissioned. Never expose secrets in Vite client variables. Exact compatible dependency versions and production routing must be verified during Phase 1. |
+| Foundation toolchain | Locked selection | Node 24 LTS, npm, React, React DOM, Vite, React Router, strict TypeScript, ESLint, Vitest and Playwright. Exact versions require actual registry and compatibility verification. No authorization for machine-wide runtime changes. |
+| Intake continuity | Proposed | Independent durable intake path controlled by the website; optional delivery adapter to Contractor OS. Data storage, consent, retention and operational ownership must be approved before building. |
+| App jurisdiction | Locked boundary | Do not add Pennsylvania-specific behavior to reusable Contractor OS. Site publishes only verified local business disclosures, if supplied and approved, without prescribing app-specific compliance. |
+| AI | Locked boundary | No public AI chatbot, design generator or model changes in scope. Existing app model routing is untouched. |
+| Release | Locked | No Git or production deployment actions without Chris's explicit authorization. |
+
+## 04 · Experience architecture
+
+```mermaid
+flowchart TD
+    H["Home: Built with Purpose"] --> A["Anatomy of a Build"]
+    H --> W["In the Making: real craftsmanship"]
+    H --> S["Services"]
+    A --> S
+    S --> D["Service details"]
+    W --> P["Our Work"]
+    P --> C["Project stories"]
+    D --> E["Request an Estimate"]
+    C --> E
+    H --> B["About / How We Work"]
+    B --> E
+    H --> L["Client Portal entry"]
+    L --> X["Separate licensed installation, when enabled"]
+    E --> R["Public intake acceptance"]
+```
+
+### 04.1 · Global navigation
+
+Proposed primary navigation: **Services · Our Work · About · Client Portal · Request an Estimate**. Logo leads home. Services opens keyboard-accessible service navigation. Estimate remains a prominent but restrained action. On narrow screens use a real menu button with focus management, Escape dismissal, readable menu items and no horizontal spill.
+
+Portal entry is conditional on confirmed availability. No login modal, iframe, pretend portal or auth duplication. When no portal is configured, remove its action and provide a real approved contact route for existing customers. Maintain a stable website entry route if external links use it.
+
+### 04.2 · Route and content specification (proposed)
+
+| Route | Purpose | Required content and real actions |
+| --- | --- | --- |
+| / | Signature experience and conversion | Brand, verified service promise, architectural exploration, workmanship narrative, service links, actual published work where available, estimate CTA |
+| /services | Service index | Verified trades grouped clearly, descriptive imagery and links |
+| /services/:slug | Specific service | Scope, work process, relevant verified visual evidence, FAQs if verified, contextual estimate CTA |
+| /work | Portfolio | Consent-approved real projects, accessible filters only when sufficient data; honest state when none approved |
+| /work/:slug | Project case study | Approved public story, scope, images, before/after where actual matching media exists, relevant service links; no address or private detail by default |
+| /about | Company and approach | Verified company identity, approved team/context, how projects progress, appropriate contact CTA |
+| /request-estimate | Public intake | Real validated inquiry workflow; contact details, service, project context and optional authorized attachments |
+| /client-portal | Existing customer wayfinding | Verified installation destination or a real contact alternative; no private data |
+| /privacy | Privacy disclosure | Approved description of actual collection, processing, retention, vendors and contact route |
+| /accessibility | Accessibility contact and information | Accurate scope and contact, no claim of conformance without evidence |
+| Not found | Recovery | Useful navigation and no broken action; correct HTTP status on hosting where supported |
+
+Do not publish routes for unapproved or nonexistent content. Unknown service/project slugs return a real not-found experience. Public URLs do not include app record IDs, email addresses, homeowner names, full addresses or invitation tokens.
+
+### 04.3 · Home: narrative in sequence
+
+| Chapter | Screen / interaction | Meaning and transition |
+| --- | --- | --- |
+| 01 — Built with Purpose | Bold editorial title and one clear estimate CTA alongside an architecturally lit building or verified construction imagery. Intro content renders without JavaScript-heavy assets. | Establish the company and promise immediately. |
+| 02 — Anatomy of a Build | The real-time model exposes selectable structural layers and highlights the active system. A labelled list and short contextual service description remain in the DOM. | Translate construction complexity into understandable expertise. |
+| 03 — Every Detail. Every Trade. | Transition from model material close-ups to actual site photography and details; restrained typographic rhythm. | Prove the work is done by people, not renderings. |
+| 04 — In the Making / Complete | Real before/after comparisons, project stories, and relevant service links where content is approved. | Show transformation with evidence. |
+| 05 — From first conversation to final detail | Concise, approved process explanation: discuss, assess, propose, build, close out; do not promise timelines or commitments beyond supplied terms. | Reduce uncertainty and guide the visitor toward inquiry. |
+| 06 — Let's build something | Clear estimate action and verified contact information, footer/legal navigation. | Make it simple to act without forcing exploration. |
+
+Creative copy is proposed pending approval. A visual rendering may demonstrate how a building system works, but must not be represented as a completed Osborn project.
+
+## 05 · Signature interaction — Anatomy of a Build
+
+### 05.1 · Interaction contract
+
+The model is a designed architectural specimen with actual depth and selectable systems, not a full technical drawing or engineering instruction. Its design proportions and layer order must be physically plausible and reviewed for accuracy. The visitor controls the experience; scrolling never traps them, unexpectedly changes page navigation or imposes a delay.
+
+Proposed layer sequence: Foundation → Framing → Envelope/roof → Interior systems → Finishes → Complete. Map layers only to verified Osborn services. Show optional service routes such as remodeling, additions, new construction and exterior upgrades only after confirmed by the company.
+
+- Resting state is an attractive complete building with quiet lighting.
+- Selecting a chapter, system, label or equivalent list item updates one shared interaction state, the camera target, relevant geometry and DOM copy together.
+- Give the active system emphasis via tone, silhouette, outline and label, not color alone.
+- Select or deselect a layer intentionally; present reversible, interruptible transitions; rapid input must not queue obsolete animations.
+- Exploded layers maintain meaningful alignment. Demonstrate connections with restrained callouts; never obscure the primary building or overlap labels.
+- Orbit/drag is optional. Preserve vertical page scrolling; use explicit interaction affordances and a reset view if orbit is enabled. Do not hijack touch pinch or browser zoom.
+- Camera transitions respect reduced motion. No motion tied to a forced hold or locked scroll.
+- Architectural visualization is educational content, not actual building specifications, engineering advice or an assurance of project suitability.
+- No automatic audio.
+
+```mermaid
+stateDiagram-v2
+    [*] --> ContentReady
+    ContentReady --> Loading3D: capability and visitor/context allow
+    Loading3D --> Complete: assets and context ready
+    Loading3D --> AccessibleView: fail / unsupported / opt out
+    Complete --> LayerSelected: select system
+    LayerSelected --> LayerSelected: select another system
+    LayerSelected --> Complete: reset
+    Complete --> AccessibleView: context loss / fallback
+    LayerSelected --> AccessibleView: context loss / fallback
+    AccessibleView --> Loading3D: explicit retry if supported
+    Complete --> [*]: route exit
+    LayerSelected --> [*]: route exit
+```
+
+Reduced motion does not prevent access to 3D if the user explicitly chooses it; by default it removes nonessential animation. A blocked or unavailable renderer must leave all text, service links and conversion paths intact.
+
+### 05.2 · Desktop and mobile
+
+Desktop uses a large composed canvas with a restrained editorial rail and synchronized text. Mobile prioritizes a useful case study/service story: readable heading and estimate action above demanding assets, contained visual stage, thumb-reachable layer controls, stacked content, no pinned viewport trapping or hover-only information. Keep touch actions separate from scroll zones. Respect safe-area insets and dynamic viewport changes in Safari. Provide a graphics-off content mode, whether user-selected or triggered by capability failure, without losing information.
+
+### 05.3 · Rendering discipline
+
+Renderer/loader, file formats and tooling are not yet approved. Phase 4 begins by comparing available rendering choices against real target-device capability, asset requirements, licensing and bundle budget. Use physically plausible materials, baked or inexpensive lighting where justified, optimized meshes and textures, device-aware resolution, compression if supported, lazy initialization and an explicit disposal lifecycle. Render only while active or changing; pause when hidden or offscreen; release resources on route exit. Handle context failure truthfully. No claim of WebGPU or WebGL compatibility until verified. Use a real still/diagram of the architectural model as a noninteractive alternative, not a looping movie. A still is valid fallback artwork, not a fake interactive model.
+
+## 06 · Visual design system
+
+### 06.1 · Palette
+
+| Token | Value | Intended use |
+| --- | --- | --- |
+| graphite | #191919 | Dark architectural surfaces and high-contrast headlines on light |
+| steel | #414347 | Supporting dark surfaces, fine rules |
+| osborn-grey | #818489 | Neutral midtones; decorative or large text only if measured contrast passes |
+| concrete | #C2C3C3 | Technical diagram surfaces and boundaries |
+| chalk | #F1F0ED | Warm neutral page fields and high-contrast type on dark |
+
+Define actual semantic tokens for background, foreground, muted text, border, focus, interactive, error and success. Verify contrast on rendered backgrounds; the named palette is not a blanket guarantee. Use clear textual state indicators and a visible keyboard focus ring. Any restrained accent requires approval rather than drifting into the app's navy-and-gold administration identity.
+
+### 06.2 · Typography, layout and imagery
+
+- Architectural editorial scale: large expressive display headlines, disciplined small labels, generous measured negative space; body copy readable at handheld widths. Choose font files with verified web license and approved weight subset; avoid render-blocking font stacks.
+- Desktop alignment uses a reusable editorial grid, variable section composition and a consistent vertical rhythm rather than repeating card rows. Mobile uses coherent reading order and compact spacing.
+- Photography: high-quality actual Osborn images, selective monochrome grading, truthful lighting, detail crops and matched framing for comparisons. Do not retouch facts or materially alter the completed work. Obtain documented permission and remove sensitive metadata, identifiers, faces or surroundings where needed.
+- The eagle is an identity mark, not visual clutter. Use a verified vector if available; do not invent an altered legal logo.
+- Motion is meaningful: layer selection, spatial transition, comparison reveal, focus/hover feedback. No continuous marquee, unnecessary particles, autoplay spectacle, artificial scrolling, distracting cursor or motion on every element.
+- Before/after control, when real matching assets exist: keyboard accessible slider plus labelled two-image comparison that doesn't rely exclusively on dragging. Preserve original aspect/meaning and identify before versus after. If no suitable pair exists, show an approved individual photo/story.
+
+### 06.3 · Accessibility and responsive requirements
+
+Target WCAG 2.2 AA for applicable web content. Semantic landmarks, logical headings, skip navigation, keyboard focus, meaningful links, descriptive labels, useful alternative text, validation feedback, no inaccessible canvas-only text, no color-only state. Support reduced motion, zoom/reflow, browser font sizing and high-contrast settings. Minimum accessible pointer targets; aim for 44 CSS pixels for primary touch actions. Test keyboard and screen-reader use and manual contrast as well as automated checks. Record any unresolved exception; do not claim formal certification.
+
+## 07 · Independent product architecture and license boundary
+
+```mermaid
+flowchart LR
+    V["Public visitor"] --> SITE["Osborn website · React / Vite"]
+    SITE --> PUB["Approved public content / media"]
+    SITE --> INTAKE["Website-controlled validated intake"]
+    INTAKE --> STORE["Durable website inquiry record"]
+    STORE --> DELIVERY["Delivery worker / replaceable adapter"]
+    DELIVERY -->|Verified, authorized integration| CRM["Contractor OS · Phase 2 CRM intake"]
+    STORE --> OFFICE["Approved website-owned delivery / office recovery"]
+    SITE -->|Explicit navigation| PORTAL["Contractor OS · separate origin / auth"]
+    PUBLISH["Contractor OS · Phase 12 approved portfolio"] -->|Opt-in public projection only| PUB
+    PORTAL --> PRIVATE["App-controlled jobs / Supabase / storage / billing"]
+```
+
+### 07.1 · Separate ownership and failure domains
+
+| Website owns | Contractor OS owns |
+| --- | --- |
+| Public experience, website route/content policy, marketing analytics if approved, approved public assets | Authorized installation, auth/roles, private customers/jobs and documents, estimates/contracts, finance, accounting, schedules, private photos and app operations |
+| Public request UX, website-owned durable request identity and delivery status (proposed) | CRM record ownership and processing of accepted lead delivery |
+| Public-only portfolio projection and revocation handling | Source consent, publication decision and release-controlled project projection |
+| Portal destination configuration and honest availability | Login, session, invitations, authorization, job access, payment and all portal actions |
+
+Website has no access to Contractor OS database credentials, private Supabase client shortcuts, service-role keys, Stripe/QBO credentials, private jobs or application cookies. Do not copy app source or ship it as a website bundle. Do not require the website to build, render or deploy through the app repository. No hidden dependency through shared package, database, SSO cookie, direct table query or client-side privileged service. Do not create a separate identity database for portal users.
+
+The reusable Contractor OS has one installation per licensed company, per its blueprint. Configure the verified current Osborn installation via environment/deployment settings; never hardcode another tenant. License status and integration authorization come from the commissioned service or an independently approved configuration/verification mechanism, not from a client-side boolean presented as licensing enforcement.
+
+### 07.2 · Capability and failure behavior
+
+| State | Website behavior |
+| --- | --- |
+| App not installed or integration not enabled | Public routes, work, service exploration and independently commissioned inquiry workflow operate. No dead app link. |
+| App enabled and delivery available | Real accepted inquiries are delivered through approved interface; show confirmation only for the website's actual durable receipt or verified app acknowledgment as applicable. |
+| App temporarily unavailable | Accepted website inquiry remains durable; retry delivery or route to the approved website-owned office recovery channel. No claim the app received it before acknowledgment. |
+| App authorization revoked/license discontinued | Disable app-specific delivery and portal links; stop accessing app-publication interface, close credentials and use the approved independent intake/work policy. Keep site functional without the app. Remove app-sourced public content where ongoing publication authority cannot be established. |
+| Website intake itself unavailable | No submission success message. Preserve editable fields where safe, explain the failure and offer a verified contact alternative if available. |
+| Publication consent revoked | Unpublish the affected projection and derivatives, purge controlled caches/CDN as approved, remove search/sitemap references and record execution; preserve private app records. |
+
+**Independence acceptance:** with app configuration absent, unavailable or explicitly disabled, run production website checks and complete a genuine website-owned submission and delivery via the commissioned independent path. The website must not depend on licensed software for its continued ordinary operation. If the proposed independent delivery/storage arrangement is not approved or cannot be securely commissioned, estimate intake is blocked; it must not be replaced with fake submissions.
+
+## 08 · Public inquiry & integration contract
+
+The following are **proposed semantic contracts**, not actual routes or existing schema. Contractor OS Phase 2 already specifies public embeddable intake, ownership, next action, source tracking and atomic lead conversion. Verify the app implementation and obtain Chris's approval of actual transport, schema, authorization, storage and delivery mechanism before writing the adapter. No modifications to the app repository under this website phase.
+
+### 08.1 · Customer journey
+
+1. Choose service or describe work; optionally carry the selected service in a public-safe form parameter.
+2. Enter name, verified contact channel(s), project location/address as required, trade/service, description, timeline and budget range if approved. Explain required versus optional fields. Optional photos only where a secure upload path and deletion policy exist.
+3. Review actual privacy notice, required processing information and separate marketing consent if marketing is enabled; do not bundle them.
+4. Submit through a defined server endpoint (actual path to be approved). Server validates schema, length, formats, supported values, consent version, upload ownership/type/size and rate limits; no browser-only trust.
+5. Persist one canonical inquiry with an idempotent operation identifier. Only then acknowledge receipt with a non-sensitive reference. Use inline status; prevent duplicate-click confusion without relying on client button disabling for deduplication.
+6. Deliver to office via the approved independent route and, if commissioned, to Contractor OS via the adapter. Track delivery and receipt separately, including recoverable failures. Identify whether the app or website office path owns triage so parallel delivery does not create duplicate work.
+7. Customer enters a separate invitation or portal journey only when the app initiates an authorized interaction.
+
+### 08.2 · Minimum logical data boundary
+
+| Object | Website-side proposed fields / conditions |
+| --- | --- |
+| Inquiry | Website inquiry ID, operation ID, created/updated timestamp, source route and approved attribution, contact name, validated contact channel(s), project location, approved service/trade identifier, description, optional timeline/budget, processing-notice version and applicable consent record |
+| Attachment | Opaque reference, ownership, safe type/size, checksum, private location, scan/processing result, retention state; never public bucket access |
+| Delivery operation | Inquiry ID, destination configuration identity, external idempotency identifier, state, attempt count/timestamps, permitted error category, app acknowledgment/reference if authorized |
+| Public receipt | Non-sensitive reference and actual receipt state; no job ID, private lead record, credentials or internal pricing |
+
+Do not assume these are actual database table/column names. Storage provider, schema/migrations, retention and permissions require approval as one explicit design. If Supabase is used, migrations and RLS on every table plus private storage and direct denial tests are mandatory; auth before private DB operations, no browser service key. No client PII in URLs, analytics, general telemetry or source. A public form is anonymous by design; a dedicated server route acts only with the least privilege required to record validated intake. Any office access must require authentication and authorization.
+
+### 08.3 · Delivery correctness
+
+```mermaid
+sequenceDiagram
+    actor C as Customer
+    participant W as Public website
+    participant S as Website intake server
+    participant D as Durable store
+    participant A as Optional adapter
+    participant O as Contractor OS / approved office route
+    C->>W: Complete estimate request
+    W->>S: Validated submission with operation ID
+    S->>S: Revalidate, constrain, rate-limit
+    S->>D: Atomically persist inquiry and delivery operation
+    D-->>S: Committed receipt
+    S-->>W: Truthful receipt / reference
+    W-->>C: Request received; no false CRM claim
+    A->>D: Claim delivery with bounded lease
+    A->>O: Authorized delivery with stable identity
+    O-->>A: Verified acknowledgment or error
+    A->>D: Persist delivery result / retry or reconciliation
+```
+
+Server-only credentials, HTTPS, allowlisted destinations and bounded timeouts. Agree whether receiving interface supports idempotency keys, durable source ids, signed/authenticated requests, attachment transfer, response status, retries and versioning. Never blindly retry an ambiguous external write; reconcile via supported durable receipt/retrieval. Invalid/revoked authorization disables delivery, does not expose credentials to users, and routes to permitted operational recovery. A rate-limited provider can delay delivery without losing accepted inquiries. Track failures without logging message bodies or sensitive values.
+
+### 08.4 · Portfolio and consent
+
+Use approved original job photography and public summaries independently of private app data. The Phase 12 source collects before/after photos into a portfolio only with recorded homeowner consent and owner publication approval. No automatic release of every job marked shareable to a homeowner; private sharing and public publishing are separate audiences.
+
+Proposed public projection: public slug, approved title, service categories, permitted generalized location, approved story, allowed date granularity, licensed public derivatives, alt/caption, comparison grouping, publication revision and consent/revocation provenance retained privately. No personal contact, exact property address, estimate, finance, private job links or source storage tokens in the projection. Maintain a website-owned content source for independently licensed assets. Integrate optional app-provided published projection only after consent and actual implementation are verified. Define source authority, freshness and unpublish SLA before commissioning. Fail closed for uncertain app publication authorization; no indefinite uncontrolled cache. Public downloads cannot be recalled once copied by others, but controlled website copies must be removed when authority is withdrawn.
+
+### 08.5 · Portal navigation
+
+A verified configured HTTPS origin leads to the appropriate app-owned portal entry; validate host and avoid open redirects. Actual route and invitation behavior must be read from the commissioned app. Browser handles navigation; app verifies auth and permissions. Do not forward arbitrary return URLs, share website request IDs as auth grants or proxy private pages. Never render auth/portal content in an iframe. Invitation links originate only from authorized app workflows. Acceptance includes app separation, link routing, wrong-installation prevention and disabled/unavailable mode. Phase 6 unifies the homeowner portal; earlier sent proposal links remain app-owned.
+
+## 09 · Repository and implementation architecture
+
+Target organization below is a **proposal** for this empty folder. Phase 1 locks actual names, package manager/toolchain, routing/rendering approach and approved dependencies. No files other than this blueprint exist at its creation.
+
+```text
+OSBORN-RENOVATIONS-SITE/
+  OSBORN-WEBSITE-BLUEPRINT.md
+  CLAUDE.md                     # repository instructions and Chris's standing rules
+  README.md                     # setup, verification, release runbook
+  package.json
+  [approved lockfile]
+  [approved toolchain configuration]
+  src/
+    app/                        # layout, routing, app lifecycle
+    pages/                      # route compositions
+    components/                 # semantic reusable UI
+    features/
+      anatomy/                  # state, renderer boundary, geometry and accessible alternative
+      work/                     # published portfolio / comparisons
+      estimate/                 # validation UX and receipt states
+      portal/                   # safe external portal navigation
+    content/                    # approved typed public content
+    integrations/               # public-safe transport and contracts only
+    styles/                     # tokens, typography, layouts, responsive rules
+    lib/                        # shared pure logic and validation contracts
+  public/                       # approved published-only assets, icons, metadata
+  server/                       # approved server runtime: intake, delivery, publication interfaces
+  tests/
+    unit/
+    integration/
+    e2e/
+  docs/                         # actual contracts, decisions, asset register, operational runbooks
+```
+
+Keep browser modules free of secrets and server-only imports. Use compile-time and runtime configuration guards. Prefer static/prerendered content for indexing, reliability and fast first paint; investigate how this is delivered with the approved Vite stack before committing to a platform-specific solution. Do not implement intake via a dev-server proxy. The production server boundary must run in the actual deployed environment and its release be verifiable.
+
+Chris approved the foundation package selection and Vercel architecture on 11 December 2026 (D02). Exact compatible versions, supported project runtime, deterministic lockfile and deployment routing remain Phase 1 gates; the selection does not authorize additional packages, global runtime installation, dependency substitutions or package installation against an unverifiable registry. Phase 4 separately requires renderer and asset pipeline approval. No duplicate app dependency or new AI SDK.
+
+## 10 · Security, privacy and operating requirements
+
+- Server validates all untrusted requests and output boundaries; no service keys, elevated credentials or PII in Vite-exposed variables, browser bundles, source maps, telemetry or repo.
+- Protect public intake using rate limits, request size limits, controlled origins and applicable CSRF protections, bot mitigation appropriate to the approved runtime, idempotent writes and abuse monitoring. Reject oversize, executable, untrusted or mismatched files; private quarantined processing and controlled downloads when uploads are commissioned.
+- Authenticate and authorize office/recovery access before private data access. If durable storage uses Supabase, enforce RLS and storage policies for all applicable operations with versioned SQL migrations and direct policy proof. No privileged browser access.
+- Validate published-content schema; sanitize untrusted rich content. Allow only permitted redirect hosts; no embedded app session, arbitrary external redirects or unapproved trackers.
+- Configure security headers including appropriate CSP, framing policy and transport protection at actual hosting layer; test against renderer/asset requirements and integration redirects.
+- Data minimization, owner-approved retention/deletion and privacy disclosure; explicit consent for public imagery and optional marketing. Strip or redact identifying metadata before publishing. No legal or regulatory compliance guarantee based on this spec.
+- Record inquiry acceptance and delivery status, redacted correlation identifier, error category, retry/reconciliation state, health and revocation completion. No general logs of inquiry body, address, source photos, token or signed attachment URL.
+- Provide an approved recovery channel with clear operator responsibility, alerts for failed delivery, controlled replay, retention and backup/restore evidence. Do not store private operational records in the public website repository.
+- Do not add public AI or tracking services without approval. If analytics approved, use minimal public page/service/conversion events, exclude form contents and respect consent requirements. Never invent marketing or performance metrics.
+
+## 11 · Performance, SEO and test strategy
+
+### 11.1 · Performance budgets (proposed acceptance targets)
+
+These are targets, not observed metrics. Measure and record build hash, device/browser, connection profile, cold/warm cache, sample count and test date. If a target fails, diagnose and remedy or obtain Chris's explicit exception; do not hide failed measurements.
+
+| Area | Target / method |
+| --- | --- |
+| Public content | Largest Contentful Paint ≤ 2.5 s, Cumulative Layout Shift ≤ 0.1, Interaction to Next Paint ≤ 200 ms at p75 of representative real-user measurements once sufficient data exists. Use prelaunch lab data as proxy, not field proof. |
+| Initial public route | Propose ≤ 200 KiB gzip initial JavaScript excluding deferred 3D and ≤ 500 KiB of initial critical image/font transfers; measure and refine in Phase 1 with actual content. |
+| 3D activation | Lazy-load off the critical path, explicit useful loading/graphics-off experience. Propose ≤ 3 MiB compressed model/texture transfer for initial mobile scene; set final per-asset and renderer budgets after real asset/profile review. |
+| Motion | Target smooth responsive interaction; on physical supported iPhone track actual frame-time distribution during layer changes and scrolling (60 Hz reference: approximately 16.7 ms median and ≤ 33.3 ms p95 target). Record device refresh rate and trace; no promise every device is 60 fps. |
+| Idle | No persistent rendering loop while settled, hidden or offscreen; prove with profiler and resource disposal across route switches. |
+| Mobile network/failure | Website copy, nav, services and estimate stay usable with model download interrupted, graphics disabled, context lost, touch scrolling or slow network. |
+
+Optimize first-paint assets, responsive image dimensions/srcsets, appropriate codecs, cache strategy, fonts and stable reserved layout. Avoid making the hero text wait for canvas hydration. Test asset transfer and main-thread load before optimizing blindly.
+
+### 11.2 · Discovery
+
+Unique titles, descriptions, canonical URLs, social share image, indexable public text, sitemap of confirmed public routes, appropriate robots settings, production not-found status, no private paths indexed. Structured data only from verified company identity, service details and business information. No invented ratings or review markup. Confirm search rendering and actual response HTML, canonical origin and routing on the deployed platform. Preview environments are non-indexed; no accidental public customer submissions to previews. Actual domain, canonical host and business information require approval.
+
+### 11.3 · Test matrix
+
+| Area | Evidence |
+| --- | --- |
+| Code quality | Repository-approved lint, strict TypeScript, unit, integration, E2E and optimized production build commands, with exit codes |
+| Functional | Real nav, direct routes, valid/invalid slugs, estimate validation/durable receipt, duplicate submissions, delivery ack/retry and reconciliation, portal enable/disable, publication/revocation |
+| Accessibility | Automated scans plus keyboard traversal, screen-reader content/order, live/error announcements, focus, zoom, contrast, reduced motion |
+| Rendering | Layer selection, geometry mapping, interrupt/reset, graphics-off mode, unsupported/context loss, revisit/disposal, no scroll trapping |
+| Browser | Actual desktop Chrome/Edge/Firefox and Safari where available, mobile Android Chrome, Playwright WebKit if approved, physical iPhone Safari separately; record verified versions and sizes |
+| Responsive | Small handheld, standard phone, landscape, tablet, desktop/wide, keyboard/touch, safe areas and no overflow or overlapping essential controls |
+| Security and resilience | Cross-boundary access denial, malformed/oversize inputs, script injection, unauthorized/revoked destinations, rate-limit behavior, no secret/PII in bundles/logs, no private image publication |
+| Production independent operation | App disabled/unavailable, website persists, authorized office receives genuine inquiry, optional adapter enabled/disabled without changing base navigation |
+| Operations | Alert and authorized retry/reconciliation, consent takedown, restoration test, deterministic build and deployment rollback/forward fix |
+
+Real integration code can be tested in isolated authorized environments; production has no mock responses or fake transactions. Never run destructive tests against active client records or send unsolicited messages. Live provider proof must be separately authorized. No physical Safari result may be claimed from responsive emulation.
+
+## 12 · Build sequence and dependency diagram
+
+Each phase begins planned. An owner-approved start changes it to in progress. Only evidence and Chris's sign-off mark it accepted. Dependencies are real; if one is missing, report the blocker instead of inventing a production feature. Phase numbers order development, not permission to expose incomplete features publicly.
+
+```mermaid
+flowchart TD
+    A["0 · Blueprint acceptance"] --> B["1 · Foundation and quality gates"]
+    B --> C["2 · Design system / layout / accessible navigation"]
+    C --> D["3 · Verified services / company / editorial homepage"]
+    D --> E["4 · Anatomy of a Build"]
+    E --> F["5 · In the Making / consented portfolio"]
+    F --> G["6 · Independent estimate intake"]
+    G --> H["7 · Optional Contractor OS integration"]
+    H --> I["8 · Hardening / SEO / launch readiness"]
+    I --> J["9 · Authorized commissioning / handoff"]
+    K["Contractor OS Phase 2: actual intake contract"] -.-> H
+    L["Contractor OS Phase 6: verified portal"] -.-> H
+    M["Contractor OS Phase 12: approved publication contract"] -.-> H
+```
+
+### Phase 0 · Master blueprint — documentation only
+
+**Scope:** establish vision, locked boundaries, page/experience specification, security, integration constraints, dependency map, phase ownership and acceptance gates. Compare against prior design concepts and approved app blueprint. Record uncertainties.
+
+**Acceptance:** Chris reviews and accepts this blueprint or requests revisions. No app code, packages, Git initialization, deploy or fabricated app contract. Phase 0 is not implementation acceptance.
+
+### Phase 1 · Foundation and quality gates
+
+**Scope:** confirm real folder/repo instructions; obtain approval for package manager, runtime/version matrix, React/Vite/TypeScript, route and prerender strategy, lint/typecheck/test tools and deployment boundary. Establish strict toolchain, scripts, deterministic lockfile, clean startup/build, configuration schema, README, root CLAUDE.md instructions and minimal valid shell. Establish asset register, actual build baseline and security review checklist.
+
+**Acceptance:** approved dependencies only; reproducible install, lint, typecheck, relevant tests and production build pass; app can start with no private app integration configuration; route/status behavior proven in chosen runtime. Record baseline sizes and commands. No visible starter template published.
+
+### Phase 2 · Design system, layout and navigation
+
+**Scope:** semantic tokens, typography/licensing, grid, responsive shell, approved eagle treatment, header/footer, menus, core components, accessible interactions, not-found behavior, content architecture. Resolve palette/contrast and actual mobile layouts.
+
+**Acceptance:** desktop/mobile visual review compared to approved concept references; coherent reading order; keyboard menus, focus, reduced motion, no horizontal overflow, real navigation only. Design assets licensed/approved. Verify physical iPhone or flag unverified. No generic contractor template or inert feature controls.
+
+### Phase 3 · Verified public content and editorial home
+
+**Scope:** actual confirmed identity, service taxonomy, route-level service content, about/how-we-work, first/home narrative, primary CTA routes, privacy and contact content as approved. Use real evidence or an honest public-content presentation where project imagery has not been authorized. Do not ship fake project card or production placeholder.
+
+**Acceptance:** all published facts have approved source; real links/direct loads, useful headings, contact options verified; useful public site without 3D; route metadata/structured information reflects actual facts. Incomplete conversion functionality remains unreleased until Phase 6.
+
+### Phase 4 · Anatomy of a Build
+
+**Scope:** approve renderer/package and asset pipeline decisions; design/build plausible architectural specimen, scene state machine, selectable layers, DOM copy, service mapping, responsive camera, controls, graphic alternative, loading/error, resource lifecycle and performance tuning.
+
+**Acceptance:** real interactive geometry not a video; input updates correct layer/copy/service links; interrupt/reset work; mobile scroll remains native; keyboard/reduced-motion/failure states work; profiler confirms resource disposal and idle behavior; actual iPhone and bundle/asset performance results with any exception recorded. Graphics-off route provides equivalent public information.
+
+### Phase 5 · In the Making and portfolio
+
+**Scope:** authorized editorial photography, real case study routes, public media projection and provenance, filters if warranted, before/after controls for real matched pairs, revocation/unpublish procedure. Website-owned published content can operate independent of Contractor OS. Establish controlled publication interface for later adapter without exposing private records.
+
+**Acceptance:** every published project/media has explicit release authority, accurate captions and provenance; no private data; truthful empty state if appropriate; comparison is keyboard/touch usable; actual removal/purge behavior verified in controlled environment. No app publication claimed until Phase 7.
+
+### Phase 6 · Independent inquiry intake
+
+**Scope:** approve real website-operated durable storage, server runtime, validated schema, retention/consent, allowed attachment policy, idempotency, rate limits, receipt, recoverable delivery and real office ownership path. If Supabase is used, approved table-by-table schema, migrations and policy tests before integration. Build production intake without licensed app dependency.
+
+**Acceptance:** validated request durably accepted exactly once per operation, verified office receipt via authorized commissioned route, duplicate/invalid/oversize/retry paths correct, no fake success, private attachments protected and recoverable failure visible. Website works with app wholly absent. No provider messages sent without required authorization. A missing approval/credential or independent receiving path blocks completion.
+
+### Phase 7 · Optional Contractor OS integration
+
+**Scope:** read actual app interfaces and blueprint: Phase 2 CRM intake, Phase 6 portal entry and Phase 12 consent-approved publication; map installed versions. Approve versioned contract and installation/origin/credential config. Implement isolated delivery/content adapters and safe navigation only for real commissioned capabilities. No app repository mutations. Prove disabled and failure modes.
+
+**Acceptance:** authorized real integration route receives one CRM lead per website operation; acknowledge only verified app receipt; delivery retry/reconciliation tested; portal correctly resolves to that installation and app handles identity; public portfolio includes only released projection, revocation verified; unplug/revoke app and independently use website intake/public routes. If any app phase or contract is unavailable, that capability remains blocked or explicitly deferred by Chris; independent site can proceed only with that explicit scope decision.
+
+### Phase 8 · Hardening, SEO, and launch readiness
+
+**Scope:** full release audit: SEO/prerender/direct response status, asset compression, performance on actual target devices, accessibility, form and cross-boundary security, license independence, observability, consent and recovery, deployment configuration, secrets scan, full regression. Resolve verified business facts and actual production domain/canonical origin; document discrepancies.
+
+**Acceptance:** complete verification matrix with actual command outputs, browser/device evidence, performance traces, approved content/licensing, no open release-blocking defects, reviewable operational runbook and release readiness checklist. No claiming live deployment.
+
+### Phase 9 · Authorized commissioning and handoff
+
+**Scope:** only when Chris authorizes, configure approved production website/runtime, domain, environment, production intake receiving path and optional app installation. Confirm private env separation, DNS/HTTPS, routing, privacy/consent, alerts, independent operation, rollback/forward fix and authorized live smoke tests. Chris performs Git/release operations unless explicitly authorized otherwise.
+
+**Acceptance:** record deployment identity, canonical URL, release hash, configuration/contract versions, physical device smoke evidence, actual intake and optional app acknowledgment (authorized), credential ownership/rotation and backup/recovery procedure. Confirm integration can be revoked without disabling site. No claim of production release if authorization or live proof is absent.
+
+## 13 · Phase completion protocol
+
+At start: read this file and repository instructions, actual affected files/versions, approved dependencies and current phase prerequisites. Stop on conflicting instruction, missing technical contract or data approval.
+
+At end, provide this report:
+
+- Phase and status (planned / in progress / blocked / acceptance requested / accepted by Chris).
+- Exact full paths of created, changed and deleted files; purpose of each.
+- Relevant behavior implemented, preserved behavior and read-back evidence.
+- Exact validation commands, exit codes/results, failures and root cause fixes; device and provider environment evidence.
+- Blueprint gate-by-gate status, explicit unverified conditions and approved deviations.
+- Out-of-scope findings, new dependency/provider/schema changes requested, and any residual risk.
+- No Git operations or deployment unless specifically authorized. Stop for Chris; do not start another phase.
+
+For Phase 0 no executable project exists, so lint/typecheck/test/build are not applicable; verify document exists, read-back, structure, scope agreement, phase dependencies and no unintended files. Do not represent document validation as application validation.
+
+## 14 · Decision register and commissioning questions
+
+| ID | Decision / evidence needed | Owner | Due |
+| --- | --- | --- | --- |
+| D01 | Accepted: master blueprint and final creative combination, 11 December 2026 | Chris | Phase 0 complete |
+| D02 | Approved selection and architecture: Node 24 LTS, npm, React/Vite/strict TypeScript, React Router prerendering, ESLint, Vitest, Playwright, independent Vercel deployment and server functions for intake. Exact compatible versions, reproducible install and routing validation remain blocked pending supported runtime and registry access. | Chris / implementation | Phase 1 |
+| D03 | Exact approved eagle/logo, font licenses, artwork rights, brand treatments | Chris / client | Phase 2 |
+| D04 | Company legal/marketing name, service list, actual service area, phone/email, identity facts, approved copy and any credentials/disclosures | Chris / client | Phase 3 |
+| D05 | Renderer/geometry pipeline and actual architectural model scope, performance budget and asset licenses | Chris | Phase 4 |
+| D06 | Actual project photos, stories, compare pairs, publication consent, provenance and withdrawal/release procedures | Chris / client | Phase 5 |
+| D07 | Independent intake backend/store/delivery, designated office recipient, security/retention, privacy notice, contact expectations and permitted attachment policy | Chris / client | Phase 6 |
+| D08 | Verified app repository/installation, actual versioned API/auth/idempotency contracts and portal origin; public publication/revocation contract; availability and licensing policy | Chris | Phase 7 |
+| D09 | Domain, canonical host, analytics/consent choice, monitoring/alert recipient, SEO and release exception review | Chris / client | Phase 8 |
+| D10 | Production deployment authorization, credentials, live smoke authorization, rollback/recovery ownership | Chris | Phase 9 |
+
+Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the specific published claim; a missing integration contract blocks that integration. Resolve routine implementation choices within an approved phase; new dependencies, architecture, scope, credentials, licensing or irreversible release decisions require Chris.
+
+## 15 · Build status
+
+| Phase | Status | Evidence |
+| --- | --- | --- |
+| 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
+| 1 · Foundation | Blocked; authorized and partially documented | Approved D02 selection; see docs/PHASE-01-FOUNDATION.md. Node 25.9.0 available locally is EOL; npm registry DNS failure prevents verification/install. No dependency manifest, lockfile, app code or passing application checks yet. |
+| 2 · Design system | Planned | None |
+| 3 · Public content | Planned | None |
+| 4 · Anatomy of a Build | Planned | None |
+| 5 · Portfolio | Planned | None |
+| 6 · Website intake | Planned | None |
+| 7 · Contractor OS integration | Planned | None |
+| 8 · Hardening | Planned | None |
+| 9 · Commissioning | Planned | None |
+
+## 16 · Amendment history
+
+| Date | Revision | Decision |
+| --- | --- | --- |
+| 2026-12-11 | v1.0 proposed | Establishes merged concept, public React/Vite website, separate Contractor OS license boundary, proposed production architecture, ten gated phases and decisions for Chris's review. |
+| 2026-12-11 | v1.0 accepted; D02 selection approved | Chris accepted Phase 0 and authorized Phase 1, approved foundation package selection and separate Vercel architecture. Record exact runtime/network blockers and resume Phase 1 when verified installation is possible. |
+| 2026-12-11 | v1.0.1 housekeeping | Repository instructions moved from AGENTS.md to CLAUDE.md (build continues with Claude); workspace path corrected to OSBORN-RENOVATIONS-SITE. No scope change. |
+
+**End of canonical blueprint. No implementation beyond the authorized phase.**
+
