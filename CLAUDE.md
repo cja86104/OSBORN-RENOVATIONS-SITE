@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) is authorized and in progress. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
+Phase 1 (Foundation and quality gates) is implemented; local gates pass. Remaining: Chris's Vercel preview check (404 status, physical iPhone Safari) and his acceptance. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
 
 ## Hard rules (non-negotiable)
 
@@ -57,17 +57,35 @@ Update this CLAUDE.md whenever a change calls for it: new scripts or commands, a
 
 Node 24 LTS, npm, React + React DOM, Vite, strict TypeScript, React Router framework mode with prerendering, ESLint, Vitest, Playwright. Independent Vercel deployment; Vercel Node functions only when the Phase 6 intake is approved. Not Next.js.
 
-Commands: none exist yet. Add the real install/dev/lint/typecheck/test/build commands here once Phase 1 creates them.
+Exact versions are in README.md (Toolchain) and package.json. TypeScript stays on 6.0.x until typescript-eslint supports 7.
+
+Commands (full table in README.md):
+- `npm ci`: install exactly from the lockfile (run first whenever switching between Windows and Linux)
+- `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:build`: Claude's gates; `npm run verify` runs all four
+- `npm run test:e2e`: Playwright (desktop Chromium + emulated iPhone 15 WebKit); Chris runs it on Windows
+- `npm run build`: static output in `build/client`; `npm run dev`: dev server
+
+Project layout:
+- `app/site-routes.ts`: the only list of prerendered paths. Add a path only when its approved route and content exist.
+- `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages
+- `config/finalize-static-output.ts`: build step that creates the root `404.html` and removes the SPA fallback
+- `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
+- `vercel.json`: static Vercel deployment of `build/client`, no rewrites
+- Relative TypeScript imports use explicit `.ts`/`.tsx` extensions.
+- Robots meta is set per route in `meta()`: remove home's `noindex, nofollow` in Phase 3 (Chris, 2026-12-11); the not-found page keeps `noindex` permanently.
+- `engines.node` is `>=24 <25` (Vercel picks its own Node 24 patch); `.nvmrc` pins 24.24.0 locally.
+- Implementation decisions and the Vercel preview checklist are in docs/PHASE-01-FOUNDATION.md.
 
 Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Desktop.
 
 ## Who runs what
 
 - **Claude** writes the files and runs install, lint, strict typecheck, unit tests and the production build in its Linux shell (this folder is mounted there).
+- **Chris's Windows runtime:** Node 24.24.0 via nvm-windows, npm 11.21.3 (confirmed 2026-12-11).
 - **Chris** runs the major test suites (full Playwright/browser runs, physical iPhone checks) on Windows, and does all Git: he adds the repo to Git and commits once the files are set up.
-- **Claude's Linux runtime:** Node 24 LTS + npm 11.12.1, installed only inside Claude's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
-  `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24 npm@11.12.1`
-  then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.x) and `npm --version` (11.12.1) before running anything.
+- **Claude's Linux runtime:** Node 24.24.0 + npm 11.21.3 (same as Chris's Windows), installed only inside Claude's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
+  `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24.24.0 npm@11.21.3`
+  then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.24.0) and `npm --version` (11.21.3) before running anything.
 - **node_modules is platform-specific.** Some build tools ship separate Linux and Windows binaries. The lockfile covers both, so whoever switches sides runs `npm ci` first: Chris before his Windows test runs, Claude before its Linux checks. `node_modules/` is never committed.
 
 ## Brand

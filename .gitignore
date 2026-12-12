@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build and generated output
+build/
+.react-router/
+
+# Test output
+test-results/
+playwright-report/
+
+# Local environment files (never commit)
+.env
+.env.*
+
+# Superpowers execution workspace (scratch)
+.superpowers/

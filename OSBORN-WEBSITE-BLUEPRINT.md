@@ -2,7 +2,7 @@
 
 **Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
 
-**Status:** Accepted by Chris on 11 December 2026. Phase 1 authorized; foundation installation and validation blocked by registry access and supported Node runtime availability. No application is built, integrated, verified or deployed by this document.
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 authorized and implemented; local gates pass, Vercel preview check and Chris's acceptance pending. Nothing is deployed.
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
@@ -308,6 +308,8 @@ A verified configured HTTPS origin leads to the appropriate app-owned portal ent
 
 ## 09 · Repository and implementation architecture
 
+**Locked in Phase 1 (2026-12-11):** the actual layout is `app/` (routes and pages), `config/` (build helpers), `tests/unit`, `tests/build-output`, `tests/e2e`, with root config files; see CLAUDE.md. The tree below is the original proposal, kept for reference.
+
 Target organization below is a **proposal** for this empty folder. Phase 1 locks actual names, package manager/toolchain, routing/rendering approach and approved dependencies. No files other than this blueprint exist at its creation.
 
 ```text
@@ -511,7 +513,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
-| 1 · Foundation | Blocked; authorized and partially documented | Approved D02 selection; see docs/PHASE-01-FOUNDATION.md. Node 25.9.0 available locally is EOL; npm registry DNS failure prevents verification/install. No dependency manifest, lockfile, app code or passing application checks yet. |
+| 1 · Foundation | In progress — local gates passed; Vercel preview check and Chris's acceptance pending | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
 | 2 · Design system | Planned | None |
 | 3 · Public content | Planned | None |
 | 4 · Anatomy of a Build | Planned | None |
@@ -528,6 +530,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-11 | v1.0 proposed | Establishes merged concept, public React/Vite website, separate Contractor OS license boundary, proposed production architecture, ten gated phases and decisions for Chris's review. |
 | 2026-12-11 | v1.0 accepted; D02 selection approved | Chris accepted Phase 0 and authorized Phase 1, approved foundation package selection and separate Vercel architecture. Record exact runtime/network blockers and resume Phase 1 when verified installation is possible. |
 | 2026-12-11 | v1.0.1 housekeeping | Repository instructions moved from AGENTS.md to CLAUDE.md (build continues with Claude); workspace path corrected to OSBORN-RENOVATIONS-SITE. No scope change. |
+| 2026-12-11 | v1.0.2 Phase 1 implementation | Blockers resolved (Node 24.24.0 via nvm-windows; registry reachable). TypeScript pinned to 6.0.3 for typescript-eslint compatibility. Home shows the company name only; all pages noindexed until Phase 3; Firefox coverage moved to Phase 8 (Chris). No scope change. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 
