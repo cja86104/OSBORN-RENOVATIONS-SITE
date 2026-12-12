@@ -2,7 +2,7 @@
 
 **Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
 
-**Status:** Accepted by Chris on 11 December 2026. Phase 1 authorized and implemented; local gates pass, Vercel preview check and Chris's acceptance pending. Nothing is deployed.
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 implemented; all gates pass (local, Vercel check deployment, physical iPhone Safari); acceptance requested. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
@@ -513,7 +513,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | Phase | Status | Evidence |
 | --- | --- | --- |
 | 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
-| 1 · Foundation | In progress — local gates passed; Vercel preview check and Chris's acceptance pending | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
+| 1 · Foundation | Acceptance requested — all gates passed incl. Vercel (osborn-site-sigma.vercel.app) and physical iPhone Safari | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
 | 2 · Design system | Planned | None |
 | 3 · Public content | Planned | None |
 | 4 · Anatomy of a Build | Planned | None |

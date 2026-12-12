@@ -1,6 +1,6 @@
 # Phase 1 — Foundation and quality gates
 
-**State:** Authorized by Chris on 11 December 2026. Implemented by Claude on 11 December 2026; all local gates pass. Awaiting Chris's Vercel preview check and acceptance. Phase 0 is accepted. The master blueprint controls this document.
+**State:** Authorized by Chris on 11 December 2026. Implemented by Claude on 11 December 2026. All gates pass, including the Vercel check and physical iPhone Safari. **Acceptance requested from Chris.** Phase 0 is accepted. The master blueprint controls this document.
 
 ## Approved foundation selection (D02)
 
@@ -72,6 +72,8 @@ Verified routing (local static emulation, not Vercel): `/` 200; `/?utm_source=�
 
 Record each result here before Phase 1 is accepted.
 
+**Deployment used (Chris, 11 December 2026):** the project's first deployment of the main branch on its `*.vercel.app` address (Vercel's Production slot, no custom domain), used as the Phase 1 check. Vercel adds its own `X-Robots-Tag: noindex` header only to preview deployments, so item 4 relies on the page meta tags here.
+
 1. Build log: Vercel's Node version (`node -v`, shown in the build log) is 24.x, and `npm ci` passes the `engines` check (`>=24 <25`).
 2. Project settings: **Directory Listing is disabled** (it is a dashboard setting, not part of `vercel.json`).
 3. Status codes (`curl -I <preview-url><path>`):
@@ -89,6 +91,26 @@ Record each result here before Phase 1 is accepted.
 5. Physical iPhone Safari: `/` and `/does-not-exist` load, show the right heading, no sideways scrolling, and the "Go to the home page" link works. Recorded separately from emulation.
 
 Any mismatch with the local emulation is fixed (in `vercel.json` or the code) before Phase 1 is accepted.
+
+### Results — https://osborn-site-sigma.vercel.app (Chris, 11 December 2026, `curl.exe` from Windows)
+
+| Item | Result |
+| --- | --- |
+| 1. Node version / engines | Vercel built on Node 24.x; `engines` check passed |
+| 3. `/` | 200, `<h1>Osborn Renovations</h1>` |
+| 3. `/?utm_source=test` | 200, `<h1>Osborn Renovations</h1>` |
+| 3. `/does-not-exist` | 404, `<h1>Page not found</h1>` |
+| 3. `/services/kitchens/extra` | 404, `<h1>Page not found</h1>` |
+| 3. `/404` | 404, `<h1>Page not found</h1>` |
+| 3. `/assets` | 404, `<h1>Page not found</h1>` (no listing) |
+| 3. `/assets/` | 308 Permanent Redirect, `Location: /assets` (Vercel `trailingSlash: false`), which returns 404 |
+| 3. `/404.html` | 200, `<h1>Page not found</h1>` (as expected; page carries `noindex`) |
+| 3. `/index.html` | 200, `<h1>Osborn Renovations</h1>` (as expected) |
+| 2. Directory Listing disabled | Confirmed off (Chris) |
+| 4. Not indexed | Page meta verified in build output; Production slot has no Vercel `X-Robots-Tag` (option A) |
+| 5. Physical iPhone Safari | Passed (Chris): `/` and `/does-not-exist` — correct heading, no sideways scrolling, home link works |
+
+Difference from local emulation: Vercel redirects trailing-slash URLs (308) to the slashless URL because of `trailingSlash: false`; the local test server answers them directly. The final status after the redirect is the same.
 
 ## Decisions made during implementation
 
@@ -111,12 +133,12 @@ Any mismatch with the local emulation is fixed (in `vercel.json` or the code) be
 | Supported runtime, exact package versions and integrity | Passed; see matrix and evidence above |
 | Manifest, reproducible npm lockfile and actual install | Passed; clean `npm ci` on Linux and Windows |
 | Strict TS, lint and test configurations; application shell | Passed |
-| Environment-schema boundary, path routing and 404 | **Pending** — local emulation passes (no env vars by design; ESLint ban; build-output leak check; 404 status in local emulation). Vercel preview required |
+| Environment-schema boundary, path routing and 404 | Passed — no env vars by design; ESLint ban; build-output leak check; real 404 status confirmed on Vercel (results above) |
 | Actual code lint, typecheck, unit/integration tests, E2E tests, optimized build | Passed |
-| Build asset sizes, independence from app configuration and mobile verification | Sizes recorded, pass. Builds with no app configuration. Emulated iPhone passed; **physical iPhone Safari pending** (Vercel preview) |
+| Build asset sizes, independence from app configuration and mobile verification | Sizes recorded, pass. Builds with no app configuration. Emulated iPhone passed; physical iPhone Safari passed on Vercel |
 | Security and asset checks | Leak check and traversal tests pass; no assets published |
-| Vercel preview routing check | **Pending** — Chris creates the Vercel project and preview |
-| Owner acceptance and Phase 2 authorization | Pending Chris |
+| Vercel preview routing check | Passed — https://osborn-site-sigma.vercel.app (results above) |
+| Owner acceptance and Phase 2 authorization | Acceptance requested |
 
 ## Recovery sequence (resolved 11 December 2026)
 

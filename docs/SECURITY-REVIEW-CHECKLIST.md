@@ -7,7 +7,7 @@ This is a gate register, not a security attestation. No application or provider 
 | Supported runtime and dependency provenance | 1 | Verified registry metadata, exact versions, integrity lockfile and clean install | Verified 2026-12-11: exact matrix from registry metadata, 0 vulnerabilities, clean `npm ci` on Linux and Windows (docs/PHASE-01-FOUNDATION.md) |
 | Strict compilation / lint / production gates | 1 | Actual command output, nonzero error fails build | Verified 2026-12-11: strict typecheck, type-aware lint, unit and build-output tests and production build all exit 0; the build fails if the 404 page is missing |
 | Browser/server separation | 1, 6, 7 | No server-only imports or secrets in browser bundles; configuration validation | Phase 1 part verified: no env vars; ESLint bans `import.meta.env`/`process.env` in app code; build-output test checks browser files for leaks. Phases 6–7 pending |
-| Public routing boundary | 1, 8 | Known routes prerendered; unknown routes return real 404; no unapproved redirects | Phase 1 verified locally (static emulation + Playwright). Vercel preview confirmation pending |
+| Public routing boundary | 1, 8 | Known routes prerendered; unknown routes return real 404; no unapproved redirects | Phase 1 verified: local emulation + Playwright, and on Vercel (osborn-site-sigma.vercel.app): unknown paths 404, trailing slash 308 → 404, Directory Listing off |
 | Accessible and responsive interface | 2, 4, 8 | Keyboard, reduced motion, contrast, screen-reader and physical-device evidence | Pending |
 | Public facts and approved imagery | 3, 5 | Verified source and explicit publication authorization; no private identifiers | Pending |
 | Renderer and asset lifecycle | 4 | No blocked scroll or graphics failure breaking public routes; resource cleanup | Pending |
@@ -22,4 +22,4 @@ This is a gate register, not a security attestation. No application or provider 
 | Deployment security headers | 8 | Actual CSP/framing/transport policy and regression results | Pending |
 | Production commissioning / recovery | 9 | Explicit release authorization, configuration audit, recovery and rollback evidence | Pending |
 
-No provider is commissioned, no account credentials have been collected, and no live security test has been performed. Nothing has been deployed. Blocked or pending gates cannot be represented as passed.
+No provider is commissioned, no account credentials have been collected, and no live security test has been performed. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed pages). Blocked or pending gates cannot be represented as passed.

@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) is implemented; local gates pass. Remaining: Chris's Vercel preview check (404 status, physical iPhone Safari) and his acceptance. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
+Phase 1 (Foundation and quality gates) is implemented and all gates pass, including the Vercel check (osborn-site-sigma.vercel.app) and physical iPhone Safari. Awaiting Chris's acceptance. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
 
 ## Hard rules (non-negotiable)
 
