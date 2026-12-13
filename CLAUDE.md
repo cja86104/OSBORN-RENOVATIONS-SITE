@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) is authorized and in progress. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
+Phase 1 (Foundation and quality gates) is implemented and all gates pass, including the Vercel check (osborn-site-sigma.vercel.app) and physical iPhone Safari. Awaiting Chris's acceptance. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
 
 ## Hard rules (non-negotiable)
 
@@ -57,7 +57,24 @@ Update this CLAUDE.md whenever a change calls for it: new scripts or commands, a
 
 Node 24 LTS, npm, React + React DOM, Vite, strict TypeScript, React Router framework mode with prerendering, ESLint, Vitest, Playwright. Independent Vercel deployment; Vercel Node functions only when the Phase 6 intake is approved. Not Next.js.
 
-Commands: none exist yet. Add the real install/dev/lint/typecheck/test/build commands here once Phase 1 creates them.
+Exact versions are in README.md (Toolchain) and package.json. TypeScript stays on 6.0.x until typescript-eslint supports 7.
+
+Commands (full table in README.md):
+- `npm ci`: install exactly from the lockfile (run first whenever switching between Windows and Linux)
+- `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:build`: Claude's gates; `npm run verify` runs all four
+- `npm run test:e2e`: Playwright (desktop Chromium + emulated iPhone 15 WebKit); Chris runs it on Windows
+- `npm run build`: static output in `build/client`; `npm run dev`: dev server
+
+Project layout:
+- `app/site-routes.ts`: the only list of prerendered paths. Add a path only when its approved route and content exist.
+- `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages
+- `config/finalize-static-output.ts`: build step that creates the root `404.html` and removes the SPA fallback
+- `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
+- `vercel.json`: static Vercel deployment of `build/client`, no rewrites
+- Relative TypeScript imports use explicit `.ts`/`.tsx` extensions.
+- Robots meta is set per route in `meta()`: remove home's `noindex, nofollow` in Phase 3 (Chris, 2026-12-11); the not-found page keeps `noindex` permanently.
+- `engines.node` is `>=24 <25` (Vercel picks its own Node 24 patch); `.nvmrc` pins 24.24.0 locally.
+- Implementation decisions and the Vercel preview checklist are in docs/PHASE-01-FOUNDATION.md.
 
 Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Desktop.
 
