@@ -64,10 +64,11 @@ Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Deskt
 ## Who runs what
 
 - **Claude** writes the files and runs install, lint, strict typecheck, unit tests and the production build in its Linux shell (this folder is mounted there).
+- **Chris's Windows runtime:** Node 24.24.0 via nvm-windows, npm 11.21.3 (confirmed 2026-12-11).
 - **Chris** runs the major test suites (full Playwright/browser runs, physical iPhone checks) on Windows, and does all Git: he adds the repo to Git and commits once the files are set up.
-- **Claude's Linux runtime:** Node 24 LTS + npm 11.12.1, installed only inside Claude's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
-  `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24 npm@11.12.1`
-  then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.x) and `npm --version` (11.12.1) before running anything.
+- **Claude's Linux runtime:** Node 24.24.0 + npm 11.21.3 (same as Chris's Windows), installed only inside Claude's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
+  `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24.24.0 npm@11.21.3`
+  then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.24.0) and `npm --version` (11.21.3) before running anything.
 - **node_modules is platform-specific.** Some build tools ship separate Linux and Windows binaries. The lockfile covers both, so whoever switches sides runs `npm ci` first: Chris before his Windows test runs, Claude before its Linux checks. `node_modules/` is never committed.
 
 ## Brand
