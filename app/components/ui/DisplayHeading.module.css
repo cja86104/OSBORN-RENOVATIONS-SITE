@@ -1,0 +1,16 @@
+.heading {
+  color: var(--on-surface, inherit);
+  text-wrap: balance;
+}
+
+.hero {
+  font-size: var(--text-hero);
+}
+
+.section {
+  font-size: var(--text-section);
+}
+
+.page {
+  font-size: var(--text-page);
+}

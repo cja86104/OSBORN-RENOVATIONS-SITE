@@ -1,0 +1,43 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding: var(--space-3) var(--space-5);
+  border: 2px solid;
+  border-radius: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--duration-quick) var(--ease-out),
+    color var(--duration-quick) var(--ease-out);
+}
+
+.onDark {
+  border-color: var(--color-chalk);
+  background-color: var(--color-chalk);
+  color: var(--color-graphite);
+}
+
+.onDark:hover {
+  background-color: transparent;
+  color: var(--color-chalk);
+}
+
+.onLight {
+  border-color: var(--color-graphite);
+  background-color: var(--color-graphite);
+  color: var(--color-chalk);
+}
+
+.onLight:hover {
+  background-color: transparent;
+  color: var(--color-graphite);
+}
