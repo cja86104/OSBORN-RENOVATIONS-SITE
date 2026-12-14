@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) is implemented and all gates pass, including the Vercel check (osborn-site-sigma.vercel.app) and physical iPhone Safari. Awaiting Chris's acceptance. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not begin Phase 2 until Chris signs off Phase 1.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026. Phase 2 (Osborn Grey design system, layout and navigation) is in progress: design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 

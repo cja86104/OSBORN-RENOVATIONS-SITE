@@ -1,6 +1,6 @@
 # Phase 1 — Foundation and quality gates
 
-**State:** Authorized by Chris on 11 December 2026. Implemented by Claude on 11 December 2026. All gates pass, including the Vercel check and physical iPhone Safari. **Acceptance requested from Chris.** Phase 0 is accepted. The master blueprint controls this document.
+**State:** Authorized by Chris on 11 December 2026. Implemented by Claude on 11 December 2026. All gates pass, including the Vercel check and physical iPhone Safari. **Accepted by Chris on 11 December 2026.** Phase 0 is accepted. The master blueprint controls this document.
 
 ## Approved foundation selection (D02)
 
@@ -138,7 +138,7 @@ Difference from local emulation: Vercel redirects trailing-slash URLs (308) to t
 | Build asset sizes, independence from app configuration and mobile verification | Sizes recorded, pass. Builds with no app configuration. Emulated iPhone passed; physical iPhone Safari passed on Vercel |
 | Security and asset checks | Leak check and traversal tests pass; no assets published |
 | Vercel preview routing check | Passed — https://osborn-site-sigma.vercel.app (results above) |
-| Owner acceptance and Phase 2 authorization | Acceptance requested |
+| Owner acceptance and Phase 2 authorization | Phase 1 accepted by Chris, 11 December 2026. Phase 2 authorized |
 
 ## Recovery sequence (resolved 11 December 2026)
 
