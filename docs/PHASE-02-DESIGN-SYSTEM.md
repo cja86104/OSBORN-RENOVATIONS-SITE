@@ -1,6 +1,6 @@
 # Phase 2 — Osborn Grey design system, layout and navigation
 
-**State:** Authorized by Chris on 11 December 2026. Implemented by Claude, 11–14 December 2026 (laptop from 14 December). A fresh code review found 0 critical, 3 important and 9 minor issues; all 12 are fixed (below). Local gates pass. **Awaiting:** Chris's Playwright run of the fixes, his visual comparison against the mockup, the Vercel deployment check, the physical iPhone Safari checks (live home and 404, and the menu on the review build), then his acceptance. The master blueprint controls this document.
+**State:** Authorized by Chris on 11 December 2026. Implemented by Claude, 11–14 December 2026 (laptop from 14 December). A fresh code review found 0 critical, 3 important and 9 minor issues; all 12 are fixed (below). Local gates and Chris's Playwright run pass. **Awaiting:** Chris's visual comparison against the mockup, the Vercel deployment check, the physical iPhone Safari checks (live home and 404, and the menu on the review build), then his acceptance. The master blueprint controls this document.
 
 - Design (approved): [docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md](superpowers/specs/2026-12-11-phase-02-design-system-design.md)
 - Plan (9 tasks, executed natively, stopping after each for Chris): [docs/superpowers/plans/2026-12-11-phase-02-design-system.md](superpowers/plans/2026-12-11-phase-02-design-system.md)
@@ -92,7 +92,7 @@ Check: open Menu; try to scroll the page behind it with a finger (it must not mo
 | `npm run typecheck`, `npm run lint` | exit 0, 0 problems |
 | `npm run test:build` | 9/9 passed |
 | `npm run build:review` | exit 0; `/review/navigation` prerendered into `build-review/client` |
-| `npm run test:e2e` (Chris, Windows) | Before the review fixes: 62 listed, 58 passed, 4 skipped. After: pending (82 listed; 9 expected skips: skip link, desktop-header and wheel tests on the iPhone engine) |
+| `npm run test:e2e` (Chris, Windows) | After the review fixes: 82 listed, 73 passed, 9 skipped (skip link, desktop-header and wheel tests on the iPhone engine), 14 December 2026. Before them: 62 listed, 58 passed, 4 skipped |
 | Real Chrome (Claude) | Home and 404 at 1280, 390 and 320 px; review page at 320, 390, 768, 1023, 1024, 1100, 1280 and 1440 px, and 960–1600 px with a 20px default font: 0 overflow, 0 page errors. Menu: Back with it open, leaving the page with it open, focus after each kind of close, no taps while it fades |
 | Size | Home JavaScript 114.80 KiB gzip (budget 200); fonts and images 491.76 KiB worst case (budget 500) |
 
@@ -101,7 +101,7 @@ Check: open Menu; try to scroll the page behind it with a finger (it must not mo
 | Gate (blueprint Phase 2) | State |
 | --- | --- |
 | Design assets licensed and approved | Passed: every shipped asset is in docs/ASSET-REGISTER.md with source and approval |
-| Keyboard menus, focus, reduced motion | Passed in Chromium and emulated iPhone WebKit before the review fixes; rerun pending (menu.spec.ts) |
+| Keyboard menus, focus, reduced motion | Passed in Chromium and emulated iPhone WebKit (menu.spec.ts; Chris, Windows, 14 December 2026) |
 | No horizontal overflow | Production pages (no nav items yet): 320, 390, 768, 1280 px. Review page with every nav item: 320, 390, 640, 768, 1024, 1100, 1280, 1440 px, plus 960–1600 px with a 20px default font (Chromium) |
 | Real navigation only | Passed: items render only for published pages; the review page exists only in the review build (unit and build-output tests) |
 | Coherent reading order | Passed: skip link, header, one `main`, footer; one h1 per page |
