@@ -6,11 +6,26 @@ Phase 1 register. An entry records an identified reference, not permission to pu
 | --- | --- | --- | --- |
 | The Anatomy of a Build.png | Saved concept reference; architectural scene and layering | Design reference only; not in repository | Do not ship concept image as website or present as actual completed work |
 | Osborn Renovations: Built With Purpose.png | Saved concept reference; editorial and transformation treatment | Design reference only; not in repository | Do not ship concept image as website or present as actual completed work |
-| Restored Antique Bald Eagle Emblem.png | Candidate restored identity mark | Exact approved revision and rights unverified; not in repository | Client/Chris logo approval, provenance, usable formats |
+| Osborn wordmark and eagle emblem (company logo) | Contractor OS repo `docs/design/2026-12-08-locked-mockups/osborn-wordmark-navy.png` and `osborn-eagle-emblem.png` | **Approved** by Chris, 11 December 2026, as the actual company logo; chalk and graphite recolours approved for the public site. No vector version exists | See published assets below |
 | Architectural scene geometry, materials and stills | Phase 4 asset pipeline | Not created | Renderer/asset pipeline approval, rights, architectural plausibility, verified performance |
-| Web fonts | Phase 2 typography | No selected files | Verify explicit web-use license, subset/weight and provenance |
+| Web fonts | Phase 2 typography | **Approved** by Chris, 11 December 2026: Antonio and Hanken Grotesk via Fontsource 5.3.1, OFL-1.1 | See published assets below |
 | Actual Osborn project photos / before-after pairs | Phase 5 editorial portfolio | No approved publication assets recorded | Owner release, homeowner consent, accurate caption, safe derivative, withdrawal process |
 | Contractor OS public projection | Optional Phase 7 interface | No verified app publication contract | Recorded consent and owner release for each public derivative; version and revocation |
+
+## Published assets (Phase 2)
+
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Wordmark, chalk | Osborn Renovations logo (owner Osborn Renovations); derived from `osborn-wordmark-navy.png` by colour swap to #F0EFEB only, alpha unchanged, resized to 357 × 96 | Company logo, approved for recolour | Chris, 2026-12-11 | `app/assets/brand/wordmark-chalk.png` (hashed in build) | Alt "Osborn Renovations" when it is the home link | None in image | Delete the file and its imports; rebuild |
+| Wordmark, graphite | As above, colour #242526 | As above | Chris, 2026-12-11 | `app/assets/brand/wordmark-graphite.png` | As above | None | As above |
+| Favicon | Derived from `osborn-eagle-emblem.png`, resized to 32 × 32 | Company logo | Chris, 2026-12-11 | `public/favicon.png` | Decorative | None | Delete file and its `<link>` |
+| Apple touch icon | Emblem resized to 150 × 150 on a #F0EFEB 180 × 180 square | Company logo | Chris, 2026-12-11 | `public/apple-touch-icon.png` | Decorative | None | As above |
+| Granite texture (1800, 900 wide) | Generated for this project by Claude (procedural noise, no third-party imagery); owner Allen Code Co. for Osborn Renovations | Approved design asset; fingerprints in `app/styles/textures/manifest.json`; files carry a C2PA content-credentials block (accepted by Chris, 12 December 2026) | Chris, 2026-12-11 | `app/styles/textures/granite-1800.jpg`, `granite-900.jpg` | Decorative background | None | Replace in CSS, delete files and manifest entries |
+| Concrete texture (1800, 900 wide) | As above | As above | Chris, 2026-12-11 | `app/styles/textures/concrete-1800.jpg`, `concrete-900.jpg` | Decorative background | None | As above |
+| Antonio 700 (latin) | Fontsource `@fontsource/antonio` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 in build assets | — | — | Remove package and imports |
+| Hanken Grotesk variable | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 in build assets | — | — | Remove package and imports |
+
+Design references (not shipped): `docs/design/2026-12-11-phase-02-mockup/` holds the approved Phase 2 mockup and its images.
 
 ## Required record for a future published asset
 

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Osborn site look, Phase 2</title>
+<meta name="claude:search" content="Design mockup for the Osborn Renovations homepage in the Osborn Grey material palette: granite opening with the eagle wordmark and the line We build what's next beside a marked 3D house stage, then steel, concrete and paper sections for the people, before-and-after work and craftsmanship, and a footer. A switch tries three condensed headline fonts. Phone menu included.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/oswald@5.3.1/latin-600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow-condensed@5.3.1/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/latin-700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/index.css">
+<style>
+:root{--graphite:#242526;--granite:#393A39;--steel:#565857;--osborn:#828480;--pewter:#B4B6B2;--concrete:#D6D5D0;--chalk:#F0EFEB;--display:"Oswald",Impact,sans-serif;--dw:600;--sans:"Hanken Grotesk Variable","Hanken Grotesk",system-ui,sans-serif;color-scheme:light}
+:root[data-font=barlow]{--display:"Barlow Condensed",Impact,sans-serif;--dw:700}
+:root[data-font=antonio]{--display:"Antonio",Impact,sans-serif;--dw:700}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#cfcec9;color:var(--graphite);font:16px/1.55 var(--sans);overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+.intro h1{font:var(--dw) 40px/1 var(--display);text-transform:uppercase;margin:0 0 10px}
+.intro p{max-width:74ch;margin:0 0 8px}
+.note{font-size:13px;color:var(--steel);margin:0}
+.fonts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 26px;align-items:center}
+.fonts b{margin-right:6px}
+.fonts button{font:600 15px var(--sans);min-height:44px;padding:0 16px;border:2px solid var(--granite);background:transparent;color:var(--granite);border-radius:0;cursor:pointer}
+.fonts button[aria-pressed=true]{background:var(--granite);color:var(--chalk)}
+.fonts button:focus-visible{outline:3px solid var(--graphite);outline-offset:2px}
+.frame{box-shadow:0 22px 60px rgba(0,0,0,.3);overflow:hidden}
+.d{font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;line-height:.92;letter-spacing:.005em}
+.kicker{font:600 13px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;display:flex;gap:10px;align-items:center;margin:0 0 18px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.btn{display:inline-flex;gap:12px;align-items:center;font:700 15px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;padding:16px 22px;text-decoration:none;border:2px solid;border-radius:0}
+.btn.chalk{background:var(--chalk);color:var(--graphite);border-color:var(--chalk)}
+.btn.dark{background:var(--graphite);color:var(--chalk);border-color:var(--graphite)}
+.btn:focus-visible{outline:3px solid var(--pewter);outline-offset:3px}
+/* granite: large non-repeating grain + directional light, no visible tile */
+.granite{background:url("granite.jpg") center/cover,var(--granite)}
+.concrete{background:url("concrete.jpg") center/cover,var(--concrete)}
+.paper{background:linear-gradient(rgba(240,239,235,.62),rgba(240,239,235,.62)),url("concrete.jpg") center/cover,var(--chalk)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="intro">
+<h1>Osborn Grey: built from the ground up</h1>
+<p>Your seven material tones, the page getting lighter as the house comes together: granite, then weathered steel, poured concrete and architectural paper. Condensed headlines, square buttons, asymmetric layout. The logo is your real wordmark from the app, recoloured to chalk, not redrawn.</p>
+<p class="note">Mockup only. "We build what's next." is your provisional line; other text is sample text and the photo spaces are marked, because only real, approved Osborn photos go on the site.</p>
+</div>
+<div class="fonts" role="group" aria-label="Headline font"><b>Try the headline font:</b>
+<button type="button" data-f="oswald" aria-pressed="true">Oswald</button>
+<button type="button" data-f="barlow" aria-pressed="false">Barlow Condensed</button>
+<button type="button" data-f="antonio" aria-pressed="false">Antonio</button>
+</div>
+
+<div class="frame">
+<style>
+.hd{display:flex;align-items:center;gap:28px;padding:22px clamp(16px,4vw,48px);border-bottom:1px solid rgba(180,182,178,.25)}
+.hd img{height:42px;width:auto;display:block}
+.nav{display:flex;gap:28px;margin-left:auto;align-items:center;flex-wrap:wrap}
+.nav a{color:var(--chalk);text-decoration:none;font:600 14px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;padding:12px 0}
+.nav a:hover,.nav a:focus-visible{text-decoration:underline;text-underline-offset:7px;outline:none}
+.nav .sep{width:1px;height:28px;background:rgba(180,182,178,.4)}
+.hero{color:var(--chalk);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);padding:clamp(36px,6vw,72px) clamp(16px,4vw,48px) 28px;align-items:center}
+.hero .kicker{color:var(--pewter)}
+.hero h2{font-size:clamp(56px,9vw,124px);margin:0 0 26px}
+.hero hr{width:56px;border:0;border-top:2px solid var(--pewter);margin:0 0 18px}
+.hero p{color:var(--chalk);font-size:18px;max-width:28ch;margin:0 0 28px}
+.stage{position:relative;aspect-ratio:16/11;display:grid;place-items:center;text-align:center;color:var(--pewter);font-size:14px;border:1px solid rgba(180,182,178,.35);background:radial-gradient(70% 60% at 55% 55%,rgba(240,239,235,.07),transparent 70%)}
+.stage img{width:min(34%,170px);opacity:.75;margin-bottom:12px}
+.call{position:absolute;font:600 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--chalk);border:1px solid var(--pewter);background:rgba(36,37,38,.75);padding:7px 9px}
+.dimh{position:absolute;left:18%;right:12%;top:14px;height:12px;border-left:1px solid var(--pewter);border-right:1px solid var(--pewter)}
+.dimh::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:1px solid var(--pewter)}
+.steps{display:flex;gap:clamp(12px,3vw,40px);align-items:center;padding:18px clamp(16px,4vw,48px) 30px;color:var(--pewter);flex-wrap:wrap}
+.steps span{display:flex;gap:10px;align-items:baseline;font:600 13px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+.steps b{font-family:var(--display);font-weight:var(--dw);font-size:30px;color:var(--chalk);letter-spacing:0}
+.steps .on{border-bottom:2px solid var(--chalk);padding-bottom:6px}
+.steps .arr{margin-left:auto;display:flex;gap:8px}
+.steps .arr button{width:44px;height:44px;border:1px solid var(--pewter);background:transparent;color:var(--chalk);font-size:18px}
+.s2{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px);color:var(--graphite);border-top:6px solid var(--steel)}
+.s2 h3,.s3 h3{font-size:clamp(48px,6.5vw,88px);margin:0 0 22px}
+.s2 .kicker,.s3 .kicker{color:var(--steel)}
+.s2 hr,.s3 hr{width:56px;border:0;border-top:2px solid var(--granite);margin:0 0 16px}
+.s2 p,.s3 p{font-size:17px;max-width:24ch;margin:0 0 24px}
+.ba{display:grid;grid-template-columns:1fr 1fr;position:relative;aspect-ratio:16/10;box-shadow:0 14px 30px rgba(36,37,38,.25)}
+.ph{display:grid;place-items:center;text-align:center;font-size:14px;color:var(--chalk);padding:14px;position:relative}
+.ph em{font-style:normal;position:absolute;top:14px;left:14px;font:700 12px/1 var(--sans);letter-spacing:.08em;text-transform:uppercase;background:var(--chalk);color:var(--graphite);padding:7px 9px}
+.ph.a{background:linear-gradient(160deg,#6a6c69,#4a4c4a)}
+.ph.b{background:linear-gradient(160deg,#8d8f8b,#5f615e)}
+.handle{position:absolute;left:50%;top:0;bottom:0;width:3px;margin-left:-1.5px;background:var(--chalk)}
+.handle::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--chalk);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.s3{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,8fr);gap:clamp(20px,3vw,40px);padding:clamp(40px,6vw,72px) clamp(16px,4vw,48px);color:var(--graphite);border-top:1px solid var(--concrete)}
+.mosaic{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-rows:1fr 1fr;gap:12px;aspect-ratio:16/10}
+.mosaic .ph:first-child{grid-row:span 2}
+.mosaic .ph{background:linear-gradient(160deg,#7b7d79,#585a57)}
+.ft{background:linear-gradient(rgba(36,37,38,.6),rgba(36,37,38,.6)),url("granite.jpg") center/cover,var(--graphite);color:var(--pewter);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:40px clamp(16px,4vw,48px)}
+.ft img{height:32px;width:auto;display:block;margin-bottom:14px}
+.ft small{font-size:13px}
+@media(max-width:820px){.hero,.s2,.s3{grid-template-columns:minmax(0,1fr)}.hd .nav{display:none}.ft{grid-template-columns:minmax(0,1fr)}.call{display:none}}
+</style>
+<header class="hd granite">
+  <img src="wordmark-chalk.png" alt="Osborn Renovations">
+  <nav class="nav" aria-label="Main"><a href="#">Services</a><a href="#">Our Work</a><a href="#">About</a><a href="#">Client Portal</a><span class="sep" aria-hidden="true"></span><a class="btn chalk" href="#" style="padding:13px 18px">Request an Estimate →</a></nav>
+</header>
+<section class="granite">
+  <div class="hero">
+    <div>
+      <p class="kicker">01 / The anatomy of a build</p>
+      <h2 class="d">We build what's next.</h2>
+      <hr>
+      <p>Sample line: full-service construction, from the ground up.</p>
+      <a class="btn chalk" href="#">Explore the build →</a>
+    </div>
+    <div class="stage">
+      <div class="dimh" aria-hidden="true"></div>
+      <span class="call" style="left:20%;top:22%">Roofing</span><span class="call" style="right:8%;top:30%">Structure</span>
+      <span class="call" style="left:6%;top:52%">Exterior</span><span class="call" style="right:6%;top:62%">Finish</span>
+      <span class="call" style="left:22%;bottom:10%">Foundation</span>
+      <div><img src="emblem-chalk.png" alt=""><br>The interactive 3D cutaway house (Phase 4).<br>Callouts mark each system and lead to its service.</div>
+    </div>
+  </div>
+  <div class="steps"><span class="on"><b>01</b>Foundation</span><span><b>02</b>Structure</span><span><b>03</b>Finish</span><span class="arr"><button type="button" aria-label="Previous stage">←</button><button type="button" aria-label="Next stage">→</button></span></div>
+</section>
+<section class="s2 concrete">
+  <div><p class="kicker">02 / The people behind the build</p><h3 class="d">Built with purpose.</h3><hr><p>Sample line: from first conversation to final detail.</p></div>
+  <div class="ba" aria-label="Before and after comparison (mockup)"><div class="ph a"><em>In the making</em>Real Osborn job photo, before (Phase 5)</div><div class="ph b"><em>Complete</em>Same job, finished (Phase 5)</div><div class="handle" aria-hidden="true"></div></div>
+</section>
+<section class="s3 paper">
+  <div><p class="kicker">03 / The craftsmanship</p><h3 class="d">Every detail. Every trade.</h3><hr><p>Sample line: expert craftsmanship across every phase of your project.</p><a class="btn dark" href="#">Start your project →</a></div>
+  <div class="mosaic"><div class="ph">Crew at work (real photo, Phase 5)</div><div class="ph">Detail close-up</div><div class="ph">Finished room</div></div>
+</section>
+<footer class="ft">
+  <div><img src="wordmark-chalk.png" alt="Osborn Renovations"><small>© Osborn Renovations · Privacy · Accessibility</small></div>
+  <nav class="nav" aria-label="Footer"><a href="#">Services</a><a href="#">Our Work</a><a href="#">About</a><a href="#">Client Portal</a></nav>
+</footer>
+</div>
+
+<h2 class="d" style="font-size:34px;margin:44px 0 14px">Phone: opening and open menu</h2>
+<style>
+.phones{display:flex;flex-wrap:wrap;gap:24px}
+.pn{width:min(100%,340px);border-radius:28px;overflow:hidden;border:8px solid #1a1b1c;color:var(--chalk);box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.pn .bar{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid rgba(180,182,178,.25)}
+.pn .bar img{height:30px}
+.mb{font:700 14px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--chalk);background:none;border:2px solid var(--pewter);padding:0 14px;min-height:44px;border-radius:0}
+.pn .body{padding:34px 18px 40px}
+.pn h2{font-size:64px;margin:0 0 18px}
+.pn .body p{margin:0 0 24px}
+.menu{padding:8px 18px 30px}
+.menu a{display:block;font-family:var(--display);font-weight:var(--dw);text-transform:uppercase;font-size:38px;line-height:1.1;color:var(--chalk);text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(180,182,178,.25)}
+.menu .btn{font-family:var(--sans);font-size:15px;line-height:1;margin-top:24px;justify-content:center;display:flex}
+</style>
+<div class="phones">
+  <div class="pn granite"><div class="bar"><img src="wordmark-chalk.png" alt="Osborn Renovations"><button class="mb" type="button">Menu</button></div>
+    <div class="body"><p class="kicker" style="color:var(--pewter)">01 / The anatomy of a build</p><h2 class="d">We build what's next.</h2><p>Sample line for the opening.</p><a class="btn chalk" href="#">Explore the build →</a></div></div>
+  <div class="pn granite"><div class="bar"><img src="wordmark-chalk.png" alt="Osborn Renovations"><button class="mb" type="button">Close</button></div>
+    <nav class="menu" aria-label="Main"><a href="#">Services</a><a href="#">Our Work</a><a href="#">About</a><a href="#">Client Portal</a><a class="btn chalk" href="#">Request an Estimate →</a></nav></div>
+</div>
+<p class="note" style="margin-top:18px">Text on dark tones is chalk or pewter; Osborn Grey #828480 is kept for large or decorative use, since it is too light for small text. Menu items only show once their page exists.</p>
+</div>
+<script>
+{
+  const btns=[...document.querySelectorAll(".fonts button")];
+  for(const b of btns){
+    b.addEventListener("click",()=>{
+      document.documentElement.dataset.font=b.dataset.f;
+      for(const o of btns) o.setAttribute("aria-pressed",String(o===b));
+    });
+  }
+}
+</script>
+</body>
+</html>
