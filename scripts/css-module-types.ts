@@ -61,6 +61,14 @@ export async function findCssModules(root: string): Promise<string[]> {
     .sort();
 }
 
+/**
+ * True when a declaration on disk matches what the generator would write. Line endings are
+ * ignored, so a Windows checkout (Git may convert files to CRLF) is not reported as stale.
+ */
+export function declarationIsCurrent(current: string | null, expected: string): boolean {
+  return current !== null && current.replaceAll("\r\n", "\n") === expected;
+}
+
 async function readIfExists(path: string): Promise<string | null> {
   try {
     return await readFile(path, "utf8");
@@ -75,7 +83,7 @@ async function run(check: boolean): Promise<void> {
     const expected = renderDeclaration(extractClassNames(await readFile(cssPath, "utf8")));
     const declarationPath = declarationPathFor(cssPath);
     const current = await readIfExists(declarationPath);
-    if (current === expected) {
+    if (declarationIsCurrent(current, expected)) {
       continue;
     }
     const label = relative(join(APP_DIR, ".."), declarationPath);

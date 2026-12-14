@@ -1,0 +1,83 @@
+.dialog {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  overflow-y: auto;
+  /* Closed: fades out and can no longer be tapped while it does. */
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-out),
+    display var(--duration-base) allow-discrete,
+    overlay var(--duration-base) allow-discrete;
+}
+
+.dialog[open] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+  }
+}
+
+.dialog::backdrop {
+  background-color: transparent;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-4) var(--gutter);
+  border-bottom: 1px solid var(--surface-rule);
+}
+
+.wordmark {
+  width: auto;
+  height: 2rem;
+}
+
+.close {
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding: 0 var(--space-4);
+  border: 2px solid var(--surface-control);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--on-surface);
+  font-size: var(--text-small);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.nav {
+  padding: var(--space-3) var(--gutter) var(--space-7);
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  border-bottom: 1px solid var(--surface-rule);
+}
+
+.item > * {
+  padding-block: var(--space-3);
+}
+
+.buttonItem {
+  margin-top: var(--space-6);
+}

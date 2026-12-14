@@ -3,6 +3,7 @@ node_modules/
 
 # Build and generated output
 build/
+build-review/
 .react-router/
 
 # Test output

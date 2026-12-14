@@ -1,0 +1,20 @@
+.section {
+  padding-block: var(--space-9);
+}
+
+.content {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.body {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--on-surface);
+  font-size: var(--text-body);
+}
+
+.anchor {
+  scroll-margin-top: var(--space-5);
+}

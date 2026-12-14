@@ -4,7 +4,7 @@ import reactHooks from "eslint-plugin-react-hooks";
 import tseslint from "typescript-eslint";
 
 export default defineConfig(
-  globalIgnores(["build/", ".react-router/", "node_modules/", "test-results/", "playwright-report/", ".superpowers/"]),
+  globalIgnores(["build/", "build-review/", ".react-router/", "node_modules/", "test-results/", "playwright-report/", ".superpowers/"]),
   js.configs.recommended,
   tseslint.configs.strictTypeChecked,
   tseslint.configs.stylisticTypeChecked,

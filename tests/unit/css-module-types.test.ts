@@ -2,6 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
+  declarationIsCurrent,
   declarationPathFor,
   extractClassNames,
   findCssModules,
@@ -37,6 +38,19 @@ describe("renderDeclaration", () => {
   });
 });
 
+describe("declarationIsCurrent", () => {
+  it("treats a Windows (CRLF) checkout of an up-to-date declaration as current", () => {
+    const expected = renderDeclaration(["bar", "header"]);
+    expect(declarationIsCurrent(expected.replaceAll("\n", "\r\n"), expected)).toBe(true);
+  });
+
+  it("reports a missing or different declaration as out of date", () => {
+    const expected = renderDeclaration(["bar"]);
+    expect(declarationIsCurrent(null, expected)).toBe(false);
+    expect(declarationIsCurrent(renderDeclaration(["menu"]), expected)).toBe(false);
+  });
+});
+
 describe("declarationPathFor", () => {
   it("names the declaration so TypeScript pairs it with the stylesheet", () => {
     expect(declarationPathFor("/x/Header.module.css")).toBe("/x/Header.module.d.css.ts");
@@ -48,7 +62,7 @@ describe("CSS module declarations in app/", () => {
     for (const cssPath of await findCssModules(APP_DIR)) {
       const css = await readFile(cssPath, "utf8");
       const declaration = await readFile(declarationPathFor(cssPath), "utf8");
-      expect(declaration, cssPath).toBe(renderDeclaration(extractClassNames(css)));
+      expect(declarationIsCurrent(declaration, renderDeclaration(extractClassNames(css))), cssPath).toBe(true);
     }
   });
 });

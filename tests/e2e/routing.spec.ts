@@ -1,51 +1,9 @@
-import { test as base, expect, type Page } from "@playwright/test";
-
-/**
- * Every test fails if the page throws, logs a console error, or a request fails or
- * returns an error for a built asset. A broken client bundle must not pass silently
- * just because the prerendered HTML looks right.
- */
-const test = base.extend<{ pageProblems: string[] }>({
-  pageProblems: [
-    async ({ page }, use) => {
-      const problems: string[] = [];
-      page.on("pageerror", (error) => {
-        problems.push(`page error: ${error.message}`);
-      });
-      page.on("console", (message) => {
-        // A 404 document is logged by the browser as "Failed to load resource"; that is the
-        // expected status, and failing assets are caught precisely by the listeners below.
-        if (message.type() === "error" && !message.text().startsWith("Failed to load resource")) {
-          problems.push(`console error: ${message.text()}`);
-        }
-      });
-      page.on("requestfailed", (request) => {
-        problems.push(`request failed: ${request.url()} (${request.failure()?.errorText ?? "unknown"})`);
-      });
-      page.on("response", (response) => {
-        // Only files the page loads count here; the status of the page itself is asserted by each test
-        // (navigating to "/assets/" is expected to return the 404 page).
-        const isLoadedAsset = !response.request().isNavigationRequest();
-        if (isLoadedAsset && new URL(response.url()).pathname.startsWith("/assets/") && response.status() >= 400) {
-          problems.push(`asset ${String(response.status())}: ${response.url()}`);
-        }
-      });
-      await use(problems);
-      expect(problems).toEqual([]);
-    },
-    { auto: true },
-  ],
-});
-
-async function expectNoHorizontalOverflow(page: Page): Promise<void> {
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-}
+import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 
 test("home page loads with status 200", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "Osborn Renovations" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
   await expect(page).toHaveTitle("Osborn Renovations");
   await expectNoHorizontalOverflow(page);
 });
@@ -53,7 +11,7 @@ test("home page loads with status 200", async ({ page }) => {
 test("home page ignores tracking query strings", async ({ page }) => {
   const response = await page.goto("/?utm_source=test");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "Osborn Renovations" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
 });
 
 for (const path of ["/does-not-exist", "/services/kitchens/extra", "/404", "/assets", "/assets/"]) {
@@ -70,7 +28,7 @@ test("not-found page links back to the home page", async ({ page }) => {
   await page.goto("/does-not-exist");
   await page.getByRole("link", { name: "Go to the home page" }).click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Osborn Renovations" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
 });
 
 test("not-found page hydrates at a nested unknown URL and navigates without a reload", async ({ page }) => {
@@ -95,8 +53,37 @@ test("not-found page hydrates at a nested unknown URL and navigates without a re
   });
   await link.click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1, name: "Osborn Renovations" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
   await expect(page).toHaveTitle("Osborn Renovations");
   const keptMarker = await page.evaluate(() => "e2eSamePageMarker" in window);
   expect(keptMarker).toBe(true);
 });
+
+test("keyboard users can skip straight to the page content", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-chromium", "Tab navigation is a desktop keyboard behaviour");
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+});
+
+for (const path of ["/", "/does-not-exist"]) {
+  test(`footer sits at the bottom of the screen on a short page (${path})`, async ({ page }) => {
+    await page.goto(path);
+    const viewportHeight = page.viewportSize()?.height ?? 0;
+    const footer = await page.locator("footer").boundingBox();
+    expect(footer).not.toBeNull();
+    expect((footer?.y ?? 0) + (footer?.height ?? 0)).toBeGreaterThanOrEqual(viewportHeight - 1);
+  });
+}
+
+for (const width of [320, 390, 768, 1280]) {
+  for (const path of ["/", "/does-not-exist"]) {
+    test(`no sideways scrolling at ${String(width)}px on ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await expectNoHorizontalOverflow(page);
+    });
+  }
+}

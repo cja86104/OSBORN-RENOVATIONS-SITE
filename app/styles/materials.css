@@ -1,7 +1,8 @@
 /*
  * Material surfaces (spec §3.1, §3.3). A section declares one material and inherits
  * its background and the text, muted-text, rule and focus colours that stay readable
- * on every part of it. Components use --on-surface* and --surface-* only.
+ * on every part of it (--surface-control is the border of controls such as Menu and Close).
+ * Components use --on-surface* and --surface-* only.
  * Textures: phone size by default, desktop size from 900px. The flat colour underneath
  * keeps text readable if a texture fails to load.
  */
@@ -17,6 +18,7 @@
 }
 
 .material-graphite {
+  --surface-control: var(--color-pewter);
   --on-surface: var(--color-chalk);
   --on-surface-muted: var(--color-pewter);
   --surface-rule: color-mix(in srgb, var(--color-pewter) 30%, transparent);
@@ -33,6 +35,7 @@
 }
 
 .material-granite {
+  --surface-control: var(--color-pewter);
   --on-surface: var(--color-chalk);
   /* Pewter measures 4.34:1 on the lightest granite patches, under the 4.5:1 small-text minimum,
      so small secondary text is chalk here; pewter stays for large type, rules and details. */
@@ -44,6 +47,7 @@
 }
 
 .material-steel {
+  --surface-control: var(--color-pewter);
   --on-surface: var(--color-chalk);
   --on-surface-muted: var(--color-chalk);
   --surface-rule: color-mix(in srgb, var(--color-chalk) 30%, transparent);
@@ -52,6 +56,7 @@
 }
 
 .material-concrete {
+  --surface-control: var(--color-steel);
   --on-surface: var(--color-graphite);
   --on-surface-muted: var(--color-granite);
   --surface-rule: color-mix(in srgb, var(--color-steel) 35%, transparent);
@@ -61,6 +66,7 @@
 }
 
 .material-paper {
+  --surface-control: var(--color-steel);
   --on-surface: var(--color-graphite);
   --on-surface-muted: var(--color-granite);
   --surface-rule: color-mix(in srgb, var(--color-steel) 30%, transparent);

@@ -42,6 +42,9 @@ beforeAll(async () => {
   await writeFile(join(siteDir, "404.html"), "<h1>Page not found</h1>");
   await writeFile(join(siteDir, "about", "index.html"), "<h1>About</h1>");
   await writeFile(join(siteDir, "assets", "app.js"), "export {};");
+  await writeFile(join(siteDir, "assets", "granite.jpg"), "jpeg");
+  await writeFile(join(siteDir, "assets", "antonio.woff"), "woff");
+  await writeFile(join(siteDir, "assets", "antonio.woff2"), "woff2");
   // A secret-looking file just outside the served folder, for traversal attempts.
   await writeFile(join(workDir, "package.json"), '{ "name": "outside-root" }');
 
@@ -82,6 +85,12 @@ describe("createStaticServer", () => {
     const res = await rawRequest("/assets/app.js");
     expect(res.status).toBe(200);
     expect(res.contentType).toBe("text/javascript; charset=utf-8");
+  });
+
+  it("serves textures and fonts with the types real hosting uses", async () => {
+    expect((await rawRequest("/assets/granite.jpg")).contentType).toBe("image/jpeg");
+    expect((await rawRequest("/assets/antonio.woff")).contentType).toBe("font/woff");
+    expect((await rawRequest("/assets/antonio.woff2")).contentType).toBe("font/woff2");
   });
 
   it("ignores the query string", async () => {

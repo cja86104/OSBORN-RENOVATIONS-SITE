@@ -15,8 +15,8 @@ function renderAt(path: string): string {
 }
 
 describe("home route", () => {
-  it("renders the company name as the page heading", () => {
-    expect(renderAt("/")).toContain("<h1>Osborn Renovations</h1>");
+  it("renders the provisional headline as the page heading", () => {
+    expect(renderAt("/")).toMatch(/<h1 class="[^"]*">We build what&#x27;s next\.<\/h1>/);
   });
 
   it("titles the page with the company name and keeps it out of search until Phase 3", () => {
@@ -27,7 +27,7 @@ describe("home route", () => {
 describe("not-found route", () => {
   it("renders the not-found heading and a link home for unknown paths", () => {
     const html = renderAt("/does-not-exist");
-    expect(html).toContain("<h1>Page not found</h1>");
+    expect(html).toMatch(/<h1 class="[^"]*">Page not found<\/h1>/);
     expect(html).toContain('href="/"');
     expect(html).toContain("Go to the home page");
   });

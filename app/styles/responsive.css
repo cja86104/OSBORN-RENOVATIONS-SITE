@@ -2,7 +2,8 @@
  * Breakpoints (CSS custom media is not yet supported, so components use these literal values):
  *   600px  large phones / small tablets
  *   900px  desktop textures
- *   960px  desktop header (inline navigation; Menu button below this)
+ *   64em   desktop header (inline navigation; Menu button below this). In em so it follows the
+ *          browser's default font size: 1024px at 16px. MobileMenu's DESKTOP_QUERY must match.
  */
 
 .container {

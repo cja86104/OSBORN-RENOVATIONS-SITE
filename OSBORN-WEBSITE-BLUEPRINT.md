@@ -2,7 +2,7 @@
 
 **Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
 
-**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 in progress. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 implemented; awaiting code review, Chris's visual and physical iPhone checks and acceptance. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
@@ -181,13 +181,19 @@ Renderer/loader, file formats and tooling are not yet approved. Phase 4 begins b
 
 ### 06.1 · Palette
 
+The Osborn Grey palette (approved by Chris 11 December 2026, Phase 2; replaces the v1.0 proposal). The site opens dark and moves into light: granite, weathered steel, poured concrete, architectural paper, with a graphite footer.
+
 | Token | Value | Intended use |
 | --- | --- | --- |
-| graphite | #191919 | Dark architectural surfaces and high-contrast headlines on light |
-| steel | #414347 | Supporting dark surfaces, fine rules |
-| osborn-grey | #818489 | Neutral midtones; decorative or large text only if measured contrast passes |
-| concrete | #C2C3C3 | Technical diagram surfaces and boundaries |
-| chalk | #F1F0ED | Warm neutral page fields and high-contrast type on dark |
+| graphite | #242526 | Deep recesses, footer, text on light surfaces |
+| granite | #393A39 | Primary dark (textured) surface |
+| steel | #565857 | Structural surfaces, section seams |
+| osborn-grey | #828480 | Brand accents and material transitions; never body text |
+| pewter | #B4B6B2 | Secondary text and details on dark; large text only on steel |
+| concrete | #D6D5D0 | Lighter (textured) content sections |
+| chalk | #F0EFEB | Text on dark; brightest editorial surfaces |
+
+Implementation and measured contrast: docs/PHASE-02-DESIGN-SYSTEM.md and `app/styles/tokens.css` / `materials.css` (the only place hex values live).
 
 Define actual semantic tokens for background, foreground, muted text, border, focus, interactive, error and success. Verify contrast on rendered backgrounds; the named palette is not a blanket guarantee. Use clear textual state indicators and a visible keyboard focus ring. Any restrained accent requires approval rather than drifting into the app's navy-and-gold administration identity.
 
@@ -514,7 +520,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | --- | --- | --- |
 | 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
 | 1 · Foundation | Accepted by Chris (2026-12-11) — all gates passed incl. Vercel (osborn-site-sigma.vercel.app) and physical iPhone Safari | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
-| 2 · Design system | Planned | None |
+| 2 · Design system | Implemented; awaiting code review, Chris's visual and physical iPhone checks and acceptance | Osborn Grey tokens and materials, self-hosted fonts, logo recolours, site shell, phone menu (review build); fresh code review: 12 findings, all fixed; unit 72/72, build-output 9/9 (2026-12-14); Playwright rerun pending. See docs/PHASE-02-DESIGN-SYSTEM.md. |
 | 3 · Public content | Planned | None |
 | 4 · Anatomy of a Build | Planned | None |
 | 5 · Portfolio | Planned | None |
@@ -533,6 +539,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-11 | v1.0.2 Phase 1 implementation | Blockers resolved (Node 24.24.0 via nvm-windows; registry reachable). TypeScript pinned to 6.0.3 for typescript-eslint compatibility. Home shows the company name only; all pages noindexed until Phase 3; Firefox coverage moved to Phase 8 (Chris). No scope change. |
 | 2026-12-11 | v1.0.3 Phase 1 accepted | Chris accepted Phase 1 after the Vercel check (osborn-site-sigma.vercel.app) and physical iPhone Safari passed, and authorized Phase 2. |
 | 2026-12-13 | v1.0.4 No intro | Chris cancelled the proposed eagle introduction: no intro or loading preview before the site; the no-waiting rule stands. |
+| 2026-12-14 | v1.0.5 Phase 2 palette | §06.1 palette replaced by the Osborn Grey palette Chris approved on 11 December 2026 (adds granite and pewter; new values). Phase 2 implemented; acceptance pending. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 

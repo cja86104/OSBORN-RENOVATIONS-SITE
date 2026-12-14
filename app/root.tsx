@@ -1,6 +1,23 @@
 import type { ReactNode } from "react";
-import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router";
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, useMatches } from "react-router";
+import type { Route } from "./+types/root";
+import { SiteFooter } from "./components/navigation/SiteFooter.tsx";
+import { SiteHeader } from "./components/navigation/SiteHeader.tsx";
+import { FOOTER_LEGAL_NAV, PRIMARY_NAV, availableNavItems } from "./components/navigation/nav-items.ts";
+import { MAIN_CONTENT_ID, showsSiteShell } from "./components/navigation/site-shell.ts";
+import { CLIENT_PORTAL_URL } from "./site-config.ts";
+import { PRERENDERED_PATHS } from "./site-routes.ts";
 import "./styles/global.css";
+
+const NAV_ITEMS = availableNavItems(PRIMARY_NAV, PRERENDERED_PATHS, CLIENT_PORTAL_URL);
+const LEGAL_ITEMS = availableNavItems(FOOTER_LEGAL_NAV, PRERENDERED_PATHS, CLIENT_PORTAL_URL);
+
+export function links(): Route.LinkDescriptors {
+  return [
+    { rel: "icon", href: "/favicon.png", type: "image/png" },
+    { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+  ];
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -21,5 +38,20 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  const matches = useMatches();
+  if (!matches.every((match) => showsSiteShell(match.handle))) {
+    return <Outlet />;
+  }
+  return (
+    <>
+      <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
+        Skip to content
+      </a>
+      <SiteHeader items={NAV_ITEMS} />
+      <main id={MAIN_CONTENT_ID} tabIndex={-1}>
+        <Outlet />
+      </main>
+      <SiteFooter items={NAV_ITEMS} legal={LEGAL_ITEMS} />
+    </>
+  );
 }

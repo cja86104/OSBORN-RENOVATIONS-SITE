@@ -1,0 +1,14 @@
+.opening {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: flex-end;
+  min-height: min(42rem, 70dvh);
+}
+
+.content {
+  padding-block: var(--space-9) var(--space-8);
+}
+
+.content h1 {
+  max-width: 9ch;
+}

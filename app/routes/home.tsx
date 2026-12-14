@@ -1,4 +1,7 @@
+import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
+import { Surface } from "../components/ui/Surface.tsx";
 import type { Route } from "./+types/home";
+import styles from "./home.module.css";
 
 export function meta(): Route.MetaDescriptors {
   return [
@@ -10,8 +13,13 @@ export function meta(): Route.MetaDescriptors {
 
 export default function Home() {
   return (
-    <main>
-      <h1>Osborn Renovations</h1>
-    </main>
+    <Surface material="granite" className={styles.opening}>
+      <div className={`container ${styles.content}`}>
+        {/* Chris's provisional headline until John Osborn approves his own line. */}
+        <DisplayHeading level={1} size="hero">
+          We build what's next.
+        </DisplayHeading>
+      </div>
+    </Surface>
   );
 }

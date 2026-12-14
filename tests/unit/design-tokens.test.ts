@@ -172,13 +172,36 @@ describe("materials", () => {
       const text = paletteColour(declarations.get("--on-surface"));
       const muted = paletteColour(declarations.get("--on-surface-muted"));
       const focus = paletteColour(declarations.get("--surface-focus"));
+      const control = paletteColour(declarations.get("--surface-control"));
       for (const background of backgrounds) {
         expect(contrast(text, background), `${name} text`).toBeGreaterThanOrEqual(4.5);
         expect(contrast(muted, background), `${name} muted text`).toBeGreaterThanOrEqual(4.5);
         expect(contrast(focus, background), `${name} focus ring`).toBeGreaterThanOrEqual(3);
+        expect(contrast(control, background), `${name} control border`).toBeGreaterThanOrEqual(3);
       }
     });
   }
+
+  it("components take colours from their surface, never straight from the palette", async () => {
+    // ButtonLink is the one exception: its tone prop picks a fixed chalk or graphite button (spec §3.6).
+    const modules = (await cssFilesUnder(join(APP_DIR, "components"))).filter(
+      (file) => file.endsWith(".module.css") && !file.endsWith("ButtonLink.module.css"),
+    );
+    expect(modules.length).toBeGreaterThan(0);
+    for (const file of modules) {
+      const css = (await readFile(file, "utf8")).replace(/\/\*[\s\S]*?\*\//g, "");
+      expect(css.includes("var(--color-"), relative(APP_DIR, file)).toBe(false);
+    }
+  });
+});
+
+describe("skip link", () => {
+  it("draws its focus ring inside its own chalk box, where graphite is clearly visible", async () => {
+    const css = (await readStyles("global.css")).replace(/\/\*[\s\S]*?\*\//g, "");
+    const rule = /\.skip-link:focus-visible\s*\{([^}]*)\}/.exec(css)?.[1] ?? "";
+    expect(rule).toContain("outline-color: var(--color-graphite)");
+    expect(rule).toMatch(/outline-offset:\s*calc\(-/);
+  });
 });
 
 describe("typography", () => {

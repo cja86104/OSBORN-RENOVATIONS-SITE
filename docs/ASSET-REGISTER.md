@@ -1,6 +1,6 @@
 # Public website asset register
 
-Phase 1 register. An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
+Register as of Phase 2 (checked 14 December 2026 against the shipped files). An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
 
 | Asset or asset category | Source / purpose | Status | Production authorization required |
 | --- | --- | --- | --- |
@@ -17,13 +17,13 @@ Phase 1 register. An entry records an identified reference, not permission to pu
 | Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Wordmark, chalk | Osborn Renovations logo (owner Osborn Renovations); derived from `osborn-wordmark-navy.png` by colour swap to #F0EFEB only, alpha unchanged, resized to 357 × 96 | Company logo, approved for recolour | Chris, 2026-12-11 | `app/assets/brand/wordmark-chalk.png` (hashed in build) | Alt "Osborn Renovations" when it is the home link | None in image | Delete the file and its imports; rebuild |
-| Wordmark, graphite | As above, colour #242526 | As above | Chris, 2026-12-11 | `app/assets/brand/wordmark-graphite.png` | As above | None | As above |
+| Wordmark, graphite | As above, colour #242526 | As above | Chris, 2026-12-11 | `app/assets/brand/wordmark-graphite.png` (in the repository for light surfaces; not used by any Phase 2 page, so not in the build) | As above | None | As above |
 | Favicon | Derived from `osborn-eagle-emblem.png`, resized to 32 × 32 | Company logo | Chris, 2026-12-11 | `public/favicon.png` | Decorative | None | Delete file and its `<link>` |
 | Apple touch icon | Emblem resized to 150 × 150 on a #F0EFEB 180 × 180 square | Company logo | Chris, 2026-12-11 | `public/apple-touch-icon.png` | Decorative | None | As above |
 | Granite texture (1800, 900 wide) | Generated for this project by Claude (procedural noise, no third-party imagery); owner Allen Code Co. for Osborn Renovations | Approved design asset; fingerprints in `app/styles/textures/manifest.json`; files carry a C2PA content-credentials block (accepted by Chris, 12 December 2026) | Chris, 2026-12-11 | `app/styles/textures/granite-1800.jpg`, `granite-900.jpg` | Decorative background | None | Replace in CSS, delete files and manifest entries |
 | Concrete texture (1800, 900 wide) | As above | As above | Chris, 2026-12-11 | `app/styles/textures/concrete-1800.jpg`, `concrete-900.jpg` | Decorative background | None | As above |
-| Antonio 700 (latin) | Fontsource `@fontsource/antonio` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 in build assets | — | — | Remove package and imports |
-| Hanken Grotesk variable | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 in build assets | — | — | Remove package and imports |
+| Antonio 700 (latin) | Fontsource `@fontsource/antonio` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2, with the package's woff fallback, in build assets | — | — | Remove package and imports |
+| Hanken Grotesk variable | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 (latin, latin-ext and vietnamese subsets) in build assets | — | — | Remove package and imports |
 
 Design references (not shipped): `docs/design/2026-12-11-phase-02-mockup/` holds the approved Phase 2 mockup and its images.
 

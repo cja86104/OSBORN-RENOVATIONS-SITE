@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const BASE_URL = "http://127.0.0.1:4173";
+// The local review build (npm run build:review) adds /review/navigation, where every menu item has a destination.
+const REVIEW_URL = "http://127.0.0.1:4174";
+const MENU_SPEC = "**/menu.spec.ts";
 
 export default defineConfig({
   testDir: "tests/e2e",
@@ -14,13 +17,28 @@ export default defineConfig({
   },
   // Firefox is added in Phase 8 (Chris, 2026-12-11). iPhone here is WebKit emulation, not a physical device.
   projects: [
-    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
-    { name: "mobile-webkit", use: { ...devices["iPhone 15"] } },
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] }, testIgnore: MENU_SPEC },
+    { name: "mobile-webkit", use: { ...devices["iPhone 15"] }, testIgnore: MENU_SPEC },
+    {
+      name: "review-desktop",
+      use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 800 }, baseURL: REVIEW_URL },
+      testMatch: MENU_SPEC,
+    },
+    { name: "review-mobile", use: { ...devices["iPhone 15"], baseURL: REVIEW_URL }, testMatch: MENU_SPEC },
   ],
-  webServer: {
-    command: "npm run build && node tests/e2e/serve.ts",
-    url: BASE_URL,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  // Started one after the other, so the two builds never run at the same time.
+  webServer: [
+    {
+      command: "npm run build && node tests/e2e/serve.ts",
+      url: BASE_URL,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+    {
+      command: "npm run build:review && node tests/e2e/serve.ts build-review/client 4174",
+      url: REVIEW_URL,
+      reuseExistingServer: false,
+      timeout: 120_000,
+    },
+  ],
 });

@@ -16,10 +16,19 @@ html {
 }
 
 body {
+  display: flex;
+  flex-direction: column;
   margin: 0;
   min-height: 100dvh;
   background-color: var(--color-granite);
   color: var(--color-chalk);
+}
+
+/* The page content grows so the footer always reaches the bottom of the screen. */
+main {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
 }
 
 h1,
@@ -48,6 +57,11 @@ button {
   outline-offset: var(--focus-ring-offset);
 }
 
+/* The skip link moves focus to <main tabindex="-1">; the container itself needs no ring. */
+main:focus {
+  outline: none;
+}
+
 .skip-link {
   position: absolute;
   top: var(--space-3);
@@ -64,6 +78,8 @@ button {
 .skip-link:focus-visible {
   transform: none;
   outline-color: var(--color-graphite);
+  /* Inside the chalk box: outside it the ring would sit on the granite header and barely show. */
+  outline-offset: calc(-2 * var(--focus-ring-width));
 }
 
 @media (prefers-reduced-motion: reduce) {

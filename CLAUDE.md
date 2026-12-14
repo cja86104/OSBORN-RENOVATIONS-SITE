@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026. Phase 2 (Osborn Grey design system, layout and navigation) is in progress: design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. See [docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md). Do not start a phase without Chris's go-ahead.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) is implemented and awaiting code review, Chris's visual and iPhone checks and his acceptance: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 
@@ -62,12 +62,18 @@ Exact versions are in README.md (Toolchain) and package.json. TypeScript stays o
 Commands (full table in README.md):
 - `npm ci`: install exactly from the lockfile (run first whenever switching between Windows and Linux)
 - `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:build`: Claude's gates; `npm run verify` runs all four
-- `npm run test:e2e`: Playwright (desktop Chromium + emulated iPhone 15 WebKit); Chris runs it on Windows
+- `npm run test:e2e`: Playwright; builds and serves both the production build (desktop Chromium + emulated iPhone 15 WebKit) and the review build (menu tests); Chris runs it on Windows
 - `npm run build`: static output in `build/client`; `npm run dev`: dev server
+- `npm run css-types`: regenerates the `X.module.d.css.ts` declaration next to every CSS Module; run it after adding or renaming a class (typecheck fails while any is missing or stale)
+- `npm run build:review`: local-only build in `build-review/` that adds `/review/navigation`, where every nav item has a destination; view it with `node tests/e2e/serve.ts build-review/client 4174` (add `0.0.0.0` to open it from a phone on the same Wi-Fi). Never deploy it (it is gitignored, and a build-output test proves production contains none of it)
 
 Project layout:
 - `app/site-routes.ts`: the only list of prerendered paths. Add a path only when its approved route and content exist.
-- `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages
+- `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages. `root.tsx` wraps every page in the site shell (skip link, header, one `main`, footer) unless the route exports `handle = { siteShell: false }` (only the review page)
+- `app/styles/`: `tokens.css` (the only file with hex colours), `materials.css`, `typography.css`, `motion.css`, `responsive.css`, `global.css`; textures and their measured `manifest.json` in `app/styles/textures/`
+- `app/components/ui/` (Surface, DisplayHeading, Kicker, ButtonLink) and `app/components/navigation/` (nav registry, header, phone menu, footer)
+- `app/site-config.ts`: `CLIENT_PORTAL_URL`, null until a verified https portal address is approved (Phase 7)
+- `config/build-mode.ts`: `IS_REVIEW_BUILD`, read only on the Node side (route table and build config)
 - `config/finalize-static-output.ts`: build step that creates the root `404.html` and removes the SPA fallback
 - `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
 - `vercel.json`: static Vercel deployment of `build/client`, no rewrites
@@ -86,11 +92,22 @@ Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Deskt
 - **Claude's Linux runtime:** Node 24.24.0 + npm 11.21.3 (same as Chris's Windows), installed only inside Claude's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
   `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24.24.0 npm@11.21.3`
   then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.24.0) and `npm --version` (11.21.3) before running anything.
+- **Machines:** Chris is working on his laptop (folder `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`) from 14 December 2026. His desktop holds an older uncommitted copy: discard it before pulling there.
 - **node_modules is platform-specific.** Some build tools ship separate Linux and Windows binaries. The lockfile covers both, so whoever switches sides runs `npm ci` first: Chris before his Windows test runs, Claude before its Linux checks. `node_modules/` is never committed.
 
-## Brand
+## Brand and design system (Phase 2)
 
-Osborn's identity is grey (John's crew calls him "Osborn grey"): graphite #191919, steel #414347, osborn-grey #818489, concrete #C2C3C3, chalk #F1F0ED, plus the Osborn eagle emblem. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent color needs Chris's approval.
+Osborn's identity is grey (John's crew calls him "Osborn grey"). The Osborn Grey palette (Chris, 11 December 2026): graphite #242526, granite #393A39, steel #565857, osborn-grey #828480, pewter #B4B6B2, concrete #D6D5D0, chalk #F0EFEB, plus the real Osborn wordmark and eagle emblem (recoloured only). Headlines Antonio 700, body Hanken Grotesk, both self-hosted. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent colour needs Chris's approval.
+
+Rules for every page and component:
+- Hex colours exist only in `app/styles/tokens.css` (test-enforced). Everything else uses the tokens.
+- Every section is a material (`Surface material="granite|steel|concrete|paper|graphite"`) and takes its text, muted-text, rule and focus colours from it (`--on-surface`, `--on-surface-muted`, `--surface-rule`, `--surface-focus`). Components never choose text colours on their own. A new text/surface pairing must pass the contrast test, including the measured texture extremes.
+- A changed texture must be re-measured and its manifest entry updated; the test fails on any hash mismatch.
+- Component styles live in the component's `.module.css` with a generated declaration (`npm run css-types`).
+- Buttons are square, at least 44 × 44 px, with a visible focus ring on every surface; control borders use `--surface-control`; motion is off under reduced motion.
+- Breakpoints that depend on text width are in em (the header switches at 64em), so they follow the visitor's default font size. `MobileMenu`'s `DESKTOP_QUERY` must match the header's breakpoint.
+- The home page is about 8 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
+- A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
 
 ## Related, separate product
 
