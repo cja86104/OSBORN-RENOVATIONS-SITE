@@ -1,0 +1,13 @@
+/*
+ * Breakpoints (CSS custom media is not yet supported, so components use these literal values):
+ *   600px  large phones / small tablets
+ *   900px  desktop textures
+ *   960px  desktop header (inline navigation; Menu button below this)
+ */
+
+.container {
+  width: 100%;
+  max-width: calc(var(--content-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}

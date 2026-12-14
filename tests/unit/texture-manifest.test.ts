@@ -13,6 +13,7 @@ interface ManifestEntry {
   height: number;
   sha256: string;
   lightest: string;
+  darkest: string;
 }
 
 function isManifestEntry(value: unknown): value is ManifestEntry {
@@ -24,7 +25,8 @@ function isManifestEntry(value: unknown): value is ManifestEntry {
     "width" in value && typeof value.width === "number" &&
     "height" in value && typeof value.height === "number" &&
     "sha256" in value && typeof value.sha256 === "string" &&
-    "lightest" in value && typeof value.lightest === "string"
+    "lightest" in value && typeof value.lightest === "string" &&
+    "darkest" in value && typeof value.darkest === "string"
   );
 }
 
@@ -49,9 +51,11 @@ describe("texture manifest", () => {
     }
   });
 
-  it("records the lightest texture colour as a hex value", async () => {
+  it("records the lightest and darkest texture colours as hex values, lightest first", async () => {
     for (const entry of await readManifest()) {
       expect(entry.lightest, entry.file).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(entry.darkest, entry.file).toMatch(/^#[0-9a-f]{6}$/i);
+      expect(entry.lightest > entry.darkest, entry.file).toBe(true);
     }
   });
 

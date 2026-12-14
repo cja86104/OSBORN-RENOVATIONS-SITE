@@ -4,27 +4,31 @@
     "width": 1800,
     "height": 1100,
     "sha256": "5766b5e8979f5d3d0363f0970b3e5b0d5cca38c51f0ff49cf02d60d813379743",
-    "lightest": "#4a4a4a"
+    "lightest": "#4a4a4a",
+    "darkest": "#181818"
   },
   {
     "file": "granite-900.jpg",
     "width": 900,
     "height": 550,
     "sha256": "520130c522680a747db353c1d2f01a94b4a547ffc8326d207b6c87eec4a56c30",
-    "lightest": "#494949"
+    "lightest": "#494949",
+    "darkest": "#191919"
   },
   {
     "file": "concrete-1800.jpg",
     "width": 1800,
     "height": 1100,
     "sha256": "c86c95dae23ef0048cd5993ed388bf1e337057d3786aaade4044d2d39e56e174",
-    "lightest": "#e0e0e0"
+    "lightest": "#e0e0e0",
+    "darkest": "#bdbdbd"
   },
   {
     "file": "concrete-900.jpg",
     "width": 900,
     "height": 550,
     "sha256": "1afd812fca71525a18d28f6b5c46998fdf183f63688984130c601919c2fb7216",
-    "lightest": "#dfdfdf"
+    "lightest": "#dfdfdf",
+    "darkest": "#bebebe"
   }
 ]

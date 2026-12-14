@@ -1,0 +1,47 @@
+/* Osborn Grey design tokens. The only file allowed to contain raw colour values. */
+:root {
+  /* Palette (spec §3.2) */
+  --color-graphite: #242526;
+  --color-granite: #393a39;
+  --color-steel: #565857;
+  --color-osborn-grey: #828480;
+  --color-pewter: #b4b6b2;
+  --color-concrete: #d6d5d0;
+  --color-chalk: #f0efeb;
+
+  /* Type */
+  --font-display: "Antonio", "Arial Narrow", sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;
+  --text-hero: clamp(3.5rem, 9vw, 8rem);
+  --text-section: clamp(3rem, 6.5vw, 5.5rem);
+  --text-page: clamp(2.75rem, 6vw, 4.5rem);
+  --text-menu: clamp(2.25rem, 9vw, 3rem);
+  --text-body: 1.0625rem;
+  --text-small: 0.875rem;
+  --text-label: 0.8125rem;
+  --leading-display: 0.92;
+  --leading-body: 1.55;
+  --tracking-label: 0.08em;
+
+  /* Space and layout */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+  --content-max: 77.5rem;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --tap-target: 2.75rem;
+
+  /* Focus */
+  --focus-ring-width: 3px;
+  --focus-ring-offset: 3px;
+
+  /* Layers */
+  --z-header: 10;
+  --z-skip-link: 200;
+}

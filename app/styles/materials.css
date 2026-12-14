@@ -1,0 +1,105 @@
+/*
+ * Material surfaces (spec §3.1, §3.3). A section declares one material and inherits
+ * its background and the text, muted-text, rule and focus colours that stay readable
+ * on every part of it. Components use --on-surface* and --surface-* only.
+ * Textures: phone size by default, desktop size from 900px. The flat colour underneath
+ * keeps text readable if a texture fails to load.
+ */
+
+.material-graphite,
+.material-granite,
+.material-steel,
+.material-concrete,
+.material-paper {
+  color: var(--on-surface);
+  background-position: center;
+  background-size: cover;
+}
+
+.material-graphite {
+  --on-surface: var(--color-chalk);
+  --on-surface-muted: var(--color-pewter);
+  --surface-rule: color-mix(in srgb, var(--color-pewter) 30%, transparent);
+  --surface-focus: var(--color-chalk);
+  --surface-overlay: var(--color-graphite);
+  --surface-overlay-amount: 60%;
+  background-color: var(--color-graphite);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent),
+      color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent)
+    ),
+    url("./textures/granite-900.jpg");
+}
+
+.material-granite {
+  --on-surface: var(--color-chalk);
+  /* Pewter measures 4.34:1 on the lightest granite patches, under the 4.5:1 small-text minimum,
+     so small secondary text is chalk here; pewter stays for large type, rules and details. */
+  --on-surface-muted: var(--color-chalk);
+  --surface-rule: color-mix(in srgb, var(--color-pewter) 30%, transparent);
+  --surface-focus: var(--color-chalk);
+  background-color: var(--color-granite);
+  background-image: url("./textures/granite-900.jpg");
+}
+
+.material-steel {
+  --on-surface: var(--color-chalk);
+  --on-surface-muted: var(--color-chalk);
+  --surface-rule: color-mix(in srgb, var(--color-chalk) 30%, transparent);
+  --surface-focus: var(--color-chalk);
+  background-color: var(--color-steel);
+}
+
+.material-concrete {
+  --on-surface: var(--color-graphite);
+  --on-surface-muted: var(--color-granite);
+  --surface-rule: color-mix(in srgb, var(--color-steel) 35%, transparent);
+  --surface-focus: var(--color-graphite);
+  background-color: var(--color-concrete);
+  background-image: url("./textures/concrete-900.jpg");
+}
+
+.material-paper {
+  --on-surface: var(--color-graphite);
+  --on-surface-muted: var(--color-granite);
+  --surface-rule: color-mix(in srgb, var(--color-steel) 30%, transparent);
+  --surface-focus: var(--color-graphite);
+  --surface-overlay: var(--color-chalk);
+  --surface-overlay-amount: 62%;
+  background-color: var(--color-chalk);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent),
+      color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent)
+    ),
+    url("./textures/concrete-900.jpg");
+}
+
+@media (min-width: 900px) {
+  .material-graphite {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent),
+        color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent)
+      ),
+      url("./textures/granite-1800.jpg");
+  }
+
+  .material-granite {
+    background-image: url("./textures/granite-1800.jpg");
+  }
+
+  .material-concrete {
+    background-image: url("./textures/concrete-1800.jpg");
+  }
+
+  .material-paper {
+    background-image:
+      linear-gradient(
+        color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent),
+        color-mix(in srgb, var(--surface-overlay) var(--surface-overlay-amount), transparent)
+      ),
+      url("./textures/concrete-1800.jpg");
+  }
+}

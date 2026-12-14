@@ -2,6 +2,7 @@
   "include": [
     "app/**/*",
     "config/**/*",
+    "scripts/**/*",
     "tests/**/*",
     "*.ts",
     "*.js",
@@ -22,6 +23,7 @@
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "allowImportingTsExtensions": true,
+    "allowArbitraryExtensions": true,
     "allowJs": true,
     "checkJs": true,
     "skipLibCheck": false,

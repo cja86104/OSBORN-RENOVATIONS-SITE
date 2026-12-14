@@ -1,0 +1,8 @@
+/* Motion tokens: purposeful and short. global.css turns all motion off under reduced motion. */
+:root {
+  --duration-quick: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 320ms;
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+}
