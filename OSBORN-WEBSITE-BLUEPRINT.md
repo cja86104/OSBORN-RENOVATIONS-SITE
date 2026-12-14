@@ -2,7 +2,7 @@
 
 **Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
 
-**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 implemented, code-reviewed and tested; awaiting Chris's visual and physical iPhone checks and acceptance. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 accepted by Chris on 14 December 2026. Phase 3 is not yet authorized. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
@@ -520,7 +520,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | --- | --- | --- |
 | 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
 | 1 · Foundation | Accepted by Chris (2026-12-11) — all gates passed incl. Vercel (osborn-site-sigma.vercel.app) and physical iPhone Safari | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
-| 2 · Design system | Implemented, code-reviewed and tested; awaiting Chris's visual and physical iPhone checks and acceptance | Osborn Grey tokens and materials, self-hosted fonts, logo recolours, site shell, phone menu (review build); fresh code review: 12 findings, all fixed; unit 72/72, build-output 9/9, Playwright 73 passed / 9 skipped (Chris, Windows, 2026-12-14). See docs/PHASE-02-DESIGN-SYSTEM.md. |
+| 2 · Design system | Accepted by Chris (2026-12-14); visual and physical-iPhone results not recorded | Osborn Grey tokens and materials, self-hosted fonts, logo recolours, site shell, phone menu (review build); fresh code review: 12 findings, all fixed; unit 72/72, build-output 9/9, Playwright 73 passed / 9 skipped (Chris, Windows, 2026-12-14). See docs/PHASE-02-DESIGN-SYSTEM.md. |
 | 3 · Public content | Planned | None |
 | 4 · Anatomy of a Build | Planned | None |
 | 5 · Portfolio | Planned | None |
@@ -540,6 +540,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-11 | v1.0.3 Phase 1 accepted | Chris accepted Phase 1 after the Vercel check (osborn-site-sigma.vercel.app) and physical iPhone Safari passed, and authorized Phase 2. |
 | 2026-12-13 | v1.0.4 No intro | Chris cancelled the proposed eagle introduction: no intro or loading preview before the site; the no-waiting rule stands. |
 | 2026-12-14 | v1.0.5 Phase 2 palette | §06.1 palette replaced by the Osborn Grey palette Chris approved on 11 December 2026 (adds granite and pewter; new values). Phase 2 implemented; acceptance pending. |
+| 2026-12-14 | v1.0.6 Phase 2 accepted | Chris accepted Phase 2 (design system, layout and navigation). Phase 3 awaits his go-ahead. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 

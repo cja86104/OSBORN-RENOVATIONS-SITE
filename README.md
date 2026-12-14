@@ -11,7 +11,7 @@ Independent public website by Allen Code Co., designed around The Anatomy of a B
 - [Asset register](docs/ASSET-REGISTER.md): reference and publication permissions.
 - [Security review checklist](docs/SECURITY-REVIEW-CHECKLIST.md): required verification.
 
-Phases 0 and 1 are accepted. Phase 2 (Osborn Grey design system, layout and navigation) is implemented, code-reviewed and tested, and awaits Chris's visual and physical iPhone checks and his acceptance. The site has a home page (granite opening with the provisional headline) and a real 404 page, both kept out of search engines until Phase 3, inside the site shell (skip link, header, footer). Navigation items appear only once their pages exist, so the live header currently shows the wordmark only. There are no server routes, environment variables or business content yet.
+Phases 0, 1 and 2 are accepted (Phase 2, the Osborn Grey design system, layout and navigation, on 14 December 2026). Phase 3 awaits Chris's go-ahead. The site has a home page (granite opening with the provisional headline) and a real 404 page, both kept out of search engines until Phase 3, inside the site shell (skip link, header, footer). Navigation items appear only once their pages exist, so the live header currently shows the wordmark only. There are no server routes, environment variables or business content yet.
 
 ## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2)
 

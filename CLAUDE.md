@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) is implemented, code-reviewed and tested, and awaiting Chris's visual and iPhone checks and his acceptance: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Do not start a phase without Chris's go-ahead.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) is not yet authorized. Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 
