@@ -10,6 +10,8 @@
 
 **Spec:** docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md
 
+> **Amendment (Chris, 15 December 2026, during Task 4):** no approval gate. John has given standing approval to Chris's changes; Chris approves wording at each task stop. Removed: `approval.ts`, `approvals.ts`, `drafts.ts`, `DraftNote`, the `/review` index and `/review/home` (Task 2), and Task 9 (wording review file for John). Content pages are published as soon as their route exists; `CONTENT_PAGES` lists them. Task 10 Step 1 (John's approval round) no longer applies. Review Focus 1 and 5 now mean: no unconfirmed fact anywhere, and `/review/navigation` never in production.
+
 ## Global Constraints
 
 - Facts only from spec §3. No "licensed"/"licenced", "fully insured", "BBB", "accredited", ratings, reviews, prices, timelines beyond "3–5 days" for estimates and "within 2 days" for replies.

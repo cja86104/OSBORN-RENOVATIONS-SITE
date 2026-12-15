@@ -1,0 +1,102 @@
+import { COMPANY } from "./company.ts";
+
+/**
+ * John's services (questionnaire, 15 December 2026), all offered and shown, done by Osborn's crew
+ * and subcontractors. Bathrooms, kitchens and basements lead (John's choice). Summaries describe
+ * the work only: no prices, timelines or guarantees.
+ */
+export interface Service {
+  readonly slug: string;
+  readonly name: string;
+  /** One of the three services John wants new customers to know about first. */
+  readonly lead: boolean;
+  readonly summary: string;
+}
+
+export const SERVICES: readonly Service[] = [
+  {
+    slug: "bathrooms",
+    name: "Bathroom remodels",
+    lead: true,
+    summary: "Full bathroom remodels and updates: layout, tile, showers and tubs, vanities, fixtures, lighting and ventilation.",
+  },
+  {
+    slug: "kitchens",
+    name: "Kitchen remodels",
+    lead: true,
+    summary: "Kitchens rebuilt or refreshed: layout, cabinets, countertops, backsplashes, flooring, lighting and fixtures.",
+  },
+  {
+    slug: "basements",
+    name: "Basement finishing",
+    lead: true,
+    summary: "Unfinished basements turned into living space: framing, insulation, drywall, flooring, lighting and trim.",
+  },
+  {
+    slug: "additions",
+    name: "Home additions",
+    lead: false,
+    summary: "Room additions built to match your home, from the foundation and framing to the finished interior.",
+  },
+  { slug: "roofing", name: "Roofing", lead: false, summary: "Roof replacements and repairs." },
+  {
+    slug: "flooring",
+    name: "Flooring",
+    lead: false,
+    summary: "New flooring for any room, including the preparation underneath.",
+  },
+  {
+    slug: "decks-and-porches",
+    name: "Decks and porches",
+    lead: false,
+    summary: "New decks and porches built, and existing ones repaired or rebuilt.",
+  },
+  {
+    slug: "siding",
+    name: "Siding",
+    lead: false,
+    summary: "Siding replaced or repaired to protect and refresh the outside of your home.",
+  },
+  {
+    slug: "windows-and-doors",
+    name: "Windows and doors",
+    lead: false,
+    summary: "Windows and doors replaced and installed, inside and out.",
+  },
+  {
+    slug: "drywall-and-painting",
+    name: "Drywall and painting",
+    lead: false,
+    summary: "Drywall hung, patched and finished, and painting to complete the room.",
+  },
+  {
+    slug: "carpentry-and-trim",
+    name: "Carpentry and trim",
+    lead: false,
+    summary: "Finish carpentry and trim: baseboards, door and window casing, crown molding and built-ins.",
+  },
+  {
+    slug: "repairs-and-service-calls",
+    name: "Small repairs and service calls",
+    lead: false,
+    summary: "Small jobs and repairs around the house. No job is too small to call about.",
+  },
+  {
+    slug: "storm-damage-repairs",
+    name: "Insurance or storm-damage repairs",
+    lead: false,
+    summary: "Repairs after storm damage, including work covered by an insurance claim.",
+  },
+];
+
+export interface ServicesPageCopy {
+  readonly description: string;
+  readonly intro: string;
+  readonly contactHeading: string;
+}
+
+export const SERVICES_PAGE: ServicesPageCopy = {
+  description: `Bathroom, kitchen and basement remodels, additions, roofing, flooring and more from ${COMPANY.name}, serving homes and businesses within 30 miles of Carlisle, PA.`,
+  intro: `${COMPANY.name} takes on jobs of every size for homes and businesses within 30 miles of Carlisle. Our crew does the work alongside the subcontractors we work with. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.`,
+  contactHeading: "Ask about your project",
+};

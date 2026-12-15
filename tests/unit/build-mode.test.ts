@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 /** Loads the route table and build config fresh, as a build started with this environment would. */
 async function loadBuildSetup(reviewFlag: string | undefined) {
@@ -17,14 +18,14 @@ describe("build mode", () => {
   it("the production build has no review page and builds into build/", async () => {
     const { routePaths, config } = await loadBuildSetup(undefined);
     expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual([]);
-    expect(config.prerender).toEqual(["/", "/404"]);
+    expect(config.prerender).toEqual([...PRERENDERED_PATHS]);
     expect(config.buildDirectory).toBe("build");
   });
 
-  it("the review build adds the content review pages and the navigation review page, into build-review/", async () => {
+  it("the review build adds the navigation review page and builds into build-review/", async () => {
     const { routePaths, config } = await loadBuildSetup("1");
-    expect(routePaths).toEqual(expect.arrayContaining(["review", "review/home", "review/navigation"]));
-    expect(config.prerender).toEqual(["/", "/404", "/review", "/review/home", "/review/navigation"]);
+    expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation"]);
+    expect(config.prerender).toEqual([...PRERENDERED_PATHS, "/review/navigation"]);
     expect(config.buildDirectory).toBe("build-review");
   });
 

@@ -2,6 +2,7 @@ import { access, readFile, readdir, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { HOME } from "../../app/content/home.ts";
 
 // Run through `npm run test:build`, which builds first.
 const CLIENT_DIR = join(import.meta.dirname, "..", "..", "build", "client");
@@ -37,7 +38,11 @@ function readClientFile(path: string): Promise<string> {
 describe("static build output", () => {
   it("home is complete static HTML", async () => {
     const html = await readClientFile("index.html");
-    expect(html).toMatch(/<h1 class="[^"]*">We build what&#x27;s next\.<\/h1>/);
+    expect(html).toMatch(/<h1 class="[^"]*">TEAMWORK MAKES THE DREAM WORK\.<\/h1>/);
+    expect(html).toContain("I show up. I will return your call");
+    for (const heading of [HOME.services.heading, HOME.process.heading, HOME.contact.heading]) {
+      expect(html, heading).toContain(heading.replaceAll("'", "&#x27;"));
+    }
     expect(html).toContain('<html lang="en">');
     expect(html).toContain(HOME_ROBOTS_META);
     expect(countRobotsMetas(html)).toBe(1);
@@ -55,7 +60,7 @@ describe("static build output", () => {
 
   it("only approved HTML documents are emitted", async () => {
     const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html")).sort();
-    expect(htmlFiles).toEqual(["404.html", "index.html"]);
+    expect(htmlFiles).toEqual(["404.html", "index.html", "services/index.html"]);
   });
 
   it("serves every font from this site and never from a font host", async () => {
@@ -122,8 +127,6 @@ describe("static build output", () => {
       const content = await readClientFile(file);
       expect(content.includes("review/navigation"), `${file} mentions review/navigation`).toBe(false);
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
-      expect(content.includes("Content review"), `${file} mentions Content review`).toBe(false);
-      expect(content.includes("Draft: awaiting"), `${file} shows a draft note`).toBe(false);
     }
   });
 

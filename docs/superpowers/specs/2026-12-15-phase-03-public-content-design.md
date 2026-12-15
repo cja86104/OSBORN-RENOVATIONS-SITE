@@ -2,6 +2,8 @@
 
 **Status:** for Chris's approval, 15 December 2026 (open points resolved with Chris the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (Phase 3, §04, §06, §11.2) and CLAUDE.md. Builds on the accepted Phase 2 design system.
 
+> **Amendment (Chris, 15 December 2026, after approval):** John has given standing approval to every change Chris makes, and Chris approves the wording himself as the builder. There is no approval gate: no per-block approval status, no draft-only pages and no wording review file for John. Chris's OK at the end of each build task is the approval. Facts still come only from John (§3); Chris approves how they are worded.
+
 ## 1. Intent
 
 Turn the site from a styled shell into something Chris can show people: who Osborn Renovations is, what it does, where, how a job runs and how to reach John, using only facts John has confirmed. A visitor with no 3D model (Phase 4), no project photos (Phase 5) and no estimate form (Phase 6) must still get a complete, honest picture and a real way to make contact.

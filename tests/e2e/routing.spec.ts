@@ -3,7 +3,7 @@ import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 test("home page loads with status 200", async ({ page }) => {
   const response = await page.goto("/");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "TEAMWORK MAKES THE DREAM WORK." })).toBeVisible();
   await expect(page).toHaveTitle("Osborn Renovations");
   await expectNoHorizontalOverflow(page);
 });
@@ -11,7 +11,7 @@ test("home page loads with status 200", async ({ page }) => {
 test("home page ignores tracking query strings", async ({ page }) => {
   const response = await page.goto("/?utm_source=test");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "TEAMWORK MAKES THE DREAM WORK." })).toBeVisible();
 });
 
 for (const path of ["/does-not-exist", "/services/kitchens/extra", "/404", "/assets", "/assets/"]) {
@@ -28,7 +28,7 @@ test("not-found page links back to the home page", async ({ page }) => {
   await page.goto("/does-not-exist");
   await page.getByRole("link", { name: "Go to the home page" }).click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "TEAMWORK MAKES THE DREAM WORK." })).toBeVisible();
 });
 
 test("not-found page hydrates at a nested unknown URL and navigates without a reload", async ({ page }) => {
@@ -53,7 +53,7 @@ test("not-found page hydrates at a nested unknown URL and navigates without a re
   });
   await link.click();
   await expect(page).toHaveURL("/");
-  await expect(page.getByRole("heading", { level: 1, name: "We build what's next." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "TEAMWORK MAKES THE DREAM WORK." })).toBeVisible();
   await expect(page).toHaveTitle("Osborn Renovations");
   const keptMarker = await page.evaluate(() => "e2eSamePageMarker" in window);
   expect(keptMarker).toBe(true);
@@ -98,14 +98,33 @@ for (const path of ["/", "/does-not-exist"]) {
   });
 }
 
-test("phones get a Call link in the header bar and no empty Menu", async ({ page }) => {
+test("phones get a Call link and a Menu in the header bar", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   const call = page.locator("header").getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" });
   await expect(call).toBeVisible();
   await expect(call).toHaveAttribute("href", "tel:+17177015458");
-  await expect(page.locator("header button")).toHaveCount(0);
+  await expect(page.locator("header").getByRole("button", { name: "Menu" })).toBeVisible();
 });
+
+test("the Services page loads directly and from the menu", async ({ page }) => {
+  const response = await page.goto("/services");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "Services" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Bathroom remodels" })).toBeVisible();
+  await expect(page).toHaveTitle("Services | Osborn Renovations");
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "Services" }).click();
+  await expect(page).toHaveURL(/\/services$/);
+});
+
+for (const width of [320, 390, 768, 1280]) {
+  test(`no sideways scrolling at ${String(width)}px on /services`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/services");
+    await expectNoHorizontalOverflow(page);
+  });
+}
 
 test("desktops get Call or text in the header", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -113,4 +132,13 @@ test("desktops get Call or text in the header", async ({ page }) => {
   const header = page.locator("header");
   await expect(header.getByRole("link", { name: "Call or text" })).toHaveAttribute("href", "tel:+17177015458");
   await expect(header.getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" })).toBeHidden();
+});
+
+test("the home page offers a Call or text button and John's promise", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("main").getByRole("link", { name: "Call or text 717-701-5458" })).toHaveAttribute(
+    "href",
+    "tel:+17177015458",
+  );
+  await expect(page.getByRole("main")).toContainText("If it's not right, we make it right.");
 });

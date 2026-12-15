@@ -26,6 +26,7 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 - **No machine-wide changes** (global Node, global npm packages, system settings) without Chris's permission.
 - **AI:** none in this website's scope. If AI is ever approved, providers are OpenRouter or Ollama only — never the Anthropic API/SDK directly.
 - **Secrets and data:** no secrets in Vite client variables, browser bundles, source maps, logs or the repo. No Contractor OS database access, keys, shared auth or app source in this repo. No client PII in URLs, analytics or logs.
+- **Website facts and wording:** every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md) and was confirmed by John Osborn. John has given standing approval to Chris's changes, so Chris approves the wording; there is no separate approval step (Chris, 2026-12-15). Never invent a fact; ask Chris.
 - **Assets:** never publish a client photo, logo, font or other asset without recorded permission and provenance in [docs/ASSET-REGISTER.md](docs/ASSET-REGISTER.md).
 - **If Supabase is ever approved here:** reviewed SQL migrations, RLS on every table, private storage, direct access-denial tests, auth before any private data access, no service key in the browser.
 

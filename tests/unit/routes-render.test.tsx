@@ -1,8 +1,15 @@
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
+import { COMPANY } from "../../app/content/company.ts";
+import { HOME } from "../../app/content/home.ts";
+import { SERVICES } from "../../app/content/services.ts";
 import Home, { meta as homeMeta } from "../../app/routes/home.tsx";
 import NotFound, { meta as notFoundMeta } from "../../app/routes/not-found.tsx";
+
+function escapeHtml(text: string): string {
+  return text.replaceAll("&", "&amp;").replaceAll("'", "&#x27;").replaceAll('"', "&quot;");
+}
 
 // Mirrors app/routes.ts by hand to render components in isolation; it does not guard the real route
 // table. The build-output and e2e tests check the actual routes.
@@ -15,11 +22,39 @@ function renderAt(path: string): string {
 }
 
 describe("home route", () => {
-  it("renders the provisional headline as the page heading", () => {
-    expect(renderAt("/")).toMatch(/<h1 class="[^"]*">We build what&#x27;s next\.<\/h1>/);
+  it("renders John's headline as the page heading and a Call or text button", () => {
+    const html = renderAt("/");
+    expect(html).toMatch(/<h1 class="[^"]*">TEAMWORK MAKES THE DREAM WORK\.<\/h1>/);
+    expect(html).toMatch(/<a [^>]*href="tel:\+17177015458"[^>]*>Call or text 717-701-5458<\/a>/);
   });
 
-  it("titles the page with the company name and keeps it out of search until Phase 3", () => {
+  it("shows John's promise, attributed to him", () => {
+    const html = renderAt("/");
+    expect(html).toContain(escapeHtml(COMPANY.promise));
+    expect(html).toContain("John Osborn, Owner");
+  });
+
+  it("shows the introduction, services, process and contact sections", () => {
+    const html = renderAt("/");
+    for (const text of [HOME.intro, HOME.services.heading, HOME.process.heading, HOME.contact.heading]) {
+      expect(html, text).toContain(escapeHtml(text));
+    }
+  });
+
+  it("lists every service, the process steps and the contact details", () => {
+    const html = renderAt("/");
+    for (const service of SERVICES) {
+      expect(html, service.name).toContain(escapeHtml(service.name));
+    }
+    for (const step of HOME.process.steps) {
+      expect(html, step.title).toContain(escapeHtml(step.title));
+    }
+    expect(html).toContain(escapeHtml(COMPANY.responsePromise));
+    expect(html).toContain(COMPANY.hours.display);
+    expect(html).toContain(COMPANY.serviceArea);
+  });
+
+  it("titles the page with the company name and keeps it out of search until the real domain is live", () => {
     expect(homeMeta()).toEqual([{ title: "Osborn Renovations" }, { name: "robots", content: "noindex, nofollow" }]);
   });
 });

@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { type Approval, isApproved } from "../../app/content/approval.ts";
-import { APPROVALS, CONTENT_KEYS } from "../../app/content/approvals.ts";
 import { COMPANY } from "../../app/content/company.ts";
 
 const STREET_ADDRESS = /\d+\s+\w+\.?\s+(dr|drive|rd|road|st|street|ave|avenue|ln|lane)\b/i;
@@ -59,39 +57,6 @@ describe("COMPANY (John's confirmed facts, 15 December 2026)", () => {
   it("contains no street address", () => {
     for (const text of allStrings(COMPANY)) {
       expect(text, text).not.toMatch(STREET_ADDRESS);
-    }
-  });
-});
-
-describe("approvals", () => {
-  const approved: Approval = { status: "approved", approvedOn: "2026-12-15", by: "John Osborn" };
-
-  it("treats only approved wording as approved", () => {
-    expect(isApproved(approved)).toBe(true);
-    expect(isApproved({ status: "draft" })).toBe(false);
-  });
-
-  it("tracks exactly the nine content blocks", () => {
-    expect(CONTENT_KEYS).toEqual([
-      "home.opening",
-      "home.promise",
-      "home.services",
-      "home.process",
-      "home.contact",
-      "services",
-      "about",
-      "privacy",
-      "accessibility",
-    ]);
-    expect(Object.keys(APPROVALS).sort()).toEqual([...CONTENT_KEYS].sort());
-  });
-
-  it("starts with only John's own words approved", () => {
-    expect(APPROVALS["home.opening"]).toEqual(approved);
-    expect(APPROVALS["home.promise"]).toEqual(approved);
-    const drafts = CONTENT_KEYS.filter((key) => key !== "home.opening" && key !== "home.promise");
-    for (const key of drafts) {
-      expect(APPROVALS[key], key).toEqual({ status: "draft" });
     }
   });
 });

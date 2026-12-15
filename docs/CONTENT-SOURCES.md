@@ -1,6 +1,6 @@
 # Content sources and approvals
 
-Every fact and every block of wording on the public site is recorded here with its source. The site shows a fact only if it is in `app/content/company.ts`, and wording only once John Osborn has approved it (`app/content/approvals.ts`). John's raw questionnaire answers are kept outside this repository because they include a private mailing address; the repository is public.
+Every fact on the public site is recorded here with its source. The site shows a fact only if it is in `app/content/company.ts` (and the page copy files in `app/content/`) and John Osborn confirmed it. Wording: John has given standing approval to every change Chris Allen makes (15 December 2026), so Chris approves the wording as the builder; facts still come only from John. John's raw questionnaire answers are kept outside this repository because they include a private mailing address; the repository is public.
 
 **Sources**
 - **Q:** John Osborn's website questionnaire, returned 15 December 2026.
@@ -38,16 +38,6 @@ Every fact and every block of wording on the public site is recorded here with i
 | Privacy and accessibility contact | John Osborn | Q 10.1, 10.2 | |
 | BBB | Listed with the BBB; accreditation not confirmed | Q 1.7, P | Not mentioned on the site until Chris supplies the public profile link; then a plain link only. |
 
-## Wording approvals
+## Wording approval
 
-| Content block | Status | Date | By |
-| --- | --- | --- | --- |
-| home.opening (headline) | Approved: John's own words | 2026-12-15 | John Osborn |
-| home.promise | Approved: John's own words | 2026-12-15 | John Osborn |
-| home.services | Draft | | |
-| home.process | Draft | | |
-| home.contact | Draft | | |
-| services | Draft | | |
-| about | Draft | | |
-| privacy | Draft | | |
-| accessibility | Draft | | |
+John Osborn gave standing approval to every change Chris Allen makes (15 December 2026). Chris approves the wording of each page when he accepts the build task that adds it. The headline and the promise are John's own words.

@@ -1,0 +1,50 @@
+import { COMPANY } from "./company.ts";
+
+/**
+ * Home page wording, written from John's confirmed facts only (docs/CONTENT-SOURCES.md).
+ * The headline and promise are John's own words and live in company.ts.
+ */
+export interface HomeCopy {
+  readonly intro: string;
+  readonly services: { readonly heading: string; readonly intro: string };
+  readonly process: {
+    readonly heading: string;
+    readonly steps: readonly { readonly title: string; readonly text: string }[];
+  };
+  readonly contact: { readonly heading: string };
+}
+
+export const HOME: HomeCopy = {
+  intro: `${COMPANY.name} has served homes and businesses within 30 miles of Carlisle since ${String(COMPANY.since)}: kitchens, bathrooms, basements, additions, roofing and more, done by our crew and the subcontractors we work with.`,
+  services: {
+    heading: "What we do",
+    intro:
+      "Jobs of every size, for homes and businesses. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.",
+  },
+  process: {
+    heading: "How a job runs",
+    steps: [
+      {
+        title: "Call or text",
+        text: `Call or text ${COMPANY.phone.display}. ${COMPANY.responsePromise}`,
+      },
+      {
+        title: "A free home visit",
+        text: "John sets up a visit to see the job and hear what you have in mind. The visit is free.",
+      },
+      {
+        title: "Your free estimate",
+        text: `Your estimate is free and arrives within ${COMPANY.estimateTurnaround} of the visit, with options to choose from. Deposits and payments are discussed for each job.`,
+      },
+      {
+        title: "The work",
+        text: "Our office and crew are your contacts while the work is under way, with updates by call or text. We protect your home with drop cloths and plastic and leave it as clean as possible.",
+      },
+      {
+        title: "The finish",
+        text: `A final walkthrough, a punch list and your sign-off close the job. ${COMPANY.warranty} If something isn't right after the job, we make it right.`,
+      },
+    ],
+  },
+  contact: { heading: "Let's build something" },
+};
