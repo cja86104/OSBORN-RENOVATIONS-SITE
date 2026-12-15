@@ -4,7 +4,7 @@ import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 // Runs only against the review build (npm run build:review), where every navigation item has a
 // destination on /review/navigation. Projects: review-desktop (Chromium) and review-mobile (iPhone 15, WebKit).
 const REVIEW_PATH = "/review/navigation";
-const HEADER_ITEMS = ["Services", "Our Work", "About", "Client Portal", "Request an Estimate"];
+const HEADER_ITEMS = ["Services", "Our Work", "About", "Client Portal", "Request an Estimate", "Call or text"];
 const PHONE = { width: 390, height: 844 };
 // The inline header starts at 64em: 1024px at the browser's default 16px font, more with a larger one.
 const DESKTOP_WIDTHS = [1024, 1100, 1280, 1440];
@@ -79,6 +79,15 @@ test.describe("phone menu", () => {
       await page.setViewportSize(PHONE);
     }
     await page.goto(REVIEW_PATH);
+  });
+
+  test("shows a Call link beside Menu in the header bar", async ({ page }) => {
+    const call = page.locator("header").getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" });
+    await expect(call).toBeVisible();
+    await expect(call).toHaveAttribute("href", "tel:+17177015458");
+    await expect(menuButton(page)).toBeVisible();
+    const callBox = await call.boundingBox();
+    expect(callBox?.height ?? 0).toBeGreaterThanOrEqual(44);
   });
 
   test("opens from Menu, keeps keyboard focus inside and closes on Escape", async ({ page }) => {
@@ -176,7 +185,7 @@ test.describe("phone menu", () => {
   });
 
   test("leaving the page with the menu open leaves no locked or covered page behind", async ({ page }) => {
-    await page.locator("header").getByRole("link", { name: "Osborn Renovations" }).click();
+    await page.locator("header").getByRole("link", { name: "Osborn Renovations", exact: true }).click();
     await expect(page).toHaveURL(/\/$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/review\/navigation\/?$/);
@@ -197,7 +206,7 @@ test.describe("phone menu", () => {
     await expect(dialog).toBeHidden();
     await expect.poll(() => pageOverflow(page)).toBe("visible");
     // The Menu button is gone at this width, so focus goes to the wordmark, not the page body.
-    await expect(page.locator("header").getByRole("link", { name: "Osborn Renovations" })).toBeFocused();
+    await expect(page.locator("header").getByRole("link", { name: "Osborn Renovations", exact: true })).toBeFocused();
   });
 });
 

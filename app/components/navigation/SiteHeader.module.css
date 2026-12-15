@@ -37,8 +37,19 @@
   list-style: none;
 }
 
-.menuButton {
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
   margin-left: auto;
+}
+
+/* Phones: a compact Call link beside Menu, so calling John is one tap. */
+.call,
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-width: var(--tap-target);
   min-height: var(--tap-target);
   padding: 0 var(--space-4);
@@ -46,9 +57,11 @@
   border-radius: 0;
   background-color: transparent;
   color: var(--on-surface);
+  font-family: var(--font-body);
   font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: 0.06em;
+  text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
 }
@@ -67,7 +80,7 @@
     display: block;
   }
 
-  .menuButton {
+  .actions {
     display: none;
   }
 }

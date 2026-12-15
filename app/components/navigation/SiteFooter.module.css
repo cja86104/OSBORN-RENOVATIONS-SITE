@@ -22,9 +22,42 @@
   height: 1.875rem;
 }
 
-.copyright {
+.small {
+  margin: 0;
   color: var(--on-surface-muted);
   font-size: var(--text-small);
+}
+
+.contact {
+  display: grid;
+  gap: var(--space-1);
+  font-style: normal;
+}
+
+.label {
+  color: var(--on-surface-muted);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--on-surface);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.email {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
 }
 
 .nav {

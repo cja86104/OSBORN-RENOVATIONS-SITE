@@ -1,6 +1,8 @@
+import { publishedContentPaths } from "./content/pages.ts";
+
 /**
- * The only source of paths prerendered to static HTML at build time.
- * Add a path here only when its approved route and content exist.
- * "/404" renders the not-found page, which the build turns into the root 404.html.
+ * The only source of paths prerendered for the live site: home, every content page whose wording
+ * John has approved (app/content/approvals.ts), and "/404", which renders the not-found page that
+ * the build turns into the root 404.html.
  */
-export const PRERENDERED_PATHS: readonly string[] = ["/", "/404"];
+export const PRERENDERED_PATHS: readonly string[] = ["/", ...publishedContentPaths(), "/404"];

@@ -1,5 +1,8 @@
-/** Where a navigation item points. Pages are this site's routes; the portal is the separate Contractor OS app. */
-export type NavDestination = { kind: "page"; path: string } | { kind: "client-portal" };
+/**
+ * Where a navigation item points. Pages are this site's routes; the portal is the separate
+ * Contractor OS app; the phone is the company number (a tel: link).
+ */
+export type NavDestination = { kind: "page"; path: string } | { kind: "client-portal" } | { kind: "phone" };
 
 export interface NavItemDefinition {
   label: string;
@@ -24,6 +27,8 @@ export const PRIMARY_NAV: readonly NavItemDefinition[] = [
   { label: "About", destination: { kind: "page", path: "/about" }, emphasis: "link" },
   { label: "Client Portal", destination: { kind: "client-portal" }, emphasis: "link" },
   { label: "Request an Estimate", destination: { kind: "page", path: "/request-estimate" }, emphasis: "button" },
+  // Until the estimate form exists (Phase 6), calling or texting John is how a visitor gets in touch.
+  { label: "Call or text", destination: { kind: "phone" }, emphasis: "button" },
 ];
 
 /** Legal links shown in the footer once their pages exist. */
@@ -45,14 +50,29 @@ function secureUrl(address: string): string {
   return url.href;
 }
 
+export interface NavOptions {
+  /** A verified https Contractor OS portal address, or null until Phase 7. */
+  clientPortalUrl: string | null;
+  /** The company phone in dialling form (e.g. +17177015458), or null for no phone item. */
+  phoneTel: string | null;
+}
+
+const TEL_PREFIX = "tel:";
+
+/** True for the phone item (a tel: link), which the header and footer place differently. */
+export function isPhoneItem(item: NavItem): boolean {
+  return item.href.startsWith(TEL_PREFIX);
+}
+
 /**
- * The items whose destinations exist: published pages (never the not-found page) and the
- * Client Portal only when a verified https address is configured. Order and emphasis are kept.
+ * The items whose destinations exist: published pages (never the not-found page), the
+ * Client Portal only when a verified https address is configured, and the phone when one is
+ * given. Order and emphasis are kept.
  */
 export function availableNavItems(
   items: readonly NavItemDefinition[],
   publishedPaths: readonly string[],
-  clientPortalUrl: string | null,
+  { clientPortalUrl, phoneTel }: NavOptions,
 ): NavItem[] {
   const published = new Set(publishedPaths);
   const portalHref = clientPortalUrl === null ? null : secureUrl(clientPortalUrl);
@@ -61,6 +81,10 @@ export function availableNavItems(
     if (destination.kind === "client-portal") {
       if (portalHref !== null) {
         available.push({ label, href: portalHref, external: true, emphasis });
+      }
+    } else if (destination.kind === "phone") {
+      if (phoneTel !== null) {
+        available.push({ label, href: `${TEL_PREFIX}${phoneTel}`, external: true, emphasis });
       }
     } else if (destination.path !== NOT_FOUND_PATH && published.has(destination.path)) {
       available.push({ label, href: destination.path, external: false, emphasis });

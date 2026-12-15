@@ -10,14 +10,20 @@ interface NavItemLinkProps {
   onNavigate?: () => void;
 }
 
-/** One navigation item: the estimate as a button, the portal as an external link, pages as router links. */
+/** One navigation item: buttons (estimate, phone) as ButtonLinks, the portal as an external link, pages as router links. */
 export function NavItemLink({ item, variant, onNavigate }: NavItemLinkProps) {
-  if (item.emphasis === "button" && !item.external) {
+  if (item.emphasis === "button") {
     return (
       <span onClickCapture={onNavigate} className={styles.buttonWrap}>
-        <ButtonLink to={item.href} tone="on-dark">
-          {item.label}
-        </ButtonLink>
+        {item.external ? (
+          <ButtonLink href={item.href} tone="on-dark">
+            {item.label}
+          </ButtonLink>
+        ) : (
+          <ButtonLink to={item.href} tone="on-dark">
+            {item.label}
+          </ButtonLink>
+        )}
       </span>
     );
   }

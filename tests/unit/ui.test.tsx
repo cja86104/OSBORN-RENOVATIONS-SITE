@@ -47,4 +47,12 @@ describe("ButtonLink", () => {
     expect(html).toContain('href="/x"');
     expect(html).toContain(">Request an Estimate</a>");
   });
+
+  it("renders a plain link for a phone number, styled the same way", () => {
+    const html = renderInRouter(<ButtonLink href="tel:+17177015458" tone="on-light">Call or text</ButtonLink>);
+    expect(html).toMatch(/<a [^>]*href="tel:\+17177015458"[^>]*>Call or text<\/a>/);
+    const routerLink = renderInRouter(<ButtonLink to="/x" tone="on-light">x</ButtonLink>);
+    const classOf = (markup: string): string => /class="([^"]*)"/.exec(markup)?.[1] ?? "";
+    expect(classOf(html)).toBe(classOf(routerLink));
+  });
 });

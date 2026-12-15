@@ -1,0 +1,53 @@
+# Content sources and approvals
+
+Every fact and every block of wording on the public site is recorded here with its source. The site shows a fact only if it is in `app/content/company.ts`, and wording only once John Osborn has approved it (`app/content/approvals.ts`). John's raw questionnaire answers are kept outside this repository because they include a private mailing address; the repository is public.
+
+**Sources**
+- **Q:** John Osborn's website questionnaire, returned 15 December 2026.
+- **P:** John Osborn's answers given in person to Chris Allen, 15 December 2026 (John present; he approved his answers the same day).
+
+## Facts
+
+| Fact | Value on the site | Source | Notes |
+| --- | --- | --- | --- |
+| Name customers see | Osborn Renovations | Q 1.2 | |
+| Legal name | Osborn Renovations LLC | Q 1.1 | |
+| Owner line | John Osborn, Owner | Q 1.3, P | |
+| PA Home Improvement Contractor registration | PA080439 | Q 1.4, P | State registration (Pennsylvania does not license general contractors); required on all advertising. The site never says "licensed". |
+| Insured | Yes; may be stated | Q 1.5 | Shown as "Insured", with no amounts or "fully". |
+| In business since | 2006; may be published | Q 1.8, P | |
+| Home page headline | TEAMWORK MAKES THE DREAM WORK. | Q 1.10 | Replaces Chris's provisional "WE BUILD WHAT'S NEXT." |
+| Phone | 717-701-5458; customers may call or text | Q 2.1, 2.2 | |
+| Web email | john@johnosbornrenovations.com | Q 2.3, 9.8, P | Hidden until Chris confirms the mailbox sends and receives (`email.verified`). |
+| Location shown | Carlisle, PA (city and state only) | Q 2.4 | Mailing address supplied (Q 2.5) but private: not published, not stored here. |
+| Hours | 8 a.m.–5 p.m., Monday to Sunday | Q 2.6, P | |
+| Service area | Within 30 miles of Carlisle | Q 2.9 | |
+| Not served | Downtown Harrisburg (Harrisburg otherwise served) | Q 2.10, P | Not stated on pages; for the Phase 6 estimate form. |
+| Clients | Homes and commercial | Q 2.11 | |
+| Response promise | We'll get back to you within 2 days. | Q 2.8, 7.6, P | |
+| Services | Kitchen remodels, bathroom remodels, home additions, roofing, flooring, basement finishing, decks and porches, siding, windows and doors, drywall and painting, carpentry and trim, small repairs and service calls, insurance or storm-damage repairs | Q 3 | All offered and shown; work done by Osborn's crew and subcontractors. An unnamed "other" service is left off (P). |
+| Lead services | Bathrooms, kitchens, basements | Q 3.1 | |
+| Job size | All sizes | Q 3.3 | |
+| Permits and inspections | Handled for the customer | Q 3.4 | |
+| Design help | Helps choose materials, fixtures and designs; works with architects or designers, or provides drawings | Q 3.5, 3.6 | |
+| Process | Owner sets up the home visit; visit free; estimate free, within 3–5 days, with options to choose from; deposits and payments discussed per job; no financing; office and crew are the contacts during work; updates by call, text and the Osborn app; drop cloths and plastic, home left as clean as possible; final walkthrough, punch list and sign-off | Q 5.1–5.10, P | |
+| Warranty | Our workmanship is guaranteed, typically for one year; your contract states the exact terms. | Q 5.11, P | Wording approved by John. |
+| Promise | I show up. I will return your call, I will follow up. If it's not right, we make it right. | Q 4.2, 4.4 | John's own words. |
+| Background | Construction work from high school; 8 years in the U.S. Air Force as a jet mechanic; accounting; his own shoe business; worked alongside better tradesmen, then made the company his own | Q 4.1, 4.9 | To be written professionally for John's approval. |
+| Photo of John | To be supplied by John | Q 4.8 | Published only after an asset-register entry. |
+| Privacy and accessibility contact | John Osborn | Q 10.1, 10.2 | |
+| BBB | Listed with the BBB; accreditation not confirmed | Q 1.7, P | Not mentioned on the site until Chris supplies the public profile link; then a plain link only. |
+
+## Wording approvals
+
+| Content block | Status | Date | By |
+| --- | --- | --- | --- |
+| home.opening (headline) | Approved: John's own words | 2026-12-15 | John Osborn |
+| home.promise | Approved: John's own words | 2026-12-15 | John Osborn |
+| home.services | Draft | | |
+| home.process | Draft | | |
+| home.contact | Draft | | |
+| services | Draft | | |
+| about | Draft | | |
+| privacy | Draft | | |
+| accessibility | Draft | | |

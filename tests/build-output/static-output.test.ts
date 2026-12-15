@@ -122,6 +122,8 @@ describe("static build output", () => {
       const content = await readClientFile(file);
       expect(content.includes("review/navigation"), `${file} mentions review/navigation`).toBe(false);
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
+      expect(content.includes("Content review"), `${file} mentions Content review`).toBe(false);
+      expect(content.includes("Draft: awaiting"), `${file} shows a draft note`).toBe(false);
     }
   });
 

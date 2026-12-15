@@ -87,3 +87,30 @@ for (const width of [320, 390, 768, 1280]) {
     });
   }
 }
+
+for (const path of ["/", "/does-not-exist"]) {
+  test(`every page shows the phone and the PA registration in the footer (${path})`, async ({ page }) => {
+    await page.goto(path);
+    const footer = page.locator("footer");
+    await expect(footer.getByRole("link", { name: "717-701-5458" })).toHaveAttribute("href", "tel:+17177015458");
+    await expect(footer).toContainText("PA Home Improvement Contractor Registration PA080439 · Insured");
+    await expect(footer).toContainText("Carlisle, PA");
+  });
+}
+
+test("phones get a Call link in the header bar and no empty Menu", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const call = page.locator("header").getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" });
+  await expect(call).toBeVisible();
+  await expect(call).toHaveAttribute("href", "tel:+17177015458");
+  await expect(page.locator("header button")).toHaveCount(0);
+});
+
+test("desktops get Call or text in the header", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/");
+  const header = page.locator("header");
+  await expect(header.getByRole("link", { name: "Call or text" })).toHaveAttribute("href", "tel:+17177015458");
+  await expect(header.getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" })).toBeHidden();
+});

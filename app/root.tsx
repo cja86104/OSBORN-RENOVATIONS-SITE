@@ -5,12 +5,14 @@ import { SiteFooter } from "./components/navigation/SiteFooter.tsx";
 import { SiteHeader } from "./components/navigation/SiteHeader.tsx";
 import { FOOTER_LEGAL_NAV, PRIMARY_NAV, availableNavItems } from "./components/navigation/nav-items.ts";
 import { MAIN_CONTENT_ID, showsSiteShell } from "./components/navigation/site-shell.ts";
+import { COMPANY } from "./content/company.ts";
 import { CLIENT_PORTAL_URL } from "./site-config.ts";
 import { PRERENDERED_PATHS } from "./site-routes.ts";
 import "./styles/global.css";
 
-const NAV_ITEMS = availableNavItems(PRIMARY_NAV, PRERENDERED_PATHS, CLIENT_PORTAL_URL);
-const LEGAL_ITEMS = availableNavItems(FOOTER_LEGAL_NAV, PRERENDERED_PATHS, CLIENT_PORTAL_URL);
+const NAV_OPTIONS = { clientPortalUrl: CLIENT_PORTAL_URL, phoneTel: COMPANY.phone.tel };
+const NAV_ITEMS = availableNavItems(PRIMARY_NAV, PRERENDERED_PATHS, NAV_OPTIONS);
+const LEGAL_ITEMS = availableNavItems(FOOTER_LEGAL_NAV, PRERENDERED_PATHS, NAV_OPTIONS);
 
 export function links(): Route.LinkDescriptors {
   return [
@@ -47,11 +49,11 @@ export default function App() {
       <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
         Skip to content
       </a>
-      <SiteHeader items={NAV_ITEMS} />
+      <SiteHeader items={NAV_ITEMS} phone={COMPANY.phone} />
       <main id={MAIN_CONTENT_ID} tabIndex={-1}>
         <Outlet />
       </main>
-      <SiteFooter items={NAV_ITEMS} legal={LEGAL_ITEMS} />
+      <SiteFooter items={NAV_ITEMS} legal={LEGAL_ITEMS} company={COMPANY} />
     </>
   );
 }

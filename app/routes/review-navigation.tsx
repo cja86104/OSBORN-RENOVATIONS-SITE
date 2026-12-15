@@ -8,6 +8,7 @@ import {
   type NavItemDefinition,
 } from "../components/navigation/nav-items.ts";
 import { MAIN_CONTENT_ID } from "../components/navigation/site-shell.ts";
+import { COMPANY } from "../content/company.ts";
 import { ButtonLink } from "../components/ui/ButtonLink.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
@@ -29,12 +30,12 @@ function anchorFor(label: string): string {
   return `review-${label.toLowerCase().replaceAll(" ", "-")}`;
 }
 
-/** Same labels, order and emphasis as the live navigation; the portal keeps its plain-link form. */
+/** Same labels, order and emphasis as the live navigation; the portal and phone keep their plain-link form. */
 function reviewItems(definitions: readonly NavItemDefinition[]): NavItem[] {
   return definitions.map(({ label, destination, emphasis }) => ({
     label,
     href: `#${anchorFor(label)}`,
-    external: destination.kind === "client-portal",
+    external: destination.kind !== "page",
     emphasis,
   }));
 }
@@ -55,7 +56,7 @@ const SECTIONS: readonly ReviewSection[] = [
   { material: "steel", name: "Steel", tone: "on-dark", landing: ["Our Work"] },
   { material: "concrete", name: "Concrete", tone: "on-light", landing: ["About"] },
   { material: "paper", name: "Paper", tone: "on-light", landing: ["Client Portal"] },
-  { material: "graphite", name: "Graphite", tone: "on-dark", landing: ["Request an Estimate", "Privacy", "Accessibility"] },
+  { material: "graphite", name: "Graphite", tone: "on-dark", landing: ["Request an Estimate", "Call or text", "Privacy", "Accessibility"] },
 ];
 
 function firstLanding(section: ReviewSection): string {
@@ -80,7 +81,7 @@ export default function ReviewNavigation() {
       <a className="skip-link" href={`#${MAIN_CONTENT_ID}`}>
         Skip to content
       </a>
-      <SiteHeader items={HEADER_ITEMS} />
+      <SiteHeader items={HEADER_ITEMS} phone={COMPANY.phone} />
       <main id={MAIN_CONTENT_ID} tabIndex={-1}>
         {SECTIONS.map((section, index) => {
           const next = nextSection(index);
@@ -114,7 +115,7 @@ export default function ReviewNavigation() {
           );
         })}
       </main>
-      <SiteFooter items={HEADER_ITEMS} legal={LEGAL_ITEMS} />
+      <SiteFooter items={HEADER_ITEMS} legal={LEGAL_ITEMS} company={COMPANY} />
     </>
   );
 }
