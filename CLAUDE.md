@@ -78,7 +78,7 @@ Project layout:
 - `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
 - `vercel.json`: static Vercel deployment of `build/client`, no rewrites
 - Relative TypeScript imports use explicit `.ts`/`.tsx` extensions.
-- Robots meta is set per route in `meta()`: remove home's `noindex, nofollow` in Phase 3 (Chris, 2026-12-11); the not-found page keeps `noindex` permanently.
+- Robots meta is set per route in `meta()`: every page stays `noindex, nofollow` until the real domain is live in Phase 8 (Chris, 2026-12-15, replacing the 11 December plan to open home in Phase 3); the not-found page keeps `noindex` permanently.
 - `engines.node` is `>=24 <25` (Vercel picks its own Node 24 patch); `.nvmrc` pins 24.24.0 locally.
 - Implementation decisions and the Vercel preview checklist are in docs/PHASE-01-FOUNDATION.md.
 

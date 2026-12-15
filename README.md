@@ -72,7 +72,7 @@ npm ci
 
 - Public pages are listed once in `app/site-routes.ts` (`PRERENDERED_PATHS`) and prerendered at build time; runtime SSR is off.
 - Unknown URLs get `404.html` with HTTP 404. No catch-all rewrites. A build without the prerendered not-found page fails.
-- Robots: home is `noindex, nofollow` until Phase 3; the not-found page is always `noindex` (set in each route's `meta()`).
+- Robots: every page is `noindex, nofollow` until the real domain is live in Phase 8 (Chris, 2026-12-15); the not-found page is always `noindex` (set in each route's `meta()`).
 - `vercel.json` deploys `build/client` as static files (`framework: null`, `npm ci`, `npm run build`, `trailingSlash: false`). Vercel behaviour is confirmed on a preview deployment, not by the local test server.
 
 ## Environment contract
