@@ -5,8 +5,10 @@ import { ButtonLink } from "../components/ui/ButtonLink.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
+import { InTheMaking } from "../components/work/InTheMaking.tsx";
 import { COMPANY } from "../content/company.ts";
 import { HOME } from "../content/home.ts";
+import { PROJECTS } from "../content/projects.ts";
 import { SERVICES } from "../content/services.ts";
 import { businessJsonLd } from "../content/structured-data.ts";
 import { PRERENDERED_PATHS } from "../site-routes.ts";
@@ -25,7 +27,7 @@ export function meta(): Route.MetaDescriptors {
   ];
 }
 
-/** Home: granite opening → Anatomy of a Build (granite) → steel promise → concrete services → paper process and contact. */
+/** Home: granite opening → Anatomy of a Build (granite) → In the Making (paper, once projects exist) → steel promise → concrete services → paper process and contact. */
 export default function Home() {
   return (
     <>
@@ -42,6 +44,8 @@ export default function Home() {
       </Surface>
 
       <AnatomySection />
+
+      <InTheMaking projects={PROJECTS} />
 
       <Surface material="steel" className={styles.section}>
         <figure className={`container ${styles.promise}`}>

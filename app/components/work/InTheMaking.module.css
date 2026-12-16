@@ -1,0 +1,13 @@
+.section {
+  padding-block: var(--space-9);
+}
+
+.stack {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-6);
+}
+
+.stack > ul {
+  justify-self: stretch;
+}

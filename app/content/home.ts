@@ -13,6 +13,8 @@ export interface HomeCopy {
     readonly steps: readonly { readonly title: string; readonly text: string }[];
   };
   readonly contact: { readonly heading: string };
+  /** The portfolio chapter, shown only once a real project is published (Phase 5). */
+  readonly inTheMaking: { readonly kicker: string; readonly heading: string; readonly linkLabel: string };
 }
 
 export const HOME: HomeCopy = {
@@ -49,4 +51,5 @@ export const HOME: HomeCopy = {
     ],
   },
   contact: { heading: "Let's build something" },
+  inTheMaking: { kicker: "In the Making", heading: "Recent work", linkLabel: "See all our work" },
 };

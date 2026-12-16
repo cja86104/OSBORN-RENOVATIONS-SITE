@@ -40,6 +40,11 @@ describe("home route", () => {
     expect(promise).toBeGreaterThan(anatomy);
   });
 
+  it("has no In the Making chapter while there are no projects", () => {
+    expect(renderAt("/")).not.toContain(HOME.inTheMaking.kicker);
+    expect(renderAt("/")).not.toContain('href="/work"');
+  });
+
   it("shows John's promise, attributed to him", () => {
     const html = renderAt("/");
     expect(html).toContain(escapeHtml(COMPANY.promise));
