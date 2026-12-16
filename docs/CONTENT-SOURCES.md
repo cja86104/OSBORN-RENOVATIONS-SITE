@@ -28,6 +28,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 | Response promise | We'll get back to you within 2 days. | Q 2.8, 7.6, P | |
 | Services | Kitchen remodels, bathroom remodels, home additions, roofing, flooring, basement finishing, decks and porches, siding, windows and doors, drywall and painting, carpentry and trim, small repairs and service calls, insurance or storm-damage repairs | Q 3, C | All offered and shown; work done by Osborn's crew and subcontractors. An unnamed "other" service is left off (P). C: John does all the work named in each service's description on the Services page (`app/content/services.ts`), e.g. lighting and ventilation in bathrooms; cabinets, countertops and backsplashes in kitchens; framing and insulation in basements; additions from the foundation up; crown molding and built-ins; preparation under new flooring; windows and doors inside and out. |
 | Lead services | Bathrooms, kitchens, basements | Q 3.1 | |
+| Full builds and systems trades | New home construction; Plumbing; Electrical; Heating and air | C | John builds complete new houses from the ground up and does every aspect of a build (Chris from John, 15 December 2026). Added to the Services page after the lead three. |
 | Job size | All sizes | Q 3.3 | |
 | Permits and inspections | Handled for the customer | Q 3.4 | |
 | Design help | Helps choose materials, fixtures and designs; works with architects or designers, or provides drawings | Q 3.5, 3.6 | |

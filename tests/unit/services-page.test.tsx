@@ -53,6 +53,13 @@ describe("services page", () => {
     }
   });
 
+  it("gives new homes and the three systems trades their own section to link to", () => {
+    const html = render();
+    for (const slug of ["new-homes", "plumbing", "electrical", "heating-and-air"]) {
+      expect(html, slug).toMatch(new RegExp(`<article[^>]*id="${slug}"`));
+    }
+  });
+
   it("ends with how to reach John", () => {
     const html = render();
     expect(html).toContain(escapeHtml(SERVICES_PAGE.contactHeading));

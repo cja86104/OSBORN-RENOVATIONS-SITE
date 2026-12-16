@@ -15,7 +15,7 @@ Independent public website by Allen Code Co., designed around The Anatomy of a B
 
 Phases 0 to 3 are accepted (Phase 3, verified public content and editorial home, on 15 December 2026). Phase 4 awaits Chris's go-ahead. The site has a home page (John's headline, promise, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. There are no forms, analytics, cookies, server routes or environment variables.
 
-## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2)
+## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2, three.js in Phase 4)
 
 | Layer | Version |
 | --- | --- |
@@ -30,6 +30,7 @@ Phases 0 to 3 are accepted (Phase 3, verified public content and editorial home,
 | @playwright/test | 1.66.0 |
 | @types/react / @types/react-dom / @types/node | 19.3.3 / 19.3.0 / 24.19.5 |
 | @fontsource/antonio / @fontsource-variable/hanken-grotesk | 5.3.1 / 5.3.1 (OFL-1.1, approved 2026-12-11) |
+| three / @types/three | 0.187.0 / 0.187.0 (MIT; approved by Chris 2026-12-15 for Phase 4; types are dev-only) |
 
 All versions are exact (`save-exact`). Add or change a package only with Chris's approval.
 

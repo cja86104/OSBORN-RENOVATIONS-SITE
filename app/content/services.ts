@@ -33,6 +33,30 @@ export const SERVICES: readonly Service[] = [
     summary: "Unfinished basements turned into living space: framing, insulation, drywall, flooring, lighting and trim.",
   },
   {
+    slug: "new-homes",
+    name: "New home construction",
+    lead: false,
+    summary: "New houses built from the ground up: foundation, framing, roof, systems and finishes.",
+  },
+  {
+    slug: "plumbing",
+    name: "Plumbing",
+    lead: false,
+    summary: "Water lines, drains, fixtures and water heaters for new homes, additions and remodels.",
+  },
+  {
+    slug: "electrical",
+    name: "Electrical",
+    lead: false,
+    summary: "Wiring, panels, outlets, switches and lighting for new homes, additions and remodels.",
+  },
+  {
+    slug: "heating-and-air",
+    name: "Heating and air",
+    lead: false,
+    summary: "Furnaces, air conditioning and ductwork for new homes, additions and remodels.",
+  },
+  {
     slug: "additions",
     name: "Home additions",
     lead: false,

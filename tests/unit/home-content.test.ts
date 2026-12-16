@@ -17,11 +17,15 @@ function homeText(): string[] {
 }
 
 describe("services list", () => {
-  it("has John's 13 services, leading with bathrooms, kitchens and basements", () => {
+  it("has John's 17 services, leading with bathrooms, kitchens and basements, then new homes and the systems trades", () => {
     expect(SERVICES.map((service) => service.name)).toEqual([
       "Bathroom remodels",
       "Kitchen remodels",
       "Basement finishing",
+      "New home construction",
+      "Plumbing",
+      "Electrical",
+      "Heating and air",
       "Home additions",
       "Roofing",
       "Flooring",
