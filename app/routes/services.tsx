@@ -55,7 +55,7 @@ export default function Services() {
         </div>
       </Surface>
 
-      <Surface material="paper" className={`${styles.section} ${styles.contactSection}`}>
+      <Surface material="graphite" className={`${styles.section} ${styles.contactSection}`}>
         <div className={`container ${styles.stack}`}>
           <Kicker>Contact</Kicker>
           <DisplayHeading level={2} size="section">

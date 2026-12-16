@@ -1,11 +1,16 @@
 declare const styles: {
   readonly attribution: string;
+  readonly buildLink: string;
   readonly closingLayout: string;
   readonly contact: string;
   readonly credentials: string;
+  readonly downArrow: string;
   readonly intro: string;
   readonly opening: string;
+  readonly openingCaption: string;
   readonly openingContent: string;
+  readonly openingCopy: string;
+  readonly openingFigure: string;
   readonly owner: string;
   readonly ownerLink: string;
   readonly promise: string;

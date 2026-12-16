@@ -1,19 +1,29 @@
 .opening {
   display: flex;
   flex: 1 0 auto;
-  align-items: flex-end;
-  min-height: min(42rem, 80dvh);
+  align-items: center;
+  border-block-end: 1px solid var(--surface-rule);
 }
 
 .openingContent {
   display: grid;
-  justify-items: start;
-  gap: var(--space-6);
-  padding-block: var(--space-9) var(--space-8);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-7);
+  padding-block: var(--space-7) var(--space-7);
 }
 
-.openingContent h1 {
+.openingCopy {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.openingCopy h1 {
   max-width: 11ch;
+  font-size: clamp(3.25rem, 10vw, 5.75rem);
+  line-height: 0.98;
 }
 
 .intro {
@@ -21,6 +31,70 @@
   margin: 0;
   color: var(--on-surface);
   font-size: 1.125rem;
+}
+
+.openingFigure {
+  display: grid;
+  justify-items: center;
+  min-width: 0;
+  margin: 0;
+  padding-block-start: var(--space-4);
+  gap: var(--space-2);
+  border-block-start: 1px solid var(--surface-rule);
+}
+
+.openingFigure figure {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  gap: var(--space-2);
+}
+
+.openingCaption {
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+.buildLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  color: var(--on-surface);
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.downArrow {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: translateY(-0.15rem) rotate(45deg);
+}
+
+@media (min-width: 56em) {
+  .opening {
+    min-height: min(42rem, 80svh);
+  }
+
+  .openingContent {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: var(--space-7);
+    padding-block: var(--space-8);
+  }
+
+  .openingCopy h1 {
+    font-size: clamp(3.75rem, 6.8vw, 6.5rem);
+  }
+
+  .openingFigure {
+    padding-block-start: 0;
+    border-block-start: 0;
+  }
 }
 
 .section {

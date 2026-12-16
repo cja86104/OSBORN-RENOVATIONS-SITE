@@ -34,9 +34,10 @@ test("the blueprint drawing shows before any 3D", async ({ page }) => {
     await route.continue();
   });
   await page.goto("/");
-  await expect(page.locator("[data-anatomy]")).not.toHaveAttribute("data-anatomy", "live");
-  await expect(page.getByRole("img", { name: "Blueprint of the house" })).toBeVisible();
-  await expect(page.getByText("Illustration, not an Osborn project")).toBeVisible();
+  const anatomy = page.locator("#anatomy-of-a-build");
+  await expect(anatomy.locator("[data-anatomy]")).not.toHaveAttribute("data-anatomy", "live");
+  await expect(anatomy.getByRole("img", { name: "Blueprint of the house" })).toBeVisible();
+  await expect(anatomy.getByText("Illustration, not an Osborn project", { exact: true })).toBeVisible();
 });
 
 for (const width of [320, 390, 768, 1280]) {

@@ -20,15 +20,20 @@ Approved: 16 December 2026. See [approved design](../specs/2026-12-16-built-not-
 - [x] Read back files, run strict local gates and focused browser regression, review rendered desktop/mobile layout. See [Section 2 handoff](../../BUILT-NOT-DECORATED-SECTION-02.md).
 - [x] Chris authorized Section 3 on 16 December 2026 (physical iPhone/Vercel refinement results not reported).
 
-## Section 3 - Visual construction process and owner/contact (acceptance requested)
+## Section 3 - Visual construction process and owner/contact (accepted to proceed)
 
 - [x] Read blueprint, Section 2 handoff, verified process, owner and contact sources, shared components and existing tests.
 - [x] Write a RED route test for chapter order, process details, quote/credentials and contact destinations.
 - [x] Implement the connected responsive process and graphite owner/contact closing using existing verified content and material tokens.
 - [x] Add responsive, keyboard and no-script browser tests.
 - [x] Read back files, run strict local gates and browser regression, review desktop/mobile captures and record [Section 3 handoff](../../BUILT-NOT-DECORATED-SECTION-03.md).
-- [ ] Chris accepts Section 3; stop here.
+- [x] Chris approved Section 3 and authorized proceeding to Section 4 on 16 December 2026 (physical iPhone/Vercel refinement results not reported).
 
-## Section 4 - Not started
+## Section 4 - Opening and cross-route composition (acceptance requested)
 
-Opening and full homepage composition, then cross-route visual consistency and regression review.
+- [x] Read the canonical blueprint, approved refinement, current homepage, content/assets, model geometry, materials and affected public routes/tests.
+- [x] Write RED tests for verified prerendered opening, specimen, disclosure and real Anatomy anchor; no new image transfers.
+- [x] Implement responsive two-part granite opening from actual house dimensions; preserve headline/intro/phone action, accepted Anatomy and all later chapters. Bring Services/About contact closings into the same graphite material.
+- [x] Add responsive, keyboard and no-script browser tests and static build gate. Record specimen provenance.
+- [x] Read back, run all local verification, inspect actual desktop/mobile output and run browser regression; record [Section 4 handoff](../../BUILT-NOT-DECORATED-SECTION-04.md) and unresolved acceptance checks.
+- [ ] Chris accepts Section 4; stop here.

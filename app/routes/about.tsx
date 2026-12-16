@@ -55,7 +55,7 @@ export default function About() {
         <p className={`container ${styles.credentials}`}>{ABOUT.credentials}</p>
       </Surface>
 
-      <Surface material="paper" className={styles.section}>
+      <Surface material="graphite" className={styles.section}>
         <div className={`container ${styles.stack}`}>
           <Kicker>Contact</Kicker>
           <DisplayHeading level={2} size="section">

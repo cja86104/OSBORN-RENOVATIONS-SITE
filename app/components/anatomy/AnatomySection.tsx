@@ -108,7 +108,7 @@ export function AnatomySection() {
   };
 
   return (
-    <Surface material="granite" className={styles.section}>
+    <Surface material="granite" id="anatomy-of-a-build" className={styles.section}>
       <div className={`container ${styles.header}`}>
         <Kicker>{ANATOMY.kicker}</Kicker>
         <DisplayHeading level={2} size="section">

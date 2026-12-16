@@ -75,6 +75,19 @@ describe("static build output", () => {
     expect(html).not.toContain("<canvas");
   });
 
+  it("prerenders the disclosed opening specimen without image transfers and links to the real Anatomy chapter", async () => {
+    const html = await readClientFile("index.html");
+    const opening = html.indexOf('id="opening"');
+    const anatomy = html.indexOf('id="anatomy-of-a-build"');
+    expect(opening).toBeGreaterThanOrEqual(0);
+    expect(anatomy).toBeGreaterThan(opening);
+    const hero = html.slice(opening, anatomy);
+    expect(hero).toContain('aria-label="Architectural illustration of the Anatomy house"');
+    expect(hero).toContain("Architectural illustration, not an actual Osborn project.</figcaption></figure>");
+    expect(hero).toContain('href="#anatomy-of-a-build"');
+    expect(hero).not.toMatch(/<(?:canvas|img)\b/);
+  });
+
   it("not-found page is a root 404.html", async () => {
     const html = await readClientFile("404.html");
     expect(html).toMatch(/<h1 class="[^"]*">Page not found<\/h1>/);

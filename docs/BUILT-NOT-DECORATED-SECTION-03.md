@@ -1,6 +1,6 @@
 # Built, Not Decorated - Section 3 handoff
 
-**Status (16 December 2026): implemented; acceptance requested.** Chris authorized Section 3 after Section 2. Physical iPhone and Vercel refinement results have not been reported. Section 4 is not authorized.
+**Status (16 December 2026): accepted by Chris to proceed.** Chris authorized Section 3 after Section 2 and subsequently approved Section 3. Physical iPhone and Vercel refinement results have not been reported. Section 4 is authorized.
 
 ## Delivered
 
@@ -45,4 +45,4 @@ Existing `npm` unknown `http-proxy` warning and Vite's lazy 3D chunk minificatio
 - Project photos and releases remain outstanding; Section 2's three approved slots are retained. Phase 6 database tests and independent server work are out of scope. Existing untracked `debug.log` and other pre-existing working-tree changes were left untouched.
 - Design decisions within Section 3: process before promise/contact, 68em/70em breakpoints, graphite closing and existing About destination for the owner story. No new business claims or changes to the shared ContactBlock.
 
-Stop for Chris before Section 4: opening and full homepage composition, then cross-route visual consistency and regression review.
+Chris approved proceeding to Section 4 on 16 December 2026: opening and full homepage composition, then cross-route visual consistency and regression review.

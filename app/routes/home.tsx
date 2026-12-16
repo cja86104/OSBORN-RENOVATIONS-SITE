@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import { AnatomySection } from "../components/anatomy/AnatomySection.tsx";
 import { ContactBlock } from "../components/content/ContactBlock.tsx";
+import { OpeningSpecimen } from "../components/content/OpeningSpecimen.tsx";
 import { ProcessSteps } from "../components/content/ProcessSteps.tsx";
 import { ServiceExplorer } from "../components/services/ServiceExplorer.tsx";
 import { ServiceExhibits } from "../components/services/ServiceExhibits.tsx";
@@ -31,15 +32,24 @@ export function meta(): Route.MetaDescriptors {
 export default function Home() {
   return (
     <>
-      <Surface material="granite" className={styles.opening}>
+      <Surface material="granite" id="opening" className={styles.opening}>
         <div className={`container ${styles.openingContent}`}>
-          <DisplayHeading level={1} size="hero">
-            {COMPANY.headline}
-          </DisplayHeading>
-          <p className={styles.intro}>{HOME.intro}</p>
-          <ButtonLink href={`tel:${COMPANY.phone.tel}`} tone="on-dark">
-            {`Call or text ${COMPANY.phone.display}`}
-          </ButtonLink>
+          <div className={styles.openingCopy}>
+            <DisplayHeading level={1} size="hero">
+              {COMPANY.headline}
+            </DisplayHeading>
+            <p className={styles.intro}>{HOME.intro}</p>
+            <ButtonLink href={`tel:${COMPANY.phone.tel}`} tone="on-dark">
+              {`Call or text ${COMPANY.phone.display}`}
+            </ButtonLink>
+          </div>
+          <div className={styles.openingFigure}>
+            <figure>
+              <OpeningSpecimen />
+              <figcaption className={styles.openingCaption}>Architectural illustration, not an actual Osborn project.</figcaption>
+            </figure>
+            <a href="#anatomy-of-a-build" className={styles.buildLink}>Explore the build <span aria-hidden="true" className={styles.downArrow} /></a>
+          </div>
         </div>
       </Surface>
 
