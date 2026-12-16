@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anatomy of a Build — prototype</title>
+<meta name="claude:search" content="A throwaway prototype of an interactive 3D house that builds itself as you scroll, from a chalk blueprint outline through foundation, framing, roof and walls, a cutaway of plumbing, wiring and ductwork, interior finishes, and a finished house at dusk. Grey stone page with a full-colour model and stage buttons. Like a scroll-driven construction explainer.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/antonio@5.3.1/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hanken-grotesk@5.3.1/index.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"
+} }
+</script>
+<style>
+  :root {
+    --graphite: #242526; --granite: #393a39; --steel: #565857; --osborn: #828480;
+    --pewter: #b4b6b2; --concrete: #d6d5d0; --chalk: #f0efeb;
+    --display: "Antonio", "Arial Narrow", Impact, sans-serif;
+    --body: "Hanken Grotesk Variable", system-ui, sans-serif;
+    --stage-h: 100svh;
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--graphite); }
+  body {
+    margin: 0; color: var(--chalk); font-family: var(--body); font-size: 1.0625rem; line-height: 1.55;
+    background:
+      radial-gradient(120% 60% at 20% 0%, #4a4b49 0%, transparent 60%),
+      radial-gradient(90% 70% at 90% 30%, #2f302f 0%, transparent 65%),
+      radial-gradient(70% 50% at 10% 80%, #434442 0%, transparent 60%),
+      var(--granite);
+  }
+  a { color: inherit; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1rem clamp(1rem, 4vw, 3rem); border-bottom: 1px solid rgba(240,239,235,.14); }
+  .word { font-family: var(--display); letter-spacing: .14em; font-size: 1.15rem; }
+  .proto { font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pewter);
+    border: 1px solid rgba(240,239,235,.3); padding: .3rem .55rem; }
+  .intro { padding: clamp(3rem, 9vw, 7rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 4rem); max-width: 60rem; }
+  .kicker { display: flex; align-items: center; gap: .8rem; margin: 0 0 1rem; font-size: .8rem;
+    letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+  .kicker::before { content: ""; width: 2rem; height: 2px; background: currentColor; }
+  h1, h2 { font-family: var(--display); font-weight: 700; text-transform: uppercase; margin: 0; line-height: .95; }
+  h1 { font-size: clamp(3rem, 11vw, 7.5rem); }
+  .intro p { max-width: 34rem; margin: 1.2rem 0 0; color: #dcdbd6; }
+  .hint { display: inline-flex; gap: .6rem; align-items: center; margin-top: 2rem; font-size: .8rem;
+    letter-spacing: .16em; text-transform: uppercase; color: var(--pewter); }
+  .hint span { display: block; width: 1px; height: 2.4rem; background: linear-gradient(var(--pewter), transparent); }
+
+  /* The build: text chapters beside (desktop) or under (phone) a sticky 3D stage. */
+  .anatomy { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); position: relative; }
+  .stage { grid-column: 2; grid-row: 1; position: sticky; top: 0; height: var(--stage-h); align-self: start;
+    overflow: hidden; --dusk: 0; }
+  .stage::before { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(70% 60% at 55% 45%, rgba(240,239,235,.10), transparent 70%); }
+  .stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: var(--dusk);
+    background: radial-gradient(90% 80% at 55% 40%, rgba(46,62,96,.55), rgba(22,26,38,.75) 75%); }
+  #gl { position: absolute; inset: 0; z-index: 1; }
+  #gl canvas { display: block; width: 100%; height: 100%; }
+  .labels { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .tag { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: .45rem; white-space: nowrap;
+    font-size: .74rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+    background: rgba(36,37,38,.86); border: 1px solid rgba(240,239,235,.25); padding: .35rem .6rem; opacity: 0; }
+  .tag i { width: .6rem; height: .6rem; display: block; }
+  .chips { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; display: flex; gap: .35rem; overflow-x: auto;
+    padding: .75rem clamp(.75rem, 3vw, 2rem) calc(.75rem + env(safe-area-inset-bottom)); scrollbar-width: none; }
+  .chips button { flex: none; min-height: 44px; padding: 0 .85rem; font: 700 .74rem/1 var(--body);
+    letter-spacing: .12em; text-transform: uppercase; color: var(--chalk); cursor: pointer;
+    background: rgba(36,37,38,.72); border: 2px solid rgba(240,239,235,.28); border-radius: 0; }
+  .chips button[aria-current="step"] { background: var(--chalk); color: var(--graphite); border-color: var(--chalk); }
+  .chips button:focus-visible { outline: 3px solid var(--chalk); outline-offset: 2px; }
+  .caption { position: absolute; top: .9rem; right: clamp(.75rem, 3vw, 2rem); z-index: 3; font-size: .68rem;
+    letter-spacing: .12em; text-transform: uppercase; color: var(--pewter); }
+  .chapters { grid-column: 1; grid-row: 1; padding: 0 clamp(1rem, 4vw, 3rem); }
+  .chapter { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; max-width: 30rem; }
+  .num { font-family: var(--display); font-size: 1rem; color: var(--osborn); letter-spacing: .2em; margin: 0 0 .6rem; }
+  h2 { font-size: clamp(2.6rem, 6vw, 4.6rem); }
+  .chapter p { margin: 1rem 0 0; color: #dcdbd6; }
+  .services { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; margin: 1.3rem 0 0; }
+  .services li { font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid rgba(240,239,235,.3); padding: .35rem .6rem; }
+  .swatch { display: inline-block; width: .55rem; height: .55rem; margin-right: .4rem; vertical-align: middle; }
+  .end { padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 3rem); background: #d6d5d0; color: var(--graphite); }
+  .end h2 { font-size: clamp(2.8rem, 9vw, 6rem); }
+  .end a { display: inline-flex; align-items: center; min-height: 48px; margin-top: 1.6rem; padding: 0 1.3rem;
+    background: var(--graphite); color: var(--chalk); font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; font-size: .9rem; }
+  .fallback { position: absolute; inset: 0; z-index: 2; display: none; align-items: center; justify-content: center;
+    padding: 2rem; text-align: center; color: var(--pewter); }
+
+  @media (max-width: 56em) {
+    :root { --stage-h: 58svh; }
+    .anatomy { grid-template-columns: minmax(0, 1fr); }
+    .stage { grid-column: 1; grid-row: 1; z-index: 2; border-bottom: 1px solid rgba(240,239,235,.14);
+      background: var(--granite); }
+    .chapters { grid-row: 2; }
+    .chapter { min-height: 72svh; justify-content: flex-start; padding: 2.2rem 0 0; }
+    .chips { padding-top: .5rem; padding-bottom: .5rem; }
+    .chips button { min-height: 40px; padding: 0 .7rem; font-size: .68rem; }
+  }
+</style>
+</head>
+<body>
+  <header class="bar">
+    <span class="word">OSBORN RENOVATIONS</span>
+    <span class="proto">Prototype · throwaway</span>
+  </header>
+
+  <section class="intro">
+    <p class="kicker">Anatomy of a build</p>
+    <h1>From the ground up.</h1>
+    <p>Every Osborn house starts in the dirt and ends with the lights on. Scroll and watch one go up, stage by stage. Tap any stage to see it again.</p>
+    <div class="hint"><span></span>Scroll to build</div>
+  </section>
+
+  <section class="anatomy" aria-label="Anatomy of a build">
+    <div class="stage" id="stage">
+      <div id="gl" aria-hidden="true"></div>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+      <p class="caption">Illustration, not an Osborn project</p>
+      <div class="fallback" id="fallback">3D isn't available on this device. Every stage is described here.</div>
+      <nav class="chips" id="chips" aria-label="Build stages"></nav>
+    </div>
+
+    <div class="chapters" id="chapters">
+      <article class="chapter plan">
+        <p class="num">00</p>
+        <h2>The plan</h2>
+        <p>Before a shovel hits the ground, the whole house is drawn. This is where it's going.</p>
+      </article>
+      <article class="chapter">
+        <p class="num">01</p>
+        <h2>Foundation</h2>
+        <p>Footings, poured concrete walls and the steel inside them. Everything that comes after sits on this.</p>
+        <ul class="services"><li>New homes</li><li>Home additions</li></ul>
+      </article>
+      <article class="chapter">
+        <p class="num">02</p>
+        <h2>Framing</h2>
+        <p>Floor systems, walls and the roof structure go up. The house takes its shape in timber.</p>
+        <ul class="services"><li>New homes</li><li>Home additions</li><li>Carpentry</li></ul>
+      </article>
+      <article class="chapter">
+        <p class="num">03</p>
+        <h2>Roof &amp; walls</h2>
+        <p>Roofing, siding, windows and doors close the house in against Pennsylvania weather.</p>
+        <ul class="services"><li>Roofing</li><li>Siding</li><li>Windows and doors</li><li>Decks and porches</li></ul>
+      </article>
+      <article class="chapter">
+        <p class="num">04</p>
+        <h2>Systems</h2>
+        <p>The part you never see once the walls close: <span class="swatch" style="background:#d6332c"></span>hot and <span class="swatch" style="background:#2f6fd6"></span>cold water, <span class="swatch" style="background:#f2c230"></span>electrical, and <span class="swatch" style="background:#c9ced2"></span>heating and air.</p>
+        <ul class="services"><li>Plumbing</li><li>Electrical</li><li>Heating and air</li></ul>
+      </article>
+      <article class="chapter">
+        <p class="num">05</p>
+        <h2>Finishes</h2>
+        <p>Drywall and paint, hardwood floors, the kitchen, the bath and the trim. The house becomes a home.</p>
+        <ul class="services"><li>Kitchen remodels</li><li>Bathroom remodels</li><li>Flooring</li><li>Drywall and painting</li><li>Carpentry and trim</li></ul>
+      </article>
+      <article class="chapter">
+        <p class="num">06</p>
+        <h2>Complete</h2>
+        <p>Ground to finished house, by one crew you can call. The lights come on.</p>
+        <ul class="services"><li>New homes</li><li>Every trade</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="end">
+    <p class="kicker">Let's build something</p>
+    <h2>Teamwork makes<br>the dream work.</h2>
+    <a href="tel:+17177015458">Call or text 717-701-5458</a>
+  </section>
+
+<script type="module">
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+const STAGES = ["Foundation", "Framing", "Roof & walls", "Systems", "Finishes", "Complete"];
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
+const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+let seed = 7;
+const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+/* ---------- chips ---------- */
+const chipsEl = document.getElementById("chips");
+const planEl = document.querySelector(".chapter.plan");
+const chapterEls = [...document.querySelectorAll(".chapter:not(.plan)")];
+const chips = STAGES.map((name, i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = name;
+  b.addEventListener("click", () => goToStage(i));
+  chipsEl.appendChild(b);
+  return b;
+});
+
+/* ---------- renderer ---------- */
+const host = document.getElementById("gl");
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+} catch (error) {
+  document.getElementById("fallback").style.display = "flex";
+  throw error;
+}
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+host.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.5;
+const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 300);
+
+const hemi = new THREE.HemisphereLight(0xe4e9ef, 0x4c443a, 1.0);
+scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0da, 2.6);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 1, far: 70 });
+sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03;
+scene.add(sun, sun.target);
+const warmLights = [[-2.6, 2.4, 0.6], [3.4, 2.6, -1.8], [-2.4, 5.2, -1.6], [3.6, 5.2, -2.4], [0.9, 2.5, 4.7]].map((p) => {
+  const l = new THREE.PointLight(0xffa857, 0, 9, 1.6); l.position.set(...p); scene.add(l); return l;
+});
+
+/* ---------- ground ---------- */
+function radialAlpha() {
+  const c = document.createElement("canvas"); c.width = c.height = 256;
+  const g = c.getContext("2d"); const r = g.createRadialGradient(128, 128, 20, 128, 128, 128);
+  r.addColorStop(0, "#fff"); r.addColorStop(0.55, "#fff"); r.addColorStop(1, "#000");
+  g.fillStyle = r; g.fillRect(0, 0, 256, 256);
+  return new THREE.CanvasTexture(c);
+}
+const fade = radialAlpha();
+const groundMat = new THREE.MeshStandardMaterial({ color: 0x5e554b, roughness: 1, alphaMap: fade, transparent: true });
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(44, 44), groundMat);
+ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
+const lawnMat = new THREE.MeshStandardMaterial({ color: 0x5c8a3a, roughness: 1, alphaMap: fade, transparent: true, opacity: 0 });
+const lawn = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), lawnMat);
+lawn.rotation.x = -Math.PI / 2; lawn.position.y = 0.01; lawn.receiveShadow = true; scene.add(lawn);
+
+/* ---------- materials ---------- */
+const M = {};
+const std = (key, color, o = {}) => { M[key] = new THREE.MeshStandardMaterial({ color, roughness: o.r ?? 0.85, metalness: o.m ?? 0, ...(o.x ?? {}) }); };
+std("gravel", 0x7d7a74, { r: 1 }); std("concrete", 0x9a9a93, { r: 0.95 }); std("rebar", 0xa24a1f, { r: 0.55, m: 0.35 });
+std("treated", 0x8f9b67, { r: 0.85 }); std("timber", 0xc98f4c, { r: 0.78 }); std("osb", 0xa9773c, { r: 0.9 });
+std("siding", 0x94502d, { r: 0.62 }); std("trim", 0xf3f0e9, { r: 0.6 }); std("roof", 0x35383c, { r: 0.75 });
+std("roofdeck", 0x4a4036, { r: 0.9 }); std("frame", 0x1b1c1e, { r: 0.4, m: 0.3 }); std("door", 0xa1301f, { r: 0.45 });
+std("stone", 0x8d8478, { r: 0.95 });
+M.glass = new THREE.MeshStandardMaterial({ color: 0x8fb0c4, roughness: 0.05, metalness: 0.2, transparent: true, opacity: 0.5, emissive: 0xffaa55, emissiveIntensity: 0 });
+std("pexRed", 0xd8322b, { r: 0.4 }); std("pexBlue", 0x2b6ee0, { r: 0.4 }); std("pvc", 0xf4f4f0, { r: 0.5 });
+std("wireY", 0xf4c22b, { r: 0.45 }); std("wireO", 0xf07a1c, { r: 0.45 }); std("ebox", 0x2a6fdb, { r: 0.5 });
+std("panel", 0x8b9095, { r: 0.4, m: 0.6 }); std("duct", 0xcfd4d8, { r: 0.3, m: 0.9 }); std("furnace", 0x9aa0a6, { r: 0.5, m: 0.4 });
+std("heater", 0xeeeeea, { r: 0.4 });
+std("oak", 0xc68c52, { r: 0.55 }); std("drywall", 0xf0ebe2, { r: 0.95 }); std("sage", 0x89a48b, { r: 0.92 });
+std("cab", 0x203852, { r: 0.5 }); std("quartz", 0xf7f6f2, { r: 0.25 }); std("walnut", 0x6e462a, { r: 0.6 });
+std("porcelain", 0xffffff, { r: 0.15 }); std("sofa", 0xb8542c, { r: 0.95 }); std("rug", 0xd9ccb4, { r: 1 });
+std("teal", 0x2f7c7a, { r: 0.9 }); std("steelApp", 0xc7cacd, { r: 0.3, m: 0.85 }); std("tile", 0xdedad2, { r: 0.4 });
+std("asphalt", 0x2b2c2e, { r: 0.95 }); std("paver", 0xbcb4a6, { r: 0.9 }); std("shrub", 0x3f6e34, { r: 0.95 });
+std("bloom", 0xc4628f, { r: 0.9 }); std("leaf", 0x45733a, { r: 0.95 }); std("autumn", 0xcc7426, { r: 0.95 });
+std("bark", 0x5a3f2b, { r: 1 });
+M.lamp = new THREE.MeshStandardMaterial({ color: 0x2a2a2a, emissive: 0xffb466, emissiveIntensity: 0, roughness: 0.4 });
+const SYSTEM_KEYS = new Set(["pexRed", "pexBlue", "pvc", "wireY", "wireO", "ebox", "panel", "duct", "furnace", "heater"]);
+for (const k of SYSTEM_KEYS) { M[k].transparent = true; M[k].emissive = M[k].color.clone(); M[k].emissiveIntensity = 0.35; }
+
+const frontMats = new Map();
+function frontMat(key) {
+  if (!frontMats.has(key)) { const m = M[key].clone(); m.transparent = true; m.userData.base = M[key].opacity; frontMats.set(key, m); }
+  return frontMats.get(key);
+}
+
+/* ---------- pieces (instanced, animated into place) ---------- */
+const geos = { box: new THREE.BoxGeometry(1, 1, 1), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 12), cone: new THREE.ConeGeometry(0.5, 1, 9), ball: new THREE.IcosahedronGeometry(0.5, 1) };
+const buckets = new Map();
+function P(stage, key, kind, pos, size, rot = [0, 0, 0], o = {}) {
+  const front = o.front ?? (stage === 2 && pos[2] > 3.6);
+  const id = `${stage}|${key}|${kind}|${front ? "F" : ""}`;
+  if (!buckets.has(id)) buckets.set(id, { stage, key, kind, front, items: [] });
+  buckets.get(id).items.push({ pos, size, rot, jitter: o.jitter ?? 0.05, order: o.order });
+}
+const box = (s, k, x, y, z, w, h, d, o) => P(s, k, "box", [x, y, z], [w, h, d], o?.rot, o);
+
+/* House dimensions (metres): footprint 12 × 8, two storeys, gable roof along x. Front faces +z. */
+const X0 = -6, X1 = 6, Z0 = -4, Z1 = 4;
+const SILL = 0.65, F1 = 0.92, F2 = 3.69, EAVE = 6.19, RIDGE = 8.79, WALL_T = 0.14;
+const OPEN = {
+  front: [[{ a: 0, w: 1.0, y: 0, h: 2.1, door: true }, { a: -3.4, w: 1.5, y: 0.85, h: 1.45 }, { a: 3.4, w: 1.5, y: 0.85, h: 1.45 }],
+          [{ a: -3.4, w: 1.3, y: 0.85, h: 1.35 }, { a: 0, w: 0.9, y: 0.85, h: 1.35 }, { a: 3.4, w: 1.3, y: 0.85, h: 1.35 }]],
+  back: [[{ a: -3.4, w: 1.5, y: 0.85, h: 1.45 }, { a: 3.2, w: 2.2, y: 1.05, h: 1.2 }],
+         [{ a: -3.4, w: 1.3, y: 0.85, h: 1.35 }, { a: 4.2, w: 0.8, y: 1.3, h: 0.9 }]],
+  left: [[{ a: 0.6, w: 1.3, y: 0.85, h: 1.45 }], [{ a: 0, w: 1.1, y: 0.85, h: 1.35 }]],
+  right: [[{ a: 0.6, w: 1.3, y: 0.85, h: 1.45 }], [{ a: 0, w: 1.1, y: 0.85, h: 1.35 }]],
+};
+/* wall: along "x" at fixed z, or along "z" at fixed x. */
+const WALLS = {
+  front: { axis: "x", c: Z1 - WALL_T / 2, a0: X0, a1: X1, out: 1 },
+  back: { axis: "x", c: Z0 + WALL_T / 2, a0: X0, a1: X1, out: -1 },
+  left: { axis: "z", c: X0 + WALL_T / 2, a0: Z0, a1: Z1, out: -1 },
+  right: { axis: "z", c: X1 - WALL_T / 2, a0: Z0, a1: Z1, out: 1 },
+};
+function wallBox(stage, key, w, a, y, c, len, h, th, o) {
+  if (w.axis === "x") box(stage, key, a, y, c, len, h, th, o); else box(stage, key, c, y, a, th, h, len, o);
+}
+
+/* 1 · Foundation */
+for (const [x, z, w, d] of [[0, Z1 - 0.15, 12.6, 0.6], [0, Z0 + 0.15, 12.6, 0.6], [X0 + 0.15, 0, 0.6, 8], [X1 - 0.15, 0, 0.6, 8]]) {
+  box(0, "concrete", x, 0.02, z, w, 0.1, d, { order: 0 });
+}
+box(0, "gravel", 0, 0.05, 0, 11.4, 0.06, 7.4, { order: 0.05, jitter: 0 });
+for (let x = -5.4; x <= 5.4; x += 0.6) P(0, "rebar", "cyl", [x, 0.12, 0], [0.025, 7.2, 0.025], [Math.PI / 2, 0, 0], { order: 0.12 + (x + 6) / 60 });
+for (let z = -3.4; z <= 3.4; z += 0.6) P(0, "rebar", "cyl", [0, 0.13, z], [0.025, 11.2, 0.025], [0, 0, Math.PI / 2], { order: 0.2 + (z + 4) / 60 });
+{
+  const per = 2 * (12 + 8); let t = 0;
+  const run = (x0, z0, dx, dz, len, w) => {
+    for (let s = 0; s < len - 0.01; s += 2) {
+      const l = Math.min(2, len - s); const cx = x0 + dx * (s + l / 2), cz = z0 + dz * (s + l / 2);
+      const order = 0.3 + 0.45 * ((t + s) / per);
+      if (dx) box(0, "concrete", cx, 0.35, cz, l - 0.01, 0.6, w, { order }); else box(0, "concrete", cx, 0.35, cz, w, 0.6, l - 0.01, { order });
+      for (let r = 0.3; r < l; r += 0.6) {
+        P(0, "rebar", "cyl", [x0 + dx * (s + r), 0.8, z0 + dz * (s + r)], [0.03, 0.34, 0.03], [0, 0, 0], { order: order + 0.12 });
+      }
+    }
+    t += len;
+  };
+  run(X0, Z1 - 0.125, 1, 0, 12, 0.25); run(X1 - 0.125, Z1, 0, -1, 8, 0.25);
+  run(X1, Z0 + 0.125, -1, 0, 12, 0.25); run(X0 + 0.125, Z0, 0, 1, 8, 0.25);
+}
+
+/* 2 · Framing */
+function frameWall(w, y0, y1, openings, stage = 1) {
+  const h = y1 - y0; const k = "timber";
+  wallBox(stage, k, w, (w.a0 + w.a1) / 2, y0 + 0.0225, w.c, w.a1 - w.a0, 0.045, WALL_T);
+  wallBox(stage, k, w, (w.a0 + w.a1) / 2, y1 - 0.0225, w.c, w.a1 - w.a0, 0.045, WALL_T);
+  wallBox(stage, k, w, (w.a0 + w.a1) / 2, y1 - 0.0675, w.c, w.a1 - w.a0, 0.045, WALL_T);
+  const studH = h - 0.135, studY = y0 + 0.045 + studH / 2;
+  const inOpening = (a) => openings.some((o) => a > o.a - o.w / 2 - 0.06 && a < o.a + o.w / 2 + 0.06);
+  for (let a = w.a0 + 0.03; a <= w.a1 - 0.02; a += 0.6) if (!inOpening(a)) wallBox(stage, k, w, a, studY, w.c, 0.045, studH, WALL_T);
+  wallBox(stage, k, w, w.a1 - 0.03, studY, w.c, 0.045, studH, WALL_T);
+  for (const o of openings) {
+    const top = y0 + o.y + o.h;
+    for (const s of [-1, 1]) wallBox(stage, k, w, o.a + s * (o.w / 2 + 0.03), studY, w.c, 0.045, studH, WALL_T);
+    wallBox(stage, k, w, o.a, top + 0.1, w.c, o.w + 0.1, 0.2, WALL_T);
+    const above = y1 - 0.09 - (top + 0.2);
+    if (above > 0.05) for (let a = o.a - o.w / 2 + 0.2; a < o.a + o.w / 2; a += 0.4) wallBox(stage, k, w, a, top + 0.2 + above / 2, w.c, 0.045, above, WALL_T);
+    if (!o.door) {
+      wallBox(stage, k, w, o.a, y0 + o.y - 0.0225, w.c, o.w, 0.045, WALL_T);
+      const below = o.y - 0.09;
+      for (let a = o.a - o.w / 2 + 0.2; a < o.a + o.w / 2; a += 0.4) wallBox(stage, k, w, a, y0 + 0.045 + below / 2, w.c, 0.045, below, WALL_T);
+    }
+  }
+}
+function floorSystem(yTop) {
+  const jy = yTop - 0.02 - 0.125;
+  for (let x = X0 + 0.2; x <= X1 - 0.15; x += 0.4) box(1, "timber", x, jy, 0, 0.045, 0.25, 7.8);
+  box(1, "timber", 0, jy, Z1 - 0.03, 12, 0.25, 0.045); box(1, "timber", 0, jy, Z0 + 0.03, 12, 0.25, 0.045);
+  for (let x = X0 + 1.2; x < X1; x += 2.4) for (let z = Z0 + 0.8; z < Z1; z += 1.6) box(1, "osb", x, yTop - 0.01, z, 2.38, 0.02, 1.58, { jitter: 0.08 });
+}
+for (const [x, z, w, d] of [[0, Z1 - 0.07, 12, 0.14], [0, Z0 + 0.07, 12, 0.14], [X0 + 0.07, 0, 0.14, 8], [X1 - 0.07, 0, 0.14, 8]]) box(1, "treated", x, SILL - 0.025, z, w, 0.05, d);
+floorSystem(F1);
+for (const [name, w] of Object.entries(WALLS)) frameWall(w, F1, F2 - 0.27, OPEN[name][0]);
+floorSystem(F2);
+for (const [name, w] of Object.entries(WALLS)) frameWall(w, F2, EAVE, OPEN[name][1]);
+frameWall({ axis: "x", c: -0.6, a0: X0 + 0.14, a1: -1.2 }, F1, F2 - 0.27, []);
+frameWall({ axis: "z", c: 0, a0: Z0 + 0.14, a1: Z1 - 0.14 }, F2, EAVE, [{ a: 1.6, w: 0.9, y: 0, h: 2.05, door: true }]);
+frameWall({ axis: "x", c: -1.2, a0: 2.6, a1: X1 - 0.14 }, F2, EAVE, [{ a: 4.0, w: 0.8, y: 0, h: 2.05, door: true }]);
+frameWall({ axis: "z", c: 2.6, a0: Z0 + 0.14, a1: -1.2 }, F2, EAVE, []);
+for (let x = X0 + 0.03; x <= X1; x += 0.6) box(1, "timber", x, EAVE + 0.1, 0, 0.045, 0.2, 8.0);
+const SLOPE = Math.atan2(RIDGE - EAVE, 4);
+const RUN = 4.3, RISE = RUN * Math.tan(SLOPE), RLEN = Math.hypot(RUN, RISE), EAVE_LOW = RIDGE - RISE;
+for (let x = X0 - 0.27; x <= X1 + 0.3; x += 0.6) {
+  box(1, "timber", x, RIDGE - RISE / 2, RUN / 2, 0.045, 0.2, RLEN, { rot: [SLOPE, 0, 0] });
+  box(1, "timber", x, RIDGE - RISE / 2, -RUN / 2, 0.045, 0.2, RLEN, { rot: [-SLOPE, 0, 0] });
+}
+box(1, "timber", 0, RIDGE, 0, 12.6, 0.3, 0.05);
+for (const x of [X0 + 0.07, X1 - 0.07]) for (let z = -3.6; z <= 3.6; z += 0.4) {
+  const h = (RIDGE - EAVE) * (1 - Math.abs(z) / 4); if (h > 0.15) box(1, "timber", x, EAVE + h / 2, z, 0.14, h, 0.045);
+}
+
+/* 3 · Roof & walls */
+function absOpenings(name, w) {
+  return OPEN[name].flatMap((list, f) => list.map((o) => ({ ...o, a0: o.a - o.w / 2, a1: o.a + o.w / 2, y0: (f ? F2 : F1) + o.y, y1: (f ? F2 : F1) + o.y + o.h })));
+}
+function sidingRows(w, y0, y1, ops, halfAt) {
+  const face = w.c + w.out * (WALL_T / 2 + 0.02);
+  let row = 0;
+  for (let y = y0; y < y1 - 0.02; y += 0.2, row++) {
+    let segs = halfAt ? [[-halfAt(y + 0.1), halfAt(y + 0.1)]] : [[w.a0 - 0.02, w.a1 + 0.02]];
+    for (const o of ops) if (o.y0 < y + 0.2 && o.y1 > y) {
+      segs = segs.flatMap(([s0, s1]) => [[s0, Math.min(s1, o.a0 - 0.09)], [Math.max(s0, o.a1 + 0.09), s1]]).filter(([s0, s1]) => s1 - s0 > 0.05);
+    }
+    for (const [s0, s1] of segs) {
+      const off = (row % 3) * 1.2; let a = s0;
+      while (a < s1 - 0.02) {
+        const end = Math.min(s1, a + (a === s0 ? 1.6 + off : 3.6));
+        wallBox(2, "siding", w, (a + end) / 2, y + 0.105, face, end - a - 0.008, 0.21, 0.025, { rot: w.axis === "x" ? [0.07 * w.out, 0, 0] : [0, 0, -0.07 * w.out], jitter: 0.07 });
+        a = end;
+      }
+    }
+  }
+}
+function windowUnit(w, o) {
+  const face = w.c + w.out * (WALL_T / 2 + 0.035);
+  const cy = (o.y0 + o.y1) / 2, ch = o.y1 - o.y0;
+  if (o.door) {
+    wallBox(2, "door", w, o.a, cy, w.c + w.out * 0.04, o.w - 0.04, ch - 0.02, 0.05);
+  } else {
+    wallBox(2, "glass", w, o.a, cy, w.c + w.out * 0.02, o.w - 0.08, ch - 0.08, 0.02, { jitter: 0 });
+    wallBox(2, "frame", w, o.a, cy, face, 0.045, ch - 0.06, 0.05);
+    wallBox(2, "frame", w, o.a, cy, face, o.w - 0.06, 0.045, 0.05);
+  }
+  for (const s of [-1, 1]) wallBox(2, "trim", w, o.a + s * (o.w / 2 + 0.05), cy, face, 0.1, ch + 0.2, 0.04);
+  wallBox(2, "trim", w, o.a, o.y1 + 0.07, face + w.out * 0.01, o.w + 0.3, 0.14, 0.06);
+  if (!o.door) wallBox(2, "trim", w, o.a, o.y0 - 0.05, face + w.out * 0.02, o.w + 0.26, 0.06, 0.08);
+}
+for (const [name, w] of Object.entries(WALLS)) {
+  const ops = absOpenings(name, w);
+  sidingRows(w, SILL, EAVE, ops);
+  for (const o of ops) windowUnit(w, o);
+}
+for (const x of [X0, X1]) {
+  const w = x < 0 ? WALLS.left : WALLS.right;
+  sidingRows(w, EAVE, RIDGE - 0.2, [], (y) => 4 * (1 - (y - EAVE) / (RIDGE - EAVE)));
+}
+for (const [x, z] of [[X0, Z0], [X0, Z1], [X1, Z0], [X1, Z1]]) box(2, "trim", x + (x < 0 ? -0.04 : 0.04), (SILL + EAVE) / 2, z + (z < 0 ? -0.04 : 0.04), 0.12, EAVE - SILL, 0.12);
+function roofSlope(sign) {
+  const n = new THREE.Vector3(0, Math.cos(SLOPE), sign * Math.sin(SLOPE));
+  const at = (u, lift) => [0, EAVE_LOW + RISE * u + n.y * lift, sign * RUN * (1 - u) + n.z * lift];
+  const rot = [sign * SLOPE, 0, 0];
+  const front = sign > 0;
+  for (let u = 0; u < 1; u += 0.25) { const [, y, z] = at(u + 0.125, 0.115); box(2, "roofdeck", 0, y, z, 12.8, 0.02, RLEN * 0.25 - 0.01, { rot, front, jitter: 0.05 }); }
+  let row = 0;
+  for (let s = 0; s < RLEN - 0.1; s += 0.24, row++) {
+    const [, y, z] = at((s + 0.15) / RLEN, 0.15);
+    for (let x = -6.4 + (row % 2) * 0.5; x < 6.4; x += 1.0) {
+      const x0 = Math.max(-6.4, x), x1 = Math.min(6.4, x + 1.0);
+      box(2, "roof", (x0 + x1) / 2, y, z, x1 - x0 - 0.012, 0.028, 0.3, { rot, front, jitter: 0.12 });
+    }
+  }
+  box(2, "trim", 0, EAVE_LOW - 0.06, sign * (RUN + 0.02), 12.8, 0.22, 0.04, { front });
+}
+roofSlope(1); roofSlope(-1);
+box(2, "roof", 0, RIDGE + 0.2, 0, 12.85, 0.08, 0.5, { front: false });
+for (const x of [X0 - 0.4, X1 + 0.4]) for (const s of [1, -1]) {
+  box(2, "trim", x, RIDGE - RISE / 2 + 0.12, s * RUN / 2, 0.05, 0.2, RLEN, { rot: [s * SLOPE, 0, 0], front: false });
+}
+/* front porch */
+for (const x of [-1.5, 1.5]) box(2, "trim", x, (F1 + 2.95) / 2, Z1 + 1.55, 0.16, 2.95 - F1 + 0.3, 0.16, { front: true });
+box(2, "concrete", 0, 0.45, Z1 + 0.85, 3.6, 0.5, 1.7, { front: true });
+box(2, "roof", 0, 3.05, Z1 + 0.9, 3.8, 0.08, 2.0, { rot: [0.25, 0, 0], front: true, jitter: 0.08 });
+box(2, "trim", 0, 2.88, Z1 + 1.62, 3.4, 0.18, 0.12, { front: true });
+
+/* 4 · Systems (shown inside a cutaway; hidden again as the walls close) */
+box(3, "furnace", -4.9, F1 + 0.75, -3.25, 0.65, 1.5, 0.75);
+P(3, "heater", "cyl", [-3.95, F1 + 0.72, -3.35], [0.55, 1.45, 0.55]);
+box(3, "panel", X0 + 0.2, 2.1, -1.8, 0.1, 0.85, 0.55);
+box(3, "duct", -4.9, (F1 + 1.5 + 3.05) / 2, -3.1, 0.42, 3.05 - F1 - 1.5, 0.42);
+box(3, "duct", -0.2, 3.12, -2.0, 9.6, 0.3, 0.5);
+for (const x of [-3, 0, 3]) P(3, "duct", "cyl", [x, 3.12, 0.6], [0.2, 5.0, 0.2], [Math.PI / 2, 0, 0]);
+for (const x of [-2.2, 2.2]) P(3, "duct", "cyl", [x, (3.12 + F2) / 2 + 0.1, -2.0], [0.18, F2 - 3.12, 0.18]);
+const pipe = (key, a, b, r = 0.06) => {
+  const A = new THREE.Vector3(...a), B = new THREE.Vector3(...b), mid = A.clone().add(B).multiplyScalar(0.5), len = A.distanceTo(B);
+  const q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
+  const e = new THREE.Euler().setFromQuaternion(q);
+  P(3, key, "cyl", mid.toArray(), [r * 2, len, r * 2], [e.x, e.y, e.z]);
+};
+pipe("pexBlue", [-3.95, 1.25, -3.72], [3.3, 1.25, -3.72]); pipe("pexRed", [-3.75, 1.4, -3.72], [3.3, 1.4, -3.72]);
+pipe("pexBlue", [3.3, 1.25, -3.72], [3.3, 1.75, -3.72]); pipe("pexRed", [3.45, 1.4, -3.72], [3.45, 1.75, -3.72]);
+pipe("pexBlue", [4.35, 1.25, -3.72], [4.35, 4.25, -3.72]); pipe("pexRed", [4.5, 1.4, -3.72], [4.5, 4.4, -3.72]);
+pipe("pexBlue", [3.3, 1.25, -3.72], [4.35, 1.25, -3.72]); pipe("pexRed", [3.45, 1.4, -3.72], [4.5, 1.4, -3.72]);
+pipe("pexBlue", [4.35, 4.25, -3.72], [5.6, 4.25, -3.72]); pipe("pexRed", [4.5, 4.4, -3.72], [5.6, 4.4, -3.72]);
+pipe("pexBlue", [4.35, 4.25, -3.72], [3.3, 4.25, -3.72]); pipe("pexRed", [4.5, 4.4, -3.72], [3.45, 4.4, -3.72]);
+pipe("pvc", [5.0, SILL, -3.62], [5.0, RIDGE - 0.6, -3.62], 0.055);
+pipe("pvc", [5.0, RIDGE - 0.6, -3.62], [5.0, RIDGE + 0.25, -2.0], 0.055);
+pipe("pvc", [3.4, 1.0, -3.62], [5.0, 0.9, -3.62], 0.04);
+pipe("pvc", [3.6, 3.95, -3.62], [5.0, 3.85, -3.62], 0.04);
+pipe("wireO", [X0 + 0.2, 2.5, -1.8], [X0 + 0.2, 2.5, 3.75], 0.042);
+pipe("wireO", [X0 + 0.2, 2.5, -1.8], [X0 + 0.2, F2 + 0.4, -1.8], 0.042);
+pipe("wireO", [X0 + 0.2, F2 + 0.4, -1.8], [X0 + 0.2, F2 + 0.4, 3.75], 0.042);
+for (const y of [F1 + 0.45, F2 + 0.45]) {
+  pipe("wireY", [X0 + 0.2, y, 3.75], [-0.75, y, 3.75], 0.04); pipe("wireY", [0.75, y, 3.75], [X1 - 0.2, y, 3.75], 0.02);
+  pipe("wireY", [X0 + 0.2, y, 3.75], [X0 + 0.2, y, -3.6], 0.04); pipe("wireY", [X1 - 0.2, y, 3.75], [X1 - 0.2, y, -3.6], 0.04);
+  for (const x of [-4.8, -2.4, 2.4, 4.8]) box(3, "ebox", x, y - 0.12, 3.72, 0.1, 0.16, 0.08);
+  for (const z of [-2.4, 0, 2.4]) { box(3, "ebox", X0 + 0.22, y - 0.12, z, 0.08, 0.16, 0.1); box(3, "ebox", X1 - 0.22, y - 0.12, z, 0.08, 0.16, 0.1); }
+  box(3, "ebox", 0.75, y + 0.75, 3.72, 0.1, 0.16, 0.08);
+}
+for (const x of [-3.4, 0.2, 3.6]) { box(3, "ebox", x, F2 - 0.3, 0.8, 0.16, 0.06, 0.16); pipe("wireY", [x, F2 - 0.3, 0.8], [x, F2 - 0.3, 3.75], 0.04); }
+
+/* 5 · Finishes */
+function planks(y, x0, x1, z0, z1, skip) {
+  let row = 0;
+  for (let z = z0; z < z1 - 0.07; z += 0.145, row++) {
+    let x = x0 - (row * 0.71 % 1.4);
+    while (x < x1) {
+      const len = 1.2 + ((((row * 7 + Math.floor(x * 3)) % 5) + 5) % 5) * 0.3;
+      const a = Math.max(x, x0), b = Math.min(x + len, x1);
+      if (b - a > 0.08 && !(skip && skip(a, b, z))) box(4, "oak", (a + b) / 2, y, z + 0.07, b - a - 0.006, 0.02, 0.14, { jitter: 0.12 });
+      x += len;
+    }
+  }
+}
+planks(F1 + 0.01, X0 + 0.15, X1 - 0.15, Z0 + 0.15, Z1 - 0.15);
+planks(F2 + 0.01, X0 + 0.15, X1 - 0.15, Z0 + 0.15, Z1 - 0.15, (a, b, z) => b > 2.6 && z < -1.2);
+for (let x = 2.75; x < X1 - 0.15; x += 0.3) for (let z = Z0 + 0.3; z < -1.25; z += 0.3) box(4, "tile", x, F2 + 0.015, z, 0.29, 0.02, 0.29, { jitter: 0.04 });
+function drywall(name, f, key) {
+  const w = WALLS[name], y0 = f ? F2 : F1, y1 = f ? EAVE - 0.05 : F2 - 0.3;
+  const face = w.c - w.out * (WALL_T / 2 + 0.008);
+  const ops = absOpenings(name, w).filter((o) => o.y0 >= y0 - 0.01 && o.y1 <= y1 + 0.5);
+  for (let a = w.a0 + 0.15; a < w.a1 - 0.16; a += 1.2) {
+    const b = Math.min(a + 1.2, w.a1 - 0.15); let spans = [[y0, y1]];
+    for (const o of ops) if (o.a0 < b && o.a1 > a) spans = spans.flatMap(([s0, s1]) => [[s0, Math.min(s1, o.y0)], [Math.max(s0, o.y1), s1]]).filter(([s0, s1]) => s1 - s0 > 0.05);
+    for (const [s0, s1] of spans) {
+      const inOp = ops.find((o) => o.a0 < b && o.a1 > a && !(o.a0 <= a && o.a1 >= b));
+      if (inOp && s0 < inOp.y1 && s1 > inOp.y0) continue;
+      wallBox(4, key, w, (a + b) / 2, (s0 + s1) / 2, face, b - a - 0.006, s1 - s0, 0.016, { jitter: 0.02 });
+    }
+  }
+}
+drywall("back", 0, "sage"); drywall("back", 1, "drywall");
+for (const n of ["left", "right"]) { drywall(n, 0, "drywall"); drywall(n, 1, "drywall"); }
+box(4, "drywall", -3.6, (F1 + F2 - 0.3) / 2, -0.6, 4.6, F2 - 0.3 - F1, 0.17);
+box(4, "drywall", 0, (F2 + EAVE) / 2, -2.4, 0.17, EAVE - F2, 3.0);
+box(4, "teal", 0.09, (F2 + EAVE) / 2, 2.4, 0.01, EAVE - F2 - 0.1, 2.9);
+box(4, "drywall", 4.45, (F2 + EAVE) / 2, -1.2, 2.7, EAVE - F2, 0.17);
+for (let x = 2.3; x < 5.7; x += 0.6) box(4, "cab", x, F1 + 0.44, -3.5, 0.58, 0.88, 0.6, { jitter: 0.03 });
+box(4, "quartz", 4.0, F1 + 0.9, -3.48, 3.6, 0.04, 0.66);
+for (const x of [5.25, 5.65]) box(4, "cab", x - 0.2, F1 + 1.75, -3.6, 0.38, 0.75, 0.35);
+box(4, "steelApp", 1.6, F1 + 0.95, -3.45, 0.85, 1.9, 0.72);
+box(4, "cab", 3.6, F1 + 0.44, -1.6, 2.4, 0.88, 0.9);
+box(4, "quartz", 3.6, F1 + 0.9, -1.6, 2.7, 0.05, 1.1);
+box(4, "quartz", 4.95, F1 + 0.45, -1.6, 0.05, 0.9, 1.1);
+for (const x of [2.8, 3.6, 4.4]) { box(4, "lamp", x, F2 - 0.95, -1.6, 0.18, 0.2, 0.18); box(4, "frame", x, F2 - 0.6, -1.6, 0.01, 0.55, 0.01); }
+box(4, "rug", -3.4, F1 + 0.025, 1.2, 3.6, 0.01, 2.6, { jitter: 0 });
+box(4, "sofa", -3.4, F1 + 0.25, 2.55, 2.6, 0.45, 0.9); box(4, "sofa", -3.4, F1 + 0.6, 2.92, 2.6, 0.5, 0.2);
+box(4, "sofa", -4.8, F1 + 0.4, 2.55, 0.22, 0.6, 0.9); box(4, "sofa", -2.0, F1 + 0.4, 2.55, 0.22, 0.6, 0.9);
+box(4, "walnut", -3.4, F1 + 0.22, 1.1, 1.3, 0.06, 0.7); box(4, "walnut", -3.4, F1 + 0.1, 1.1, 1.1, 0.18, 0.5);
+for (let i = 0; i < 14; i++) {
+  const x = -0.9 + i * 0.25, y = F1 + (i + 1) * ((F2 - F1) / 14);
+  box(4, "oak", x, y - 0.02, 0.35, 0.28, 0.04, 1.0); box(4, "trim", x - 0.13, y - 0.12, 0.35, 0.02, 0.18, 1.0);
+}
+box(4, "walnut", -3.0, F2 + 0.2, -2.7, 1.8, 0.35, 2.15); box(4, "porcelain", -3.0, F2 + 0.45, -2.72, 1.7, 0.2, 2.05);
+box(4, "teal", -3.0, F2 + 0.57, -2.3, 1.74, 0.06, 1.35); for (const x of [-3.4, -2.6]) box(4, "porcelain", x, F2 + 0.62, -3.5, 0.6, 0.14, 0.35);
+box(4, "porcelain", 5.0, F2 + 0.28, -3.4, 1.6, 0.55, 0.75); box(4, "walnut", 3.4, F2 + 0.42, -3.6, 1.0, 0.84, 0.5);
+box(4, "quartz", 3.4, F2 + 0.86, -3.6, 1.04, 0.04, 0.54); box(4, "steelApp", 3.4, F2 + 1.55, -3.83, 0.8, 0.9, 0.02);
+
+/* 6 · Complete */
+for (let x = -5.2; x <= 5.2; x += 1.05) {
+  if (Math.abs(x) < 1.9) continue;
+  const s = 0.7 + rand() * 0.35; P(5, rand() > 0.72 ? "bloom" : "shrub", "ball", [x, s * 0.35, Z1 + 0.55], [s * 1.1, s * 0.8, s], [0, rand() * 3, 0], { jitter: 0.15 });
+}
+for (let z = Z1 + 1.8; z < 13; z += 0.62) for (const x of [-0.33, 0.33]) box(5, "paver", x, 0.02, z, 0.6, 0.04, 0.6, { jitter: 0.1 });
+box(5, "asphalt", -9.2, 0.015, 4.5, 3.4, 0.03, 13, { jitter: 0 });
+box(5, "concrete", 0, 0.2, Z1 + 1.9, 1.6, 0.2, 0.5);
+for (const [x, z, k] of [[-10.5, -2.5, "leaf"], [9.6, 2.8, "autumn"], [10.4, -3.8, "leaf"]]) {
+  P(5, "bark", "cyl", [x, 1.1, z], [0.35, 2.2, 0.35]);
+  if (k === "autumn") P(5, k, "ball", [x, 3.6, z], [3.4, 3.2, 3.4], [0, 0, 0], { jitter: 0.12 });
+  else for (let i = 0; i < 3; i++) P(5, k, "cone", [x, 2.3 + i * 1.1, z], [2.8 - i * 0.7, 2.0, 2.8 - i * 0.7], [0, i, 0], { jitter: 0.1 });
+}
+for (const x of [-0.75, 0.75]) box(5, "lamp", x, F1 + 1.9, Z1 + 0.08, 0.14, 0.24, 0.1);
+
+/* The finished house as a chalk blueprint: visible before anything is built ("the dream"), it fades as
+   the walls close and returns over the open front during the cutaway. */
+const lines = [];
+const L = (a, b) => lines.push(...a, ...b);
+const rect = (y) => { L([X0, y, Z0], [X1, y, Z0]); L([X1, y, Z0], [X1, y, Z1]); L([X1, y, Z1], [X0, y, Z1]); L([X0, y, Z1], [X0, y, Z0]); };
+rect(0.02); rect(SILL); rect(EAVE);
+for (const [x, z] of [[X0, Z0], [X0, Z1], [X1, Z0], [X1, Z1]]) L([x, SILL, z], [x, EAVE, z]);
+for (const x of [X0, X1]) { L([x, EAVE, Z0], [x, RIDGE, 0]); L([x, RIDGE, 0], [x, EAVE, Z1]); }
+for (const s of [1, -1]) { L([-6.4, EAVE_LOW, s * RUN], [6.4, EAVE_LOW, s * RUN]); for (const x of [-6.4, 6.4]) L([x, EAVE_LOW, s * RUN], [x, RIDGE + 0.1, 0]); }
+L([-6.4, RIDGE + 0.1, 0], [6.4, RIDGE + 0.1, 0]);
+for (const [name, w] of Object.entries(WALLS)) for (const o of absOpenings(name, w)) {
+  const f = w.c + w.out * (WALL_T / 2 + 0.03);
+  const pt = (a, y) => (w.axis === "x" ? [a, y, f] : [f, y, a]);
+  L(pt(o.a0, o.y0), pt(o.a1, o.y0)); L(pt(o.a1, o.y0), pt(o.a1, o.y1)); L(pt(o.a1, o.y1), pt(o.a0, o.y1)); L(pt(o.a0, o.y1), pt(o.a0, o.y0));
+}
+for (const x of [-1.9, 1.9]) { L([x, 0.02, Z1], [x, 0.02, Z1 + 2.0]); L([x, 0.7, Z1 + 1.7], [x, 2.95, Z1 + 1.7]); }
+L([-1.9, 0.02, Z1 + 2.0], [1.9, 0.02, Z1 + 2.0]); L([-1.9, 3.0, Z1 + 2.0], [1.9, 3.0, Z1 + 2.0]); L([-1.9, 3.0, Z1 + 2.0], [-1.9, 3.5, Z1]); L([1.9, 3.0, Z1 + 2.0], [1.9, 3.5, Z1]);
+const blueprintGeo = new THREE.BufferGeometry();
+blueprintGeo.setAttribute("position", new THREE.Float32BufferAttribute(lines, 3));
+const blueprintMat = new THREE.LineDashedMaterial({ color: 0xf0efeb, dashSize: 0.28, gapSize: 0.16, transparent: true, opacity: 0.6, depthWrite: false });
+const blueprint = new THREE.LineSegments(blueprintGeo, blueprintMat);
+blueprint.computeLineDistances(); blueprint.renderOrder = 2; scene.add(blueprint);
+/* Survey stakes and string lines at the corners: the first thing on site. */
+for (const [x, z] of [[X0 - 0.8, Z0 - 0.8], [X0 - 0.8, Z1 + 0.8], [X1 + 0.8, Z0 - 0.8], [X1 + 0.8, Z1 + 0.8]]) {
+  box(0, "timber", x, 0.35, z, 0.06, 0.7, 0.06, { order: 0 }); box(0, "door", x, 0.62, z, 0.08, 0.1, 0.08, { order: 0.02 });
+}
+const stringGeo = new THREE.BufferGeometry();
+const sl = []; const pushS = (a, b) => sl.push(...a, ...b);
+pushS([X0 - 0.8, 0.55, Z0], [X1 + 0.8, 0.55, Z0]); pushS([X0 - 0.8, 0.55, Z1], [X1 + 0.8, 0.55, Z1]);
+pushS([X0, 0.55, Z0 - 0.8], [X0, 0.55, Z1 + 0.8]); pushS([X1, 0.55, Z0 - 0.8], [X1, 0.55, Z1 + 0.8]);
+stringGeo.setAttribute("position", new THREE.Float32BufferAttribute(sl, 3));
+const stringMat = new THREE.LineBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0 });
+scene.add(new THREE.LineSegments(stringGeo, stringMat));
+
+/* Build the instanced meshes. Pieces within a stage rise in order from the ground up. */
+const dummy = new THREE.Object3D(); const tint = new THREE.Color();
+const entries = [];
+const stageRange = new Map();
+for (const b of buckets.values()) for (const it of b.items) {
+  const r = stageRange.get(b.stage) ?? [Infinity, -Infinity];
+  r[0] = Math.min(r[0], it.pos[1]); r[1] = Math.max(r[1], it.pos[1]); stageRange.set(b.stage, r);
+}
+for (const b of buckets.values()) {
+  const material = b.front ? frontMat(b.key) : M[b.key];
+  const mesh = new THREE.InstancedMesh(geos[b.kind], material, b.items.length);
+  mesh.castShadow = b.key !== "glass"; mesh.receiveShadow = true; mesh.frustumCulled = false;
+  const [lo, hi] = stageRange.get(b.stage);
+  b.items.forEach((it, i) => {
+    const j = (rand() - 0.5) * 2 * it.jitter; tint.setRGB(1 + j, 1 + j * 0.9, 1 + j * 0.8); mesh.setColorAt(i, tint);
+    it.d = it.order ?? (0.78 * (it.pos[1] - lo) / Math.max(0.001, hi - lo) + 0.1 * rand());
+  });
+  scene.add(mesh);
+  entries.push({ mesh, items: b.items, stage: b.stage, key: b.key, last: -1 });
+}
+
+function placeAll(p) {
+  for (const e of entries) {
+    const local = clamp(p - e.stage);
+    if (local === e.last) continue;
+    e.last = local;
+    e.items.forEach((it, i) => {
+      const a = easeOut(clamp((local * 1.18 - it.d) / 0.2));
+      if (a <= 0) { dummy.scale.setScalar(0); }
+      else {
+        const s = 0.35 + 0.65 * a;
+        dummy.position.set(it.pos[0], it.pos[1] + (1 - a) * 1.8, it.pos[2]);
+        dummy.rotation.set(it.rot[0], it.rot[1], it.rot[2]);
+        dummy.scale.set(it.size[0] * s, it.size[1] * s, it.size[2] * s);
+      }
+      dummy.updateMatrix(); e.mesh.setMatrixAt(i, dummy.matrix);
+    });
+    e.mesh.instanceMatrix.needsUpdate = true;
+    e.mesh.visible = local > 0;
+  }
+}
+
+/* ---------- labels ---------- */
+const labelsEl = document.getElementById("labels");
+const LABELS = [["Plumbing", "#d6332c", [4.4, 2.6, -3.7]], ["Electrical", "#f2c230", [X0 + 0.2, 2.6, 0.9]], ["Heating & air", "#c9ced2", [-1.0, 3.12, -2.0]]]
+  .map(([text, color, at]) => { const el = document.createElement("div"); el.className = "tag"; el.innerHTML = `<i style="background:${color}"></i>${text}`; labelsEl.appendChild(el); return { el, at: new THREE.Vector3(...at) }; });
+
+/* ---------- camera path: one key per stage, eased between ---------- */
+const KEYS = [[34, 30, 30, 2.6], [26, 22, 29, 3.4], [44, 17, 30, 4.4], [22, 13, 29, 3.7], [12, 14, 28, 3.5], [28, 11, 32, 4.0], [34, 8, 35, 3.8]];
+const v = new THREE.Vector3();
+function cameraAt(p) {
+  const i = Math.min(5, Math.floor(clamp(p, 0, 6))); const f = smooth(0, 1, p - i);
+  const k = KEYS[i].map((x, n) => x + (KEYS[i + 1][n] - x) * f);
+  const aspect = host.clientWidth / Math.max(1, host.clientHeight);
+  const dist = k[2] * (aspect < 1.1 ? Math.pow(1.1 / aspect, 0.8) : 1) * (aspect < 0.8 ? 0.92 : 1);
+  const az = THREE.MathUtils.degToRad(k[0]), el = THREE.MathUtils.degToRad(k[1]);
+  camera.position.set(Math.sin(az) * Math.cos(el) * dist, k[3] + Math.sin(el) * dist, Math.cos(az) * Math.cos(el) * dist);
+  camera.lookAt(0, k[3], 0);
+}
+
+/* ---------- state over the scroll ---------- */
+const stageEl = document.getElementById("stage");
+const timberColor = M.timber.color.clone(), osbColor = M.osb.color.clone(), greyFrame = new THREE.Color(0x77797a), greyDeck = new THREE.Color(0x5e605f);
+const skyDay = new THREE.Color(0xe4e9ef), skyDusk = new THREE.Color(0x34456a);
+const sunDay = new THREE.Color(0xfff0da), sunDusk = new THREE.Color(0xff9a52);
+let lastActive = -1;
+function applyState(p) {
+  placeAll(p);
+  const ghost = smooth(3.0, 3.3, p) * (1 - smooth(4.92, 5.3, p));
+  const dusk = smooth(5.25, 6.0, p);
+  const sysFocus = smooth(3.05, 3.4, p) * (1 - smooth(4.0, 4.4, p));
+  M.timber.color.copy(timberColor).lerp(greyFrame, sysFocus * 0.85); M.osb.color.copy(osbColor).lerp(greyDeck, sysFocus * 0.85);
+  const sysOpacity = 1 - smooth(4.25, 4.75, p);
+  for (const k of SYSTEM_KEYS) { M[k].opacity = sysOpacity; M[k].depthWrite = sysOpacity > 0.98; M[k].visible = sysOpacity > 0.01; }
+  M.glass.emissiveIntensity = dusk * 2.4; M.glass.opacity = 0.5 + dusk * 0.42;
+  M.lamp.emissiveIntensity = dusk * 4;
+  for (const [key, m] of frontMats) {
+    const base = key === "glass" ? M.glass.opacity : 1;
+    if (key === "glass") { m.emissiveIntensity = M.glass.emissiveIntensity; }
+    m.opacity = base * (1 - ghost); m.depthWrite = ghost < 0.02; m.visible = m.opacity > 0.02;
+  }
+  hemi.color.copy(skyDay).lerp(skyDusk, dusk); hemi.intensity = 1.0 - 0.55 * dusk;
+  sun.color.copy(sunDay).lerp(sunDusk, dusk); sun.intensity = 2.6 - 1.5 * dusk;
+  sun.position.set(14 - 4 * dusk, 18 - 12 * dusk, 10 + 4 * dusk);
+  scene.environmentIntensity = 0.5 - 0.3 * dusk;
+  warmLights.forEach((l) => { l.intensity = dusk * 9; });
+  lawnMat.opacity = smooth(5.0, 5.5, p);
+  blueprintMat.opacity = 0.62 * (1 - smooth(2.35, 2.95, p)) + 0.5 * ghost;
+  blueprint.visible = blueprintMat.opacity > 0.01;
+  stringMat.opacity = smooth(0.0, 0.12, p) * (1 - smooth(1.0, 1.4, p)) * 0.9;
+  stageEl.style.setProperty("--dusk", dusk.toFixed(3));
+  cameraAt(p);
+  const labelVis = smooth(3.45, 3.75, p) * (1 - smooth(4.15, 4.4, p));
+  const w = host.clientWidth, h = host.clientHeight;
+  for (const L of LABELS) {
+    v.copy(L.at).project(camera);
+    L.el.style.opacity = labelVis.toFixed(2);
+    L.el.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px, ${((1 - v.y) / 2 * h).toFixed(1)}px) translate(-50%, -140%)`;
+  }
+  const active = Math.min(5, Math.floor(p));
+  if (active !== lastActive) {
+    lastActive = active;
+    chips.forEach((c, i) => { if (i === active) c.setAttribute("aria-current", "step"); else c.removeAttribute("aria-current"); });
+    chipsEl.scrollTo({ left: Math.max(0, chips[active].offsetLeft - 16), behavior: reduceMotion ? "auto" : "smooth" });
+  }
+}
+
+/* Scroll position → build progress 0..6 (one unit per chapter). */
+function anchorY() { return innerWidth <= 896 ? innerHeight * 0.86 : innerHeight * 0.62; }
+function targetProgress() {
+  const anchor = anchorY(); let p = 0;
+  chapterEls.forEach((el, i) => { const r = el.getBoundingClientRect(); if (r.top < anchor) p = i + clamp((anchor - r.top) / r.height); });
+  void planEl;
+  return p;
+}
+function goToStage(i) {
+  const r = chapterEls[i].getBoundingClientRect();
+  scrollTo({ top: scrollY + r.top - anchorY() + r.height * (i === 5 ? 0.97 : 0.62), behavior: reduceMotion ? "auto" : "smooth" });
+}
+
+let current = 0, target = 0, frame = 0;
+function resize() {
+  const w = host.clientWidth, h = host.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix();
+  wake();
+}
+function tick() {
+  frame = 0;
+  current += (target - current) * (reduceMotion ? 1 : 0.09);
+  if (Math.abs(target - current) < 0.0006) current = target;
+  applyState(current);
+  renderer.render(scene, camera);
+  if (current !== target) wake();
+}
+function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+addEventListener("scroll", () => { target = targetProgress(); wake(); }, { passive: true });
+new ResizeObserver(resize).observe(host);
+target = targetProgress(); current = target; resize();
+</script>
+</body>
+</html>

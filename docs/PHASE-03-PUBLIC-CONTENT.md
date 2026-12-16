@@ -1,6 +1,6 @@
 # Phase 3 — Verified public content and editorial home
 
-**State:** Authorized by Chris on 15 December 2026. Implemented by Claude on 15 December 2026 (laptop). A fresh code review found 0 critical, 6 important and 6 minor issues; all 12 are resolved (below). Local gates pass after a clean install. **Acceptance requested** once Chris's Playwright run, commit, Vercel check and physical iPhone check are recorded. The master blueprint controls this document.
+**State:** Authorized by Chris on 15 December 2026. Implemented by Claude on 15 December 2026 (laptop). A fresh code review found 0 critical, 6 important and 6 minor issues; all 12 are resolved (below). Local gates pass after a clean install. Chris's Playwright run is green and his physical iPhone check passed (the Call link opens the dialler). **Accepted by Chris on 15 December 2026.** The master blueprint controls this document.
 
 - Design (approved, with amendment): [docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md](superpowers/specs/2026-12-15-phase-03-public-content-design.md)
 - Plan (10 tasks, Task 9 dropped; executed natively, stopping after each for Chris): [docs/superpowers/plans/2026-12-15-phase-03-public-content.md](superpowers/plans/2026-12-15-phase-03-public-content.md)
@@ -67,7 +67,7 @@
 | `npm run test` | 122/122 passed |
 | `npm run test:build` | 14/14 passed |
 | `npm run typecheck`, `npm run lint` | exit 0, 0 problems |
-| `npm run test:e2e` (Chris, Windows) | Green after each of Tasks 3–8; final run after the review fixes: not yet recorded |
+| `npm run test:e2e` (Chris, Windows) | Green after each of Tasks 3–8 and after the review fixes ("all green", 15 December 2026; counts not reported) |
 | Real Chrome (Claude) | All 6 production pages and the review page at 320, 390, 768 and 1280 px: expected status, 0 overflow, wordmark proportions exact, 0 console or page errors. Header also at 360 and 430 px, and with a 20px default font |
 | Size (home) | JavaScript 119.49 KiB gzip (budget 200); fonts and images 491.76 KiB worst case (budget 500, unchanged from Phase 2: Phase 3 added no image or font) |
 
@@ -83,10 +83,10 @@
 | Route metadata and structured information reflect actual facts | Passed: unique titles and descriptions; JSON-LD from verified facts only; noindex until Phase 8 |
 | Incomplete conversion functionality unreleased | Passed: no estimate form or link until Phase 6 |
 | Fresh code review, every finding resolved | Done: 12 of 12 (15 December 2026) |
-| Playwright e2e after review fixes (Chris, Windows) | Pending |
-| Vercel deployment (every page, 404) | Pending (Chris) |
-| Physical iPhone Safari: every page loads, Call opens the dialler, footer registration visible, no sideways scrolling | Pending (Chris). Emulation results are not device results |
-| Phase acceptance | Requested |
+| Playwright e2e after review fixes (Chris, Windows) | Passed: all green, 15 December 2026 |
+| Vercel deployment (every page, 404) | Checked by Chris, 15 December 2026 ("looks good") |
+| Physical iPhone Safari: every page loads, Call opens the dialler, footer registration visible, no sideways scrolling | Passed (Chris, 15 December 2026): "looks good", Call opens the phone dialler |
+| Phase acceptance | **Accepted by Chris, 15 December 2026** |
 
 ## Open (not blocking)
 
