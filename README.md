@@ -9,11 +9,12 @@ Independent public website by Allen Code Co., designed around The Anatomy of a B
 - [Foundation decisions and blockers](docs/PHASE-01-FOUNDATION.md): approved selection and actual toolchain evidence.
 - [Design system, layout and navigation](docs/PHASE-02-DESIGN-SYSTEM.md): Phase 2 decisions, files and evidence.
 - [Public content and editorial home](docs/PHASE-03-PUBLIC-CONTENT.md): Phase 3 decisions, files and evidence.
+- [Anatomy of a Build](docs/PHASE-04-ANATOMY-OF-A-BUILD.md): Phase 4 decisions, files and evidence.
 - [Content sources](docs/CONTENT-SOURCES.md): the source of every Osborn fact on the site.
 - [Asset register](docs/ASSET-REGISTER.md): reference and publication permissions.
 - [Security review checklist](docs/SECURITY-REVIEW-CHECKLIST.md): required verification.
 
-Phases 0 to 3 are accepted (Phase 3, verified public content and editorial home, on 15 December 2026). Phase 4 awaits Chris's go-ahead. The site has a home page (John's headline, promise, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. There are no forms, analytics, cookies, server routes or environment variables.
+Phases 0 to 3 are accepted (Phase 3, verified public content and editorial home, on 15 December 2026). Phase 4 (Anatomy of a Build) is implemented and awaits Chris's acceptance. The site has a home page (John's headline, promise, the Anatomy of a Build, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. The Anatomy of a Build is a live 3D house (three.js) that builds itself as the visitor scrolls, loaded only when its section comes near, with stills and a blueprint drawing whenever 3D is unavailable or declined. There are no forms, analytics, cookies, server routes or environment variables.
 
 ## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2, three.js in Phase 4)
 
@@ -49,7 +50,8 @@ npm ci
 | --- | --- |
 | `npm run dev` | Development server |
 | `npm run build` | Production build: prerenders known routes into `build/client`, then turns the not-found page into a root `404.html` and removes the SPA fallback |
-| `npm run build:review` | Local-only build into `build-review/` that adds `/review/navigation`, where every header and footer item has a destination. Serve it with `node tests/e2e/serve.ts build-review/client 4174` and open http://127.0.0.1:4174/review/navigation (add `0.0.0.0` as a fourth argument to open it from a phone on the same Wi-Fi). Never deployed |
+| `npm run build:review` | Local-only build into `build-review/` that adds `/review/navigation`, where every header and footer item has a destination, and `/review/anatomy?stage=0..6` (one 3D stage, for rendering the stills). Serve it with `node tests/e2e/serve.ts build-review/client 4174` and open http://127.0.0.1:4174/review/navigation (add `0.0.0.0` as a fourth argument to open it from a phone on the same Wi-Fi). Never deployed |
+| `npm run stills` | Renders the 14 Anatomy stills (7 stages × 720 and 1440 px WebP) into `public/anatomy/` from the review build; run `npm run build:review` first. Takes an optional browser path (default: Playwright's Chromium). Rerun after any change to the 3D model, its colours or its lighting |
 | `npm run css-types` | Writes the `X.module.d.css.ts` type declaration next to every CSS Module (run after adding or renaming a class) |
 | `npm run typecheck` | Checks the CSS Module declarations are current, generates React Router route types, then strict `tsc --noEmit` |
 | `npm run lint` | ESLint with type-aware strict rules; fails on any problem |
@@ -65,6 +67,9 @@ npm ci
 | `app/root.tsx`, `app/routes.ts`, `app/routes/` | Site shell and pages; `app/site-routes.ts` lists the prerendered paths |
 | `app/content/` | Company facts (`company.ts`), the published content pages (`pages.ts`), page copy and the home-page structured data |
 | `app/components/content/` | ContactBlock, ProcessSteps, TextPage |
+| `app/anatomy/` | The 3D: progress, the house as data (`house/`), colours (`palette.ts`), timeline, placement, scene, engine, lazy loader, stills |
+| `app/components/anatomy/` | Anatomy section, stage (3D, still or blueprint drawing), blueprint drawing, scroll progress |
+| `public/anatomy/` | The 14 generated stills (docs/ASSET-REGISTER.md) |
 | `app/styles/` | Tokens (the only hex colours), materials, typography, motion, responsive rules, global base; `textures/` with their measured manifest |
 | `app/components/ui/` | Surface, DisplayHeading, Kicker, ButtonLink |
 | `app/components/navigation/` | Nav registry, header, phone menu, footer |
@@ -86,16 +91,17 @@ Phase 1 has no environment variables. App code may not read `import.meta.env` or
 
 ## Build baseline
 
-Measured 15 December 2026 (Phase 3, clean install, after the code-review fixes) from the production build on Node 24.24.0 / npm 11.21.3 (Linux). JavaScript is what `index.html` loads, gzip level 9. The build-output test enforces both budgets on every build.
+Measured 16 December 2026 (Phase 4, clean install, after the code-review fixes) from the production build on Node 24.24.0 / npm 11.21.3 (Linux). JavaScript is what `index.html` loads, gzip level 9. The build-output test enforces all three budgets on every build.
 
 | What | Size | Budget |
 | --- | --- | --- |
-| Home page JavaScript (13 files) | 119.49 KiB gzip | ≤ 200 KiB |
-| Main stylesheet | 13.44 KiB raw, 4.73 KiB gzip | — |
+| Home page JavaScript (14 files; the 3D is not among them) | 125.42 KiB gzip | ≤ 200 KiB |
+| 3D chunk (`engine-*.js`: three.js and the scene), loaded only when the Anatomy section comes near | 138.37 KiB gzip | ≤ 250 KiB |
+| Stylesheets the home page loads (7 files) | 22.35 KiB raw, 7.79 KiB gzip | — |
 | Fonts and images a first visit can download (all woff2 files, desktop textures, header wordmark, favicon) | 491.76 KiB | ≤ 500 KiB |
 
-The fonts-and-images figure is a worst case: it counts both desktop textures (granite 203.9 KiB, concrete 174.0 KiB) although the home page shows only granite, every Hanken Grotesk subset (browsers fetch only the ones the page's characters need), the header wordmark (33.1 KiB) and the favicon (7.8 KiB). The apple-touch-icon is left out because iOS fetches it only when the page is added to the Home Screen. Phones load the 900px textures (44.4 and 37.1 KiB). **Only about 8 KiB of the budget is left:** any new texture, font weight or above-the-fold image needs something else to shrink first (for example, smaller desktop textures).
+The fonts-and-images figure is a worst case: it counts both desktop textures (granite 203.9 KiB, concrete 174.0 KiB) although the home page shows only granite, every Hanken Grotesk subset (browsers fetch only the ones the page's characters need), the header wordmark (33.1 KiB) and the favicon (7.8 KiB). The apple-touch-icon is left out because iOS fetches it only when the page is added to the Home Screen. Phones load the 900px textures (44.4 and 37.1 KiB). The Anatomy stills (14 WebP files, 28–112 KiB each) are not counted: they load only when shown, one at a time, and never for a visitor who sees the 3D. **Only about 8 KiB of the budget is left:** any new texture, font weight or above-the-fold image needs something else to shrink first (for example, smaller desktop textures).
 
 ## Release boundary
 
-No private business records, credentials, generated project depictions masquerading as real work, or client photos without approval belong in this repository. No production deployment is authorized. The only deployment is the noindexed check at osborn-site-sigma.vercel.app. `build-review/` is local only and never deployed. Phase 4 starts only after Chris accepts Phase 3.
+No private business records, credentials, generated project depictions masquerading as real work, or client photos without approval belong in this repository. No production deployment is authorized. The only deployment is the noindexed check at osborn-site-sigma.vercel.app. `build-review/` is local only and never deployed. Phase 5 starts only after Chris accepts Phase 4 and gives the go-ahead.

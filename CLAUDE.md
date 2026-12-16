@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was authorized by Chris on 15 December 2026: the direction is the approved prototype in docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped), and the design is in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (awaiting Chris's approval). Package `three` 0.187.0 approved. Do not start a phase without Chris's go-ahead.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was authorized by Chris on 15 December 2026 and is implemented; acceptance is requested (Chris's Vercel and physical iPhone checks pending): see [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](docs/PHASE-04-ANATOMY-OF-A-BUILD.md), design in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (approved), plan in docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md, direction in the prototype docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped). Package `three` 0.187.0 approved. Phase 5 needs Chris's go-ahead after Phase 4 is accepted. Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 
@@ -66,12 +66,18 @@ Commands (full table in README.md):
 - `npm run test:e2e`: Playwright; builds and serves both the production build (desktop Chromium + emulated iPhone 15 WebKit) and the review build (menu tests); Chris runs it on Windows
 - `npm run build`: static output in `build/client`; `npm run dev`: dev server
 - `npm run css-types`: regenerates the `X.module.d.css.ts` declaration next to every CSS Module; run it after adding or renaming a class (typecheck fails while any is missing or stale)
-- `npm run build:review`: local-only build in `build-review/` that adds `/review/navigation`, where every nav item has a destination; view it with `node tests/e2e/serve.ts build-review/client 4174` (add `0.0.0.0` to open it from a phone on the same Wi-Fi). Never deploy it (it is gitignored, and a build-output test proves production contains none of it)
+- `npm run build:review`: local-only build in `build-review/` that adds `/review/navigation`, where every nav item has a destination, and `/review/anatomy?stage=0..6` (one 3D stage, used to render the stills); view it with `node tests/e2e/serve.ts build-review/client 4174` (add `0.0.0.0` to open it from a phone on the same Wi-Fi). Never deploy it (it is gitignored, and a build-output test proves production contains none of it)
+
+- `npm run stills [browser path]`: renders the 14 Anatomy stills into `public/anatomy/` from the review build (run `npm run build:review` first). Rerun after any change to the model, its colours or its lighting, and check each still stays ≤ 120 KiB (build-output test)
 
 Project layout:
 - `app/site-routes.ts`: the only list of prerendered paths (home, every entry in `CONTENT_PAGES`, 404). Add a path only when its approved route and content exist.
 - `app/content/`: `company.ts` (every Osborn fact; sources in docs/CONTENT-SOURCES.md), `pages.ts` (`CONTENT_PAGES`: published content pages, which drive routes, prerendering and navigation), page copy (`home.ts`, `services.ts`, `about.ts`, `privacy.ts`, `accessibility.ts`, `text-page.ts`) and `structured-data.ts` (home-page JSON-LD from verified facts only). To publish a page: add its copy and route file, then its `CONTENT_PAGES` entry.
 - `app/components/content/`: ContactBlock, ProcessSteps, TextPage (Privacy and Accessibility)
+- `app/content/anatomy.ts`: the Anatomy chapters (`BEATS`), section copy and caption (`ANATOMY`), trade legend
+- `app/anatomy/`: the 3D. `progress.ts` (scroll → progress 0–6), `house/` (the house as data, 2,848 pieces), `palette.ts` (every model colour), `timeline.ts` and `placement.ts` (pure functions of progress), `scene.ts`, `engine.ts` (renderer lifecycle), `frame-policy.ts`, `load.ts` (the only dynamic import), `stills.ts`
+- `app/components/anatomy/`: AnatomySection (chapters, sticky stage, stage buttons), AnatomyStage (blueprint drawing, live 3D or still; Show stills / Show in 3D / Try 3D again), BlueprintSketch, useAnatomyProgress
+- `public/anatomy/`: the 14 generated stills (asset register), inserted only by script when shown
 - `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages. `root.tsx` wraps every page in the site shell (skip link, header, one `main`, footer) unless the route exports `handle = { siteShell: false }` (only the review page)
 - `app/styles/`: `tokens.css` (the only file with hex colours), `materials.css`, `typography.css`, `motion.css`, `responsive.css`, `global.css`; textures and their measured `manifest.json` in `app/styles/textures/`
 - `app/components/ui/` (Surface, DisplayHeading, Kicker, ButtonLink) and `app/components/navigation/` (nav registry, header, phone menu, footer)
@@ -112,6 +118,17 @@ Rules for every page and component:
 - The home page is about 8 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
 - A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
 - Phones show a compact "Call" link beside Menu (the "Call or text" nav item); the footer shows the phone, "Carlisle, PA" and the line `PA Home Improvement Contractor Registration PA080439 · Insured` on every page.
+
+## Anatomy of a Build rules (Phase 4)
+
+- The 3D is an illustration, never presented as an Osborn project: the caption "Illustration, not an Osborn project" stays on the stage at all times.
+- Model and scene colours live only in `app/anatomy/palette.ts` (a unit test forbids colours elsewhere in `app/anatomy`). The four trade colours must equal the page tokens `--trade-hot`, `--trade-cold`, `--trade-power`, `--trade-air` (test-pinned).
+- After any change to the model, its colours or its lighting: `npm run build:review`, then `npm run stills`, and record the regenerated stills in docs/ASSET-REGISTER.md if their description changes.
+- three.js loads only through `app/anatomy/load.ts`; the home page's first download must never include it (build-output test). The 3D chunk budget is 250 KiB gzip; no model files.
+- Nothing may block the page while the 3D starts: no reflection maps (PMREM/RoomEnvironment froze the page for about a second), shaders compile in the background, and an e2e fails any freeze over 500 ms.
+- Draw only while the build is moving, on screen and in a visible tab; release every WebGL context on leave (e2e counts them). Placement is computed from progress alone, never step by step.
+- The stage's `data-anatomy` is `stills`, `loading` or `live`, and never `live` without a canvas.
+- Stage chapters and their service links come from `app/content/anatomy.ts`; a chapter may link only to a published service.
 
 ## Public content rules (Phase 3)
 

@@ -1,6 +1,6 @@
 # Phase 4 — Anatomy of a Build: design
 
-**Status:** for Chris's approval, 15 December 2026 (builder check done; Chris answered its two open questions the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (§01, §04.3, §05, §11.1, Phase 4) and CLAUDE.md. Builds on the accepted Phases 2 and 3. Reference prototype (throwaway, approved by Chris as the direction, 15 December 2026): [docs/design/2026-12-15-phase-04-prototype/](../../design/2026-12-15-phase-04-prototype/).
+**Status:** approved by Chris, 15 December 2026 (builder check done; Chris answered its two open questions the same day). Implementation record: [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](../../PHASE-04-ANATOMY-OF-A-BUILD.md). Authority: OSBORN-WEBSITE-BLUEPRINT.md (§01, §04.3, §05, §11.1, Phase 4) and CLAUDE.md. Builds on the accepted Phases 2 and 3. Reference prototype (throwaway, approved by Chris as the direction, 15 December 2026): [docs/design/2026-12-15-phase-04-prototype/](../../design/2026-12-15-phase-04-prototype/).
 
 ## 1. Intent
 

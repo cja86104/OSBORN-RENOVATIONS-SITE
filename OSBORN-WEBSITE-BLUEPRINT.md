@@ -2,7 +2,7 @@
 
 **Canonical public website build specification | v1.0 | 11 December 2026 | Allen Code Co.**
 
-**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 accepted by Chris on 14 December 2026. Phase 3 is not yet authorized. The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
+**Status:** Accepted by Chris on 11 December 2026. Phase 1 accepted by Chris on 11 December 2026 (all gates passed: local, Vercel check deployment, physical iPhone Safari). Phase 2 accepted by Chris on 14 December 2026. Phase 3 accepted by Chris on 15 December 2026. Phase 4 implemented; acceptance requested (16 December 2026). The only deployment is the Phase 1 check at osborn-site-sigma.vercel.app (no custom domain, noindexed).
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
@@ -168,6 +168,8 @@ stateDiagram-v2
 ```
 
 Reduced motion does not prevent access to 3D if the user explicitly chooses it; by default it removes nonessential animation. A blocked or unavailable renderer must leave all text, service links and conversion paths intact.
+
+**Amendment for Phase 4 (v1.0.9, approved by Chris through the prototype and design, 15 December 2026):** the resting state is the plan (blueprint outline) at the top of the section and the complete house at the end, rather than a complete building at rest. Visitors move through build stages by scrolling or the stage buttons rather than selecting and deselecting individual layers, so there is no separate reset; interrupting a move settles on the stage the scroll position says. The Systems stage shows plumbing, electrical, and heating and air together through a cutaway, each labelled. The states are stills, loading and live (stills covers both "content ready" and the accessible view; "Try 3D again" is the explicit retry after context loss); disposal on route exit is verified by counting WebGL contexts. Orbit stays out. See docs/PHASE-04-ANATOMY-OF-A-BUILD.md.
 
 ### 05.2 · Desktop and mobile
 
@@ -522,7 +524,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 1 · Foundation | Accepted by Chris (2026-12-11) — all gates passed incl. Vercel (osborn-site-sigma.vercel.app) and physical iPhone Safari | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
 | 2 · Design system | Accepted by Chris (2026-12-14); visual and physical-iPhone results not recorded | Osborn Grey tokens and materials, self-hosted fonts, logo recolours, site shell, phone menu (review build); fresh code review: 12 findings, all fixed; unit 72/72, build-output 9/9, Playwright 73 passed / 9 skipped (Chris, Windows, 2026-12-14). See docs/PHASE-02-DESIGN-SYSTEM.md. |
 | 3 · Public content | Accepted by Chris (2026-12-15) — Playwright green, physical iPhone Safari passed (Call opens the dialler) | John Osborn's confirmed facts (`app/content/company.ts`, docs/CONTENT-SOURCES.md); editorial home, Services, About, Privacy, Accessibility; phone Call link; home JSON-LD; every page noindex until Phase 8. See docs/PHASE-03-PUBLIC-CONTENT.md. |
-| 4 · Anatomy of a Build | Planned | None |
+| 4 · Anatomy of a Build | Implemented; acceptance requested (2026-12-16) — Playwright green after review fixes; Vercel and physical iPhone Safari checks pending (Chris) | Live three.js house (0.187.0) built from the ground up as the visitor scrolls, stage buttons, systems cutaway, dusk finish; lazy 3D chunk 138.37 KiB gzip (budget 250); stills and blueprint drawing fallbacks; four services added (17); fresh code review: 13 findings, all fixed; unit 185/185, build-output 17/17. Recorded exception: iPhone smoothness judged by eye. See docs/PHASE-04-ANATOMY-OF-A-BUILD.md. |
 | 5 · Portfolio | Planned | None |
 | 6 · Website intake | Planned | None |
 | 7 · Contractor OS integration | Planned | None |
@@ -543,6 +545,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-14 | v1.0.6 Phase 2 accepted | Chris accepted Phase 2 (design system, layout and navigation). Phase 3 awaits his go-ahead. |
 | 2026-12-15 | v1.0.7 Phase 3 content decisions | Chris authorized Phase 3 with John Osborn's answers (D04 resolved for Phase 3). Every page stays noindex until the real domain is live in Phase 8 (replaces opening home in Phase 3). No analytics. One Services page now; individual service pages in Phase 5 with John's photos. John gave standing approval to Chris's wording, so there is no separate approval gate. Phone Call link in the header on phones. |
 | 2026-12-15 | v1.0.8 Phase 3 accepted | Chris accepted Phase 3 (verified public content and editorial home) after a green Playwright run and his physical iPhone check. Phase 4 awaits his go-ahead. |
+| 2026-12-16 | v1.0.9 Phase 4 implemented | Chris authorized Phase 4 on 15 December 2026: a new house built from the ground up in full colour, scrolling builds it with stage buttons (option C), systems through a cutaway; renderer three.js 0.187.0 approved (§05.3: no model files; lazy chunk ≤ 250 KiB gzip). §05.1 amended for Phase 4 (stages by scroll and buttons, no separate reset, all systems together, states stills/loading/live). New homes, Plumbing, Electrical, and Heating and air added as services. §11.1 exception: physical iPhone smoothness judged by eye, no frame-time numbers; desktop Chromium frame time recorded each e2e run and judged only on a hardware GPU. Acceptance requested. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 
