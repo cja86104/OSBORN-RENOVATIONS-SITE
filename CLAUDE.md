@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](docs/PHASE-04-ANATOMY-OF-A-BUILD.md), design in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (approved), plan in docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md, direction in the prototype docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped). Package `three` 0.187.0 approved. Phase 5 (In the Making and portfolio) was authorized by Chris on 16 December 2026: design in docs/superpowers/specs/2026-12-16-phase-05-in-the-making-design.md (approved). Do not start a phase without Chris's go-ahead.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](docs/PHASE-04-ANATOMY-OF-A-BUILD.md), design in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (approved), plan in docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md, direction in the prototype docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped). Package `three` 0.187.0 approved. Phase 5 (In the Making and portfolio) was authorized by Chris on 16 December 2026 and is implemented; acceptance is requested (Chris's Vercel and physical iPhone checks pending): see [docs/PHASE-05-IN-THE-MAKING.md](docs/PHASE-05-IN-THE-MAKING.md), design in docs/superpowers/specs/2026-12-16-phase-05-in-the-making-design.md (approved), plan in docs/superpowers/plans/2026-12-16-phase-05-in-the-making.md. Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 
@@ -71,6 +71,8 @@ Commands (full table in README.md):
 
 - `npm run stills [browser path]`: renders the 14 Anatomy stills into `public/anatomy/` from the review build (run `npm run build:review` first). Rerun after any change to the model, its colours or its lighting, and check each still stays ≤ 120 KiB (build-output test)
 
+The project does not use Prettier or any other formatter: never run one (it rewraps lines the project keeps longer).
+
 Project layout:
 - `app/site-routes.ts`: the only list of prerendered paths (home, every entry in `CONTENT_PAGES`, 404). Add a path only when its approved route and content exist.
 - `app/content/`: `company.ts` (every Osborn fact; sources in docs/CONTENT-SOURCES.md), `pages.ts` (`CONTENT_PAGES`: published content pages, which drive routes, prerendering and navigation), page copy (`home.ts`, `services.ts`, `about.ts`, `privacy.ts`, `accessibility.ts`, `text-page.ts`) and `structured-data.ts` (home-page JSON-LD from verified facts only). To publish a page: add its copy and route file, then its `CONTENT_PAGES` entry.
@@ -78,6 +80,9 @@ Project layout:
 - `app/content/anatomy.ts`: the Anatomy chapters (`BEATS`), section copy and caption (`ANATOMY`), trade legend
 - `app/anatomy/`: the 3D. `progress.ts` (scroll → progress 0–6), `house/` (the house as data, 2,848 pieces), `palette.ts` (every model colour), `timeline.ts` and `placement.ts` (pure functions of progress), `scene.ts`, `engine.ts` (renderer lifecycle), `frame-policy.ts`, `load.ts` (the only dynamic import), `stills.ts`
 - `app/components/anatomy/`: AnatomySection (chapters, sticky stage, stage buttons), AnatomyStage (blueprint drawing, live 3D or still; Show stills / Show in 3D / Try 3D again), BlueprintSketch, useAnatomyProgress
+- `app/content/photos.ts` (Photo, IMAGE_COMING_SOON, PHOTO_SIZES) and `app/components/content/ImageSlot.tsx`: every image slot, a photo or "Image coming soon"
+- `app/content/projects.ts` (PROJECTS, checkProjects, assertPublishable, cardPhoto, workPaths) and `app/content/project-releases.ts` (release IDs, read only by the build); `config/check-photos.ts` (photo files and asset-register rows, checked at build time)
+- `app/components/work/`: WorkGrid, ProjectPage, BeforeAfter (+ comparison.ts), InTheMaking; routes `work.tsx`, `work-project.tsx` (published only once projects exist), `review-work.tsx` (review build only)
 - `public/anatomy/`: the 14 generated stills (asset register), inserted only by script when shown
 - `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages. `root.tsx` wraps every page in the site shell (skip link, header, one `main`, footer) unless the route exports `handle = { siteShell: false }` (only the review page)
 - `app/styles/`: `tokens.css` (the only file with hex colours), `materials.css`, `typography.css`, `motion.css`, `responsive.css`, `global.css`; textures and their measured `manifest.json` in `app/styles/textures/`
@@ -120,6 +125,16 @@ Rules for every page and component:
 - A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
 - Phones show a compact "Call" link beside Menu (the "Call or text" nav item); the footer shows the phone, "Carlisle, PA" and the line `PA Home Improvement Contractor Registration PA080439 · Insured` on every page.
 
+## Portfolio rules (Phase 5)
+
+- Image slots use `ImageSlot`: a supplied photo, or "Image coming soon" (the only placeholder allowed). A new waiting slot is added to the pending-slots list in `tests/build-output/static-output.test.ts`.
+- A project is published only with John's real details, his release and the homeowner's consent. Release and consent are recorded privately; `project-releases.ts` holds only IDs (`REL-YYYY-NNN`, never names or dates) and must never be imported by page or component code (unit test).
+- Project data is public: town only ("<Town>, PA"), never a homeowner name, street address, exact date, price or private link. The build stops on any `checkProjects` problem.
+- Every supplied photo is WebP under `public/work/<slug>/`, has alt text and a caption, and its `public/work/<slug>/<file>` path has a row in docs/ASSET-REGISTER.md before it ships (build check).
+- A before/after comparison only for a real matched pair with both photos supplied.
+- To unpublish: delete the entry, its release record and its photos, then rebuild.
+- Stand-in content lives only in tests and in the review-build route `/review/work`, labelled as a layout check.
+
 ## Anatomy of a Build rules (Phase 4)
 
 - The 3D is an illustration, never presented as an Osborn project: the caption "Illustration, not an Osborn project" stays on the stage at all times.
@@ -138,7 +153,7 @@ Rules for every page and component:
 - John's mailing address is private and never stored in this repository. Location on the site is "Carlisle, PA" only; the JSON-LD has no street address or postal code.
 - Downtown Harrisburg is not served (John); it is not stated on pages and belongs to the Phase 6 estimate form.
 - The Privacy page must stay true: if the site ever adds a form, analytics, cookies or an outside script, update `app/content/privacy.ts` first (the build-output test fails on cookies or outside scripts).
-- No project photos until Phase 5; John's photo only after an asset-register entry.
+- Project photos and John's photo only after an asset-register entry (see Portfolio rules).
 
 ## Related, separate product
 
