@@ -215,6 +215,38 @@ describe("static build output", () => {
     }
   });
 
+  it("keeps the 3D out of the home page's first download, in one chunk within its budget", async () => {
+    const files = await listFiles(CLIENT_DIR);
+    const js = files.filter((file) => file.endsWith(".js"));
+    const threeChunks: string[] = [];
+    for (const file of js) {
+      if ((await readClientFile(file)).includes("WebGLRenderer")) {
+        threeChunks.push(file);
+      }
+    }
+    expect(threeChunks, "chunks with three.js").toHaveLength(1);
+    const [chunk] = threeChunks;
+    const size = gzipSync(await readFile(join(CLIENT_DIR, chunk ?? ""))).length;
+    expect(size, "3D chunk, gzip").toBeLessThanOrEqual(250 * KIB);
+
+    // Everything the home page loads up front: the files its HTML names and their static imports.
+    const html = await readClientFile("index.html");
+    const pending = [...new Set([...html.matchAll(/"\/(assets\/[^"]+\.js)"/g)].map((m) => m[1] ?? ""))];
+    const initial = new Set<string>();
+    while (pending.length > 0) {
+      const file = pending.pop() ?? "";
+      if (initial.has(file)) {
+        continue;
+      }
+      initial.add(file);
+      const code = await readClientFile(file);
+      const statics = [...code.matchAll(/(?:\bfrom|\bimport)\s*["']\.\/([^"']+\.js)["']/g)].map((m) => `assets/${m[1] ?? ""}`);
+      pending.push(...statics);
+    }
+    expect(initial.size).toBeGreaterThan(0);
+    expect([...initial], "initial home JavaScript").not.toContain(chunk);
+  });
+
   it("ships no source maps", async () => {
     const maps = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".map"));
     expect(maps).toEqual([]);

@@ -64,9 +64,10 @@ describe("the timeline", () => {
     expect(systemsFocus(4.5)).toBe(0);
   });
 
-  it("labels the systems only while they are on show", () => {
-    expect(labelOpacity(3.3)).toBe(0);
-    expect(labelOpacity(3.9)).toBe(1);
+  it("labels the systems only while they are on show, fully by the time they are built", () => {
+    expect(labelOpacity(3.25)).toBe(0);
+    expect(labelOpacity(3.5)).toBe(1);
+    expect(labelOpacity(3.62)).toBe(1);
     expect(labelOpacity(4.5)).toBe(0);
   });
 

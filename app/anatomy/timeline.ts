@@ -50,7 +50,7 @@ export function systemsFocus(p: number): number {
 }
 
 export function labelOpacity(p: number): number {
-  return smooth(3.45, 3.75, p) * (1 - smooth(4.15, 4.4, p));
+  return smooth(3.3, 3.5, p) * (1 - smooth(4.15, 4.4, p));
 }
 
 /** The plan is drawn from the start, fades as the walls close and returns over the open front. */
