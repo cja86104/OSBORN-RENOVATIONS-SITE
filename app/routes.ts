@@ -5,7 +5,9 @@ import { CONTENT_PAGES } from "./content/pages.ts";
 export default [
   index("routes/home.tsx"),
   ...CONTENT_PAGES.map((page) => route(page.path.slice(1), page.file)),
-  // The navigation review page exists only in the local review build, never on the live site.
-  ...(IS_REVIEW_BUILD ? [route("review/navigation", "routes/review-navigation.tsx")] : []),
+  // The review pages exist only in the local review build, never on the live site.
+  ...(IS_REVIEW_BUILD
+    ? [route("review/navigation", "routes/review-navigation.tsx"), route("review/anatomy", "routes/review-anatomy.tsx")]
+    : []),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;

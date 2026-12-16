@@ -11,6 +11,7 @@
     "build": "react-router build",
     "build:review": "node scripts/build-review.ts",
     "css-types": "node scripts/css-module-types.ts",
+    "stills": "node scripts/render-anatomy-stills.ts",
     "typecheck": "node scripts/css-module-types.ts --check && react-router typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run --project unit",

@@ -1,3 +1,23 @@
+.view {
+  position: absolute;
+  inset: var(--space-6) 0 4rem;
+  display: grid;
+  place-items: center;
+  padding-inline: var(--gutter);
+}
+
+/* The still keeps its own proportions; its edges fade so the ground glow melts into the stone. */
+.still {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  mask-image:
+    linear-gradient(to right, transparent, black 10%, black 90%, transparent),
+    linear-gradient(to bottom, transparent, black 8%, black 84%, transparent);
+  mask-composite: intersect;
+}
+
 .host {
   position: absolute;
   inset: 0;
@@ -38,4 +58,29 @@
   display: block;
   width: 0.6rem;
   height: 0.6rem;
+}
+
+/* Bottom right, just above the stage buttons, clear of the caption at every width. */
+.toggle {
+  position: absolute;
+  right: var(--gutter);
+  bottom: calc(var(--tap-target) + var(--space-4));
+  z-index: 2;
+  min-height: var(--tap-target);
+  padding: 0 var(--space-3);
+  border: 2px solid var(--surface-control);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.toggle:focus-visible {
+  outline: var(--focus-ring-width) solid var(--surface-focus);
+  outline-offset: var(--focus-ring-offset);
 }

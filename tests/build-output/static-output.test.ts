@@ -200,6 +200,7 @@ describe("static build output", () => {
       const content = await readClientFile(file);
       expect(content.includes("review/navigation"), `${file} mentions review/navigation`).toBe(false);
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
+      expect(content.includes("review/anatomy"), `${file} mentions review/anatomy`).toBe(false);
     }
   });
 
@@ -245,6 +246,19 @@ describe("static build output", () => {
     }
     expect(initial.size).toBeGreaterThan(0);
     expect([...initial], "initial home JavaScript").not.toContain(chunk);
+  });
+
+  it("ships a still picture of every stage in two sizes, inserted by script only", async () => {
+    for (const beat of BEATS) {
+      for (const width of [720, 1440]) {
+        const file = join(CLIENT_DIR, "anatomy", `${beat.id}-${String(width)}.webp`);
+        expect(await exists(file), file).toBe(true);
+        expect((await stat(file)).size, file).toBeLessThanOrEqual(120 * KIB);
+      }
+    }
+    for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
+      expect(await readClientFile(file), file).not.toContain("/anatomy/");
+    }
   });
 
   it("ships no source maps", async () => {

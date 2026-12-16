@@ -65,8 +65,13 @@ const GLASS_GLOW = 2.4;
 const LAMP_GLOW = 4;
 const SYSTEM_GLOW = 0.35;
 const WARM_LIGHT = 9;
+/**
+ * The sky light carries what an environment map would: no reflection map is generated, because
+ * preparing one blocked the page for about a second on slow devices (Phase 4, Task 7).
+ */
+const SKY_LIGHT = 2.3;
 const SKY_DAY = new Color(0xe4e9ef);
-const SKY_DUSK = new Color(0x34456a);
+const SKY_DUSK = new Color(0x7a88ad);
 const SUN_DAY = new Color(0xfff0da);
 const SUN_DUSK = new Color(0xff9a52);
 const GREY_FRAME = new Color(0x77797a);
@@ -189,7 +194,7 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
   scene.add(ground, lawn);
 
   // Lights: sky, sun with shadows, and warm lights inside for dusk.
-  const sky = new HemisphereLight(SKY_DAY, 0x4c443a, 1.0);
+  const sky = new HemisphereLight(SKY_DAY, 0x4c443a, SKY_LIGHT);
   const sun = new DirectionalLight(SUN_DAY, 2.6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -259,11 +264,10 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
     strings.visible = stringMaterial.opacity > 0.01;
     lawnMaterial.opacity = lawnOpacity(progress);
     sky.color.copy(SKY_DAY).lerp(SKY_DUSK, evening);
-    sky.intensity = 1.0 - 0.55 * evening;
+    sky.intensity = SKY_LIGHT;
     sun.color.copy(SUN_DAY).lerp(SUN_DUSK, evening);
     sun.intensity = 2.6 - 1.5 * evening;
     sun.position.set(14 - 4 * evening, 18 - 12 * evening, 10 + 4 * evening);
-    scene.environmentIntensity = 0.5 - 0.3 * evening;
     for (const light of warm) {
       light.intensity = evening * WARM_LIGHT;
     }

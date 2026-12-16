@@ -23,9 +23,9 @@ describe("build mode", () => {
     expect(config.buildDirectory).toBe("build");
   });
 
-  it("the review build adds the navigation review page and builds into build-review/", async () => {
+  it("the review build adds the navigation and anatomy review pages and builds into build-review/", async () => {
     const { routePaths, config } = await loadBuildSetup("1");
-    expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation"]);
+    expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation", "review/anatomy"]);
     expect(config.prerender).toEqual([
       "/",
       "/services",
@@ -34,6 +34,7 @@ describe("build mode", () => {
       "/accessibility",
       "/404",
       "/review/navigation",
+      "/review/anatomy",
     ]);
     expect(config.buildDirectory).toBe("build-review");
   });

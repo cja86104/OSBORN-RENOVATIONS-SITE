@@ -30,14 +30,6 @@
   border-block: 1px solid var(--surface-rule);
 }
 
-.view {
-  position: absolute;
-  inset: var(--space-6) 0 4rem;
-  display: grid;
-  place-items: center;
-  padding-inline: var(--gutter);
-}
-
 .caption {
   position: absolute;
   top: var(--space-3);

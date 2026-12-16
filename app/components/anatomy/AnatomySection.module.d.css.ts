@@ -14,6 +14,5 @@ declare const styles: {
   readonly swatch: string;
   readonly text: string;
   readonly title: string;
-  readonly view: string;
 };
 export default styles;

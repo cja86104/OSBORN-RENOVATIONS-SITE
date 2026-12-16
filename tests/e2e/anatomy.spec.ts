@@ -178,3 +178,97 @@ test("frame time while scrolling the build (desktop Chromium, recorded)", async 
     expect(median).toBeLessThanOrEqual(50);
   }
 });
+
+test("starting the 3D never freezes the page for more than half a second", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "Measured in Chromium only.");
+  // Every gap between screen updates is recorded from the first moment of the page. Starting the
+  // 3D once froze the page for over a second, long enough that a tap on Menu went unanswered.
+  // Judged on software rendering too: a frozen page is a real failure there, not a slow frame.
+  await page.addInitScript({
+    content: `{
+      let last = performance.now();
+      let longest = 0;
+      const tick = (now) => {
+        longest = Math.max(longest, now - last);
+        last = now;
+        window.__anatomyLongestGap = longest;
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }`,
+  });
+  await page.goto("/");
+  await scrollToSection(page);
+  await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await page.waitForTimeout(2500);
+  const longest = await page.evaluate(() => {
+    const value: unknown = Reflect.get(window, "__anatomyLongestGap");
+    return typeof value === "number" ? value : Number.NaN;
+  });
+  test.info().annotations.push({ type: "longest pause", description: `${longest.toFixed(0)} ms` });
+  expect(longest).toBeLessThanOrEqual(500);
+});
+
+test("Show stills swaps the 3D for still pictures, and Show in 3D brings it back", async ({ page }) => {
+  await page.goto("/");
+  await scrollToSection(page);
+  const stage = page.locator("[data-anatomy]");
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await stage.getByRole("button", { name: "Show stills" }).click();
+  await expect(stage).toHaveAttribute("data-anatomy", "stills");
+  await expect(stage.locator("canvas")).toHaveCount(0);
+  await expect(stage.getByRole("img", { name: /^Illustration of the house: / })).toBeVisible();
+  await stage.getByRole("button", { name: "Show in 3D" }).click();
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await expect(stage.locator("canvas")).toHaveCount(1);
+});
+
+test("if the 3D code can't load, the stills, chapters and stage buttons still work", async ({ page }) => {
+  // A broken 3D chunk (it throws when it runs), so the dynamic import fails the way a bad download would.
+  await page.route(ENGINE_CHUNK, (route) =>
+    route.fulfill({ status: 200, contentType: "text/javascript", body: 'throw new Error("3D chunk unavailable (test)");' }),
+  );
+  await page.goto("/");
+  await scrollToSection(page);
+  const stage = page.locator("[data-anatomy]");
+  await expect(stage.getByRole("img", { name: /^Illustration of the house: / })).toBeVisible({ timeout: 15000 });
+  await expect(stage).toHaveAttribute("data-anatomy", "stills");
+  const stages = page.getByRole("navigation", { name: "Build stages" });
+  await stages.getByRole("button", { name: "Framing", exact: true }).click();
+  await expect(stages.getByRole("button", { name: "Framing", exact: true })).toHaveAttribute("aria-current", "step");
+  await expect(stage.getByRole("img", { name: "Illustration of the house: Framing" })).toBeVisible();
+});
+
+test("without WebGL the stage shows stills and never tries 3D", async ({ page }) => {
+  // A browser without WebGL: every WebGL context request returns null; 2D canvases still work.
+  await page.addInitScript({
+    content: `{
+      const original = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+        return kind === "webgl" || kind === "webgl2" ? null : original.call(this, kind, ...rest);
+      };
+    }`,
+  });
+  await page.goto("/");
+  await scrollToSection(page);
+  const stage = page.locator("[data-anatomy]");
+  await expect(stage.getByRole("img", { name: /^Illustration of the house: / })).toBeVisible();
+  await expect(stage).toHaveAttribute("data-anatomy", "stills");
+  await expect(stage.getByRole("button", { name: "Show in 3D" })).toHaveCount(0);
+});
+
+test("if the graphics context is lost, stills take over and Try 3D again restores it", async ({ page }) => {
+  await page.goto("/");
+  await scrollToSection(page);
+  const stage = page.locator("[data-anatomy]");
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await stage.locator("canvas").evaluate((canvas) => {
+    if (canvas instanceof HTMLCanvasElement) {
+      canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")?.loseContext();
+    }
+  });
+  await expect(stage).toHaveAttribute("data-anatomy", "stills");
+  await stage.getByRole("button", { name: "Try 3D again" }).click();
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await expect(stage.locator("canvas")).toHaveCount(1);
+});

@@ -1,5 +1,4 @@
-import { ACESFilmicToneMapping, PCFShadowMap, PMREMGenerator, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace, Vector3, WebGLRenderer } from "three";
 import { easeStep, shouldRender } from "./frame-policy.ts";
 import { buildHouse } from "./house/index.ts";
 import { createAnatomyScene } from "./scene.ts";
@@ -21,6 +20,8 @@ export interface EngineOptions {
   readonly onContextLost: () => void;
   /** Called after every drawn frame with where the system labels sit. */
   readonly onFrame: (labels: readonly LabelPosition[]) => void;
+  /** Keep the drawn frame readable (review page only), so the stills script can save it. */
+  readonly capture?: boolean;
 }
 
 export interface AnatomyEngine {
@@ -38,7 +39,12 @@ const MAX_STEP_MS = 100;
  * a visible tab, and releases everything (GPU memory, listeners, the canvas) on dispose.
  */
 export function startAnatomy(host: HTMLElement, options: EngineOptions): AnatomyEngine {
-  const renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new WebGLRenderer({
+    antialias: true,
+    alpha: true,
+    powerPreference: "high-performance",
+    preserveDrawingBuffer: options.capture ?? false,
+  });
   renderer.setPixelRatio(Math.min(devicePixelRatio, options.narrow ? 1.5 : 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
@@ -51,9 +57,6 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
 
   const anatomy = createAnatomyScene(buildHouse());
   anatomy.setShadowSize(options.narrow ? 1024 : 2048);
-  const pmrem = new PMREMGenerator(renderer);
-  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  anatomy.scene.environment = environment;
 
   let current = 0;
   let target = 0;
@@ -149,8 +152,6 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
       document.removeEventListener("visibilitychange", onVisibility);
       canvas.removeEventListener("webglcontextlost", onContextLost);
       anatomy.dispose();
-      environment.dispose();
-      pmrem.dispose();
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();

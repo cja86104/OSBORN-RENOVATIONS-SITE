@@ -1,13 +1,13 @@
 # Public website asset register
 
-Register as of Phase 3 (checked 15 December 2026 against the shipped files; Phase 3 published no new image, font or other asset). An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
+Register as of Phase 4 (checked 15 December 2026 against the shipped files; Phase 3 published no new asset; Phase 4 adds the Anatomy of a Build stills). An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
 
 | Asset or asset category | Source / purpose | Status | Production authorization required |
 | --- | --- | --- | --- |
 | The Anatomy of a Build.png | Saved concept reference; architectural scene and layering | Design reference only; not in repository | Do not ship concept image as website or present as actual completed work |
 | Osborn Renovations: Built With Purpose.png | Saved concept reference; editorial and transformation treatment | Design reference only; not in repository | Do not ship concept image as website or present as actual completed work |
 | Osborn wordmark and eagle emblem (company logo) | Contractor OS repo `docs/design/2026-12-08-locked-mockups/osborn-wordmark-navy.png` and `osborn-eagle-emblem.png` | **Approved** by Chris, 11 December 2026, as the actual company logo; chalk and graphite recolours approved for the public site. No vector version exists | See published assets below |
-| Architectural scene geometry, materials and stills | Phase 4 asset pipeline | Not created | Renderer/asset pipeline approval, rights, architectural plausibility, verified performance |
+| Architectural scene geometry, materials and stills | Phase 4: procedural house in code (`app/anatomy/`), three.js 0.187.0 (MIT, approved by Chris 2026-12-15); no model files | **Created** (Phase 4); stills listed below | Shown only as an illustration, captioned as not an Osborn project |
 | Web fonts | Phase 2 typography | **Approved** by Chris, 11 December 2026: Antonio and Hanken Grotesk via Fontsource 5.3.1, OFL-1.1 | See published assets below |
 | Photo of John Osborn (About page) | To be supplied by John (questionnaire Q 4.8) | Not received; not in repository | Entry below with John's permission before publication |
 | Actual Osborn project photos / before-after pairs | Phase 5 editorial portfolio | No approved publication assets recorded | Owner release, homeowner consent, accurate caption, safe derivative, withdrawal process |
@@ -25,6 +25,12 @@ Register as of Phase 3 (checked 15 December 2026 against the shipped files; Phas
 | Concrete texture (1800, 900 wide) | As above | As above | Chris, 2026-12-11 | `app/styles/textures/concrete-1800.jpg`, `concrete-900.jpg` | Decorative background | None | As above |
 | Antonio 700 (latin) | Fontsource `@fontsource/antonio` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2, with the package's woff fallback, in build assets | — | — | Remove package and imports |
 | Hanken Grotesk variable | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 (latin, latin-ext and vietnamese subsets) in build assets | — | — | Remove package and imports |
+
+## Published assets (Phase 4)
+
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Anatomy of a Build stills (7 beats × 720 and 1440 px) | Rendered from this project's own procedural 3D house (`app/anatomy/`) by `npm run stills` (scripts/render-anatomy-stills.ts); owner Allen Code Co. for Osborn Renovations; no third-party imagery | Design asset; regenerate after any model change | Chris, 2026-12-15 (Phase 4 design and prototype) | `public/anatomy/<beat>-720.webp`, `<beat>-1440.webp` (transparent WebP, each ≤ 120 KiB, build-output tested); shown only when 3D is unavailable or declined, never in prerendered HTML | Alt "Illustration of the house: <stage>"; captioned "Illustration, not an Osborn project" | None (an illustration, not a real property) | Delete the files and `stillFor` in app/anatomy/stills.ts; rebuild |
 
 Design references (not shipped): `docs/design/2026-12-11-phase-02-mockup/` holds the approved Phase 2 mockup and its images.
 
