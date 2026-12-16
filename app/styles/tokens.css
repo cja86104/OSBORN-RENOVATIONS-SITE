@@ -9,6 +9,13 @@
   --color-concrete: #d6d5d0;
   --color-chalk: #f0efeb;
 
+  /* Trade colours of the 3D house (Phase 4, Chris 2026-12-15): swatches beside their names only,
+     each at least 3:1 against every part of granite. Not for text or surfaces. */
+  --trade-hot: #ff6655;
+  --trade-cold: #5c9dff;
+  --trade-power: #f4c22b;
+  --trade-air: #c9ced2;
+
   /* Type */
   --font-display: "Antonio", "Arial Narrow", sans-serif;
   --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;

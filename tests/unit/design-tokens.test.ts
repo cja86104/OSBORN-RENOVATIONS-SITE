@@ -15,6 +15,8 @@ const PALETTE = new Map<string, string>([
   ["chalk", "#f0efeb"],
 ]);
 const MATERIALS = ["graphite", "granite", "steel", "concrete", "paper"];
+/** The 3D house's trade colours (Phase 4): swatches beside their names in the Systems stage. */
+const TRADES = ["trade-hot", "trade-cold", "trade-power", "trade-air"];
 const HEX_COLOUR = /#[0-9a-f]{3,8}\b/gi;
 
 interface Rgb {
@@ -143,7 +145,19 @@ describe("design tokens", () => {
       [...tokens.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1] ?? "", (m[2] ?? "").toLowerCase()]),
     );
     expect(defined).toEqual(PALETTE);
-    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size);
+    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size + TRADES.length);
+  });
+
+  it("defines the four trade colours of the 3D house, each clear against every part of granite", async () => {
+    const tokens = await readStyles("tokens.css");
+    const backgrounds = await worstCaseBackgrounds(materialDeclarations(await readStyles("materials.css"), "granite"));
+    for (const trade of TRADES) {
+      const hex = new RegExp(String.raw`--${trade}:\s*(#[0-9a-f]{6})\s*;`, "i").exec(tokens)?.[1];
+      expect(hex, trade).toBeDefined();
+      for (const background of backgrounds) {
+        expect(contrast(hexToRgb(hex ?? "#000000"), background), trade).toBeGreaterThanOrEqual(3);
+      }
+    }
   });
 
   it("keeps raw hex colours out of every stylesheet except tokens.css", async () => {

@@ -89,3 +89,16 @@ export const BEATS: readonly Beat[] = [
     services: ["new-homes"],
   },
 ];
+
+export interface TradeLegendEntry {
+  readonly token: "--trade-hot" | "--trade-cold" | "--trade-power" | "--trade-air";
+  readonly label: string;
+}
+
+/** The colours the 3D house uses for its hidden systems, named beside their swatches. */
+export const TRADE_LEGEND: readonly TradeLegendEntry[] = [
+  { token: "--trade-hot", label: "Hot water" },
+  { token: "--trade-cold", label: "Cold water" },
+  { token: "--trade-power", label: "Electrical" },
+  { token: "--trade-air", label: "Heating and air" },
+];

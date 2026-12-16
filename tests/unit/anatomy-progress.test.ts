@@ -43,10 +43,10 @@ describe("stage index", () => {
 });
 
 describe("anchor line", () => {
-  it("sits lower on phones, where the chapters scroll under the stage", () => {
-    expect(anchorRatio(390, 16)).toBe(0.86);
+  it("sits at the bottom of the screen on phones, where the chapters scroll up under the stage", () => {
+    expect(anchorRatio(390, 16)).toBe(1);
     expect(anchorRatio(1280, 16)).toBe(0.62);
-    expect(anchorRatio(1000, 20)).toBe(0.86);
+    expect(anchorRatio(1000, 20)).toBe(1);
   });
 });
 
@@ -59,6 +59,21 @@ describe("stage buttons", () => {
       const target = scrollTargetForStage(index, tops[index] ?? 0, H, anchor, before);
       const progress = progressFromChapters(topsAt(target), HEIGHTS, anchor);
       expect(progress).toBeCloseTo(index + (index === STAGE_COUNT - 1 ? 0.97 : 0.62), 5);
+    }
+  });
+
+  it("on phones, land with the chapter's heading just below the stage and the stage at least half built", () => {
+    const viewport = 844;
+    const anchor = viewport; // phones: anchor ratio 1
+    const headingLine = viewport * 0.58 + 8;
+    const height = viewport * 0.72;
+    const heights = Array.from({ length: STAGE_COUNT }, () => height);
+    const tops = (scrollY: number): number[] => Array.from({ length: STAGE_COUNT }, (_, i) => 1500 + i * height - scrollY);
+    for (let index = 0; index < STAGE_COUNT; index++) {
+      const before = 200;
+      const target = scrollTargetForStage(index, tops(before)[index] ?? 0, height, anchor, before, headingLine);
+      expect(tops(target)[index]).toBeCloseTo(headingLine, 5);
+      expect(progressFromChapters(tops(target), heights, anchor)).toBeGreaterThanOrEqual(index + 0.5);
     }
   });
 });

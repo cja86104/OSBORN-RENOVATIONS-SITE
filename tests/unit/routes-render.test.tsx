@@ -1,6 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
+import { ANATOMY } from "../../app/content/anatomy.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 import { SERVICES } from "../../app/content/services.ts";
@@ -27,6 +28,16 @@ describe("home route", () => {
     const html = renderAt("/");
     expect(html).toMatch(/<h1 class="[^"]*">TEAMWORK MAKES THE DREAM WORK\.<\/h1>/);
     expect(html).toMatch(/<a [^>]*href="tel:\+17177015458"[^>]*>Call or text 717-701-5458<\/a>/);
+  });
+
+  it("puts the Anatomy of a Build right after the opening, before John's promise", () => {
+    const html = renderAt("/");
+    const opening = html.indexOf("TEAMWORK MAKES THE DREAM WORK.");
+    const anatomy = html.indexOf(escapeHtml(ANATOMY.heading));
+    const promise = html.indexOf(escapeHtml(COMPANY.promise));
+    expect(opening).toBeGreaterThan(0);
+    expect(anatomy).toBeGreaterThan(opening);
+    expect(promise).toBeGreaterThan(anatomy);
   });
 
   it("shows John's promise, attributed to him", () => {

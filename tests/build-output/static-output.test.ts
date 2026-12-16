@@ -2,6 +2,7 @@ import { access, readFile, readdir, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { ANATOMY, BEATS } from "../../app/content/anatomy.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 
@@ -47,6 +48,16 @@ describe("static build output", () => {
     expect(html).toContain('<html lang="en">');
     expect(html).toContain(HOME_ROBOTS_META);
     expect(countRobotsMetas(html)).toBe(1);
+  });
+
+  it("home carries the Anatomy of a Build as text, with no 3D in the page itself", async () => {
+    const html = await readClientFile("index.html");
+    for (const beat of BEATS) {
+      expect(html, beat.id).toContain(beat.title);
+    }
+    expect(html).toContain(ANATOMY.caption);
+    expect(html).toContain('aria-label="Blueprint of the house"');
+    expect(html).not.toContain("<canvas");
   });
 
   it("not-found page is a root 404.html", async () => {

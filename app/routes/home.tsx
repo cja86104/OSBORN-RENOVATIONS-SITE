@@ -1,3 +1,4 @@
+import { AnatomySection } from "../components/anatomy/AnatomySection.tsx";
 import { ContactBlock } from "../components/content/ContactBlock.tsx";
 import { ProcessSteps } from "../components/content/ProcessSteps.tsx";
 import { ButtonLink } from "../components/ui/ButtonLink.tsx";
@@ -24,7 +25,7 @@ export function meta(): Route.MetaDescriptors {
   ];
 }
 
-/** Home: dark to light, granite opening → steel promise → concrete services → paper process and contact. */
+/** Home: granite opening → Anatomy of a Build (granite) → steel promise → concrete services → paper process and contact. */
 export default function Home() {
   return (
     <>
@@ -39,6 +40,8 @@ export default function Home() {
           </ButtonLink>
         </div>
       </Surface>
+
+      <AnatomySection />
 
       <Surface material="steel" className={styles.section}>
         <figure className={`container ${styles.promise}`}>

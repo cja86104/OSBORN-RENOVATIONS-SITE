@@ -18,9 +18,12 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-/** The anchor line, as a fraction of the viewport height, that chapters cross as they scroll. */
+/**
+ * The anchor line, as a fraction of the viewport height, that chapters cross as they scroll. On
+ * phones it is the bottom edge: a stage builds as its chapter rises into view under the stage.
+ */
 export function anchorRatio(viewportWidth: number, emPx: number): number {
-  return viewportWidth < NARROW_EM * emPx ? 0.86 : 0.62;
+  return viewportWidth < NARROW_EM * emPx ? 1 : 0.62;
 }
 
 /**
@@ -43,14 +46,21 @@ export function stageIndex(progress: number): number {
   return Math.min(STAGE_COUNT - 1, Math.max(0, Math.floor(progress)));
 }
 
-/** Where to scroll the page so the chosen stage is well under way. */
+/**
+ * Where to scroll the page so the chosen stage is well under way. On phones, pass `headingLine`
+ * (just below the sticky stage): the chapter's top lands there so its heading can be read.
+ */
 export function scrollTargetForStage(
   index: number,
   chapterTop: number,
   chapterHeight: number,
   anchor: number,
   scrollY: number,
+  headingLine?: number,
 ): number {
+  if (headingLine !== undefined) {
+    return scrollY + chapterTop - headingLine;
+  }
   const landing = index === STAGE_COUNT - 1 ? LANDING_LAST : LANDING;
   return scrollY + chapterTop - anchor + chapterHeight * landing;
 }
