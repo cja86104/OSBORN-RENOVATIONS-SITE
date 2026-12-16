@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router";
 import { scrollTargetForStage, stageIndex } from "../../anatomy/progress.ts";
 import { ANATOMY, BEATS, TRADE_LEGEND } from "../../content/anatomy.ts";
@@ -26,6 +26,40 @@ function reducedMotion(): boolean {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** The chapters never change, so scrolling (which re-renders the section every frame) skips them. */
+const Chapters = memo(function Chapters() {
+  return BEATS.map((beat) => (
+    <article
+      key={beat.id}
+      className={styles.chapter}
+      {...(beat.chip === null ? {} : { [STAGE_CHAPTER_ATTRIBUTE]: "" })}
+    >
+      <p className={styles.number}>{beat.number}</p>
+      <h3 className={styles.title}>{beat.title}</h3>
+      <p className={styles.text}>{beat.text}</p>
+      {beat.id === "systems" && (
+        <ul className={styles.legend}>
+          {TRADE_LEGEND.map((entry) => (
+            <li key={entry.token}>
+              <span className={styles.swatch} style={{ backgroundColor: `var(${entry.token})` }} aria-hidden="true"></span>
+              {entry.label}
+            </li>
+          ))}
+        </ul>
+      )}
+      {beat.services.length > 0 && (
+        <ul className={styles.links} aria-label={`Services: ${beat.title}`}>
+          {beat.services.map((slug) => (
+            <li key={slug}>
+              <Link to={`/services#${slug}`}>{SERVICE_NAMES.get(slug)}</Link>
+            </li>
+          ))}
+        </ul>
+      )}
+    </article>
+  ));
+});
+
 /**
  * Anatomy of a Build (Phase 4): chapters that drive a sticky stage. The chapters are the content;
  * the stage illustrates them. Scrolling sets the build progress; a stage button scrolls to its chapter.
@@ -42,6 +76,8 @@ export function AnatomySection() {
   const [mode, setMode] = useState<StageMode>("stills");
   // The buttons need the page's script; without it they stay hidden and the chapters still read in full.
   const scripted = useSyncExternalStore(subscribeNever, scriptRunning, prerendered);
+  // Told to screen readers after a stage button: the button keeps focus, so say where the page went.
+  const [announcement, setAnnouncement] = useState("");
 
   useEffect(() => {
     const row = stagesRef.current;
@@ -52,6 +88,10 @@ export function AnatomySection() {
   }, [active]);
 
   const goToStage = (index: number): void => {
+    const chip = STAGE_BEATS[index]?.chip;
+    if (chip !== undefined && chip !== null) {
+      setAnnouncement(`Showing: ${chip}`);
+    }
     const root = chaptersRef.current;
     const chapter = root === null ? undefined : stageChapters(root)[index];
     if (chapter === undefined) {
@@ -80,7 +120,10 @@ export function AnatomySection() {
         <div ref={stageRef} className={`material-granite ${styles.stage}`} data-anatomy={mode}>
           <AnatomyStage progress={progress} onMode={setMode} />
           <p className={styles.caption}>{ANATOMY.caption}</p>
-          <nav ref={stagesRef} className={styles.stages} aria-label="Build stages">
+          <p className={styles.status} role="status">
+            {announcement}
+          </p>
+          <nav ref={stagesRef} className={styles.stages} aria-label="Build stages" hidden={!scripted}>
             {STAGE_BEATS.map((beat, index) => (
               <button
                 key={beat.id}
@@ -97,36 +140,7 @@ export function AnatomySection() {
           </nav>
         </div>
         <div ref={chaptersRef} className={styles.chapters}>
-          {BEATS.map((beat) => (
-            <article
-              key={beat.id}
-              className={styles.chapter}
-              {...(beat.chip === null ? {} : { [STAGE_CHAPTER_ATTRIBUTE]: "" })}
-            >
-              <p className={styles.number}>{beat.number}</p>
-              <h3 className={styles.title}>{beat.title}</h3>
-              <p className={styles.text}>{beat.text}</p>
-              {beat.id === "systems" && (
-                <ul className={styles.legend}>
-                  {TRADE_LEGEND.map((entry) => (
-                    <li key={entry.token}>
-                      <span className={styles.swatch} style={{ backgroundColor: `var(${entry.token})` }} aria-hidden="true"></span>
-                      {entry.label}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {beat.services.length > 0 && (
-                <ul className={styles.links} aria-label={`Services: ${beat.title}`}>
-                  {beat.services.map((slug) => (
-                    <li key={slug}>
-                      <Link to={`/services#${slug}`}>{SERVICE_NAMES.get(slug)}</Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </article>
-          ))}
+          <Chapters />
         </div>
       </div>
     </Surface>

@@ -24,22 +24,31 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
       return undefined;
     }
     let frame = 0;
+    let stopped = false;
     const measure = (): void => {
       frame = 0;
       const rects = stageChapters(root).map((chapter) => chapter.getBoundingClientRect());
       setProgress(progressFromChapters(rects.map((r) => r.top), rects.map((r) => r.height), anchorLine()));
     };
     const schedule = (): void => {
-      if (frame === 0) {
+      if (frame === 0 && !stopped) {
         frame = requestAnimationFrame(measure);
       }
     };
     measure();
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
+    // The chapters can change height without a scroll or resize (fonts arriving, text wrapping).
+    const layout = new ResizeObserver(schedule);
+    for (const chapter of stageChapters(root)) {
+      layout.observe(chapter);
+    }
+    void document.fonts.ready.then(schedule);
     return () => {
+      stopped = true;
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
+      layout.disconnect();
       if (frame !== 0) {
         cancelAnimationFrame(frame);
       }

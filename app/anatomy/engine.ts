@@ -18,8 +18,8 @@ export interface EngineOptions {
   /** Phones: lighter pixel ratio and shadows. */
   readonly narrow: boolean;
   readonly onContextLost: () => void;
-  /** Called after every drawn frame with where the system labels sit. */
-  readonly onFrame: (labels: readonly LabelPosition[]) => void;
+  /** Called after every drawn frame with where the system labels sit and the progress drawn (0–6). */
+  readonly onFrame: (labels: readonly LabelPosition[], progress: number) => void;
   /** Keep the drawn frame readable (review page only), so the stills script can save it. */
   readonly capture?: boolean;
 }
@@ -27,6 +27,8 @@ export interface EngineOptions {
 export interface AnatomyEngine {
   /** Move towards `progress`; `jump` places it there at once (arriving part-way down the section). */
   setProgress(progress: number, jump?: boolean): void;
+  /** The visitor's device settings changed mid-visit (window crossed the phone width, reduced motion). */
+  setDevice(device: { readonly narrow: boolean; readonly reducedMotion: boolean }): void;
   dispose(): void;
 }
 
@@ -45,7 +47,6 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
     powerPreference: "high-performance",
     preserveDrawingBuffer: options.capture ?? false,
   });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, options.narrow ? 1.5 : 2));
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
@@ -56,13 +57,23 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
   host.appendChild(canvas);
 
   const anatomy = createAnatomyScene(buildHouse());
-  anatomy.setShadowSize(options.narrow ? 1024 : 2048);
+  let reducedMotion = options.reducedMotion;
+  const applyNarrow = (narrow: boolean): void => {
+    // Phones: lighter pixel ratio and shadows.
+    renderer.setPixelRatio(Math.min(devicePixelRatio, narrow ? 1.5 : 2));
+    anatomy.setShadowSize(narrow ? 1024 : 2048);
+  };
+  applyNarrow(options.narrow);
 
   let current = 0;
   let target = 0;
   let width = 1;
   let height = 1;
-  let visible = true;
+  // Off screen until the view observer's first report, so nothing is drawn for a stage below the fold.
+  let visible = false;
+  // Shaders compile in the background first (KHR_parallel_shader_compile where available), so the
+  // first frame does not hold up the page.
+  let compiled = false;
   let frame = 0;
   let disposed = false;
   let needsDraw = true;
@@ -84,20 +95,20 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
     }
     const step = lastTime === null ? 1000 / 60 : Math.min(MAX_STEP_MS, time - lastTime);
     lastTime = time;
-    current += (target - current) * easeStep(step, options.reducedMotion);
+    current += (target - current) * easeStep(step, reducedMotion);
     if (Math.abs(target - current) < SETTLED) {
       current = target;
     }
-    anatomy.applyProgress(current, { reducedMotion: options.reducedMotion, aspect: width / height });
+    anatomy.applyProgress(current, { reducedMotion, aspect: width / height });
     renderer.render(anatomy.scene, anatomy.camera);
     needsDraw = false;
-    options.onFrame(labels());
+    options.onFrame(labels(), current);
     wake();
   };
 
   function wake(): void {
     const changing = needsDraw || current !== target;
-    if (frame === 0 && shouldRender({ changing, visible, pageHidden: document.hidden })) {
+    if (frame === 0 && compiled && shouldRender({ changing, visible, pageHidden: document.hidden })) {
       frame = requestAnimationFrame(tick);
     } else if (frame === 0) {
       // Settled or paused: the next move starts its timing afresh.
@@ -132,6 +143,15 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
   };
   canvas.addEventListener("webglcontextlost", onContextLost);
   resize();
+  const compileDone = (): void => {
+    compiled = true;
+    needsDraw = true;
+    wake();
+  };
+  // Placed at the starting progress so the compile covers what the first frame shows; a failed
+  // compile still draws (three.js then compiles on the first frame).
+  anatomy.applyProgress(current, { reducedMotion, aspect: width / height });
+  void renderer.compileAsync(anatomy.scene, anatomy.camera).then(compileDone, compileDone);
 
   return {
     setProgress: (progress, jump = false) => {
@@ -141,6 +161,11 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
         needsDraw = true;
       }
       wake();
+    },
+    setDevice: (device) => {
+      reducedMotion = device.reducedMotion;
+      applyNarrow(device.narrow);
+      resize();
     },
     dispose: () => {
       disposed = true;
@@ -153,7 +178,10 @@ export function startAnatomy(host: HTMLElement, options: EngineOptions): Anatomy
       canvas.removeEventListener("webglcontextlost", onContextLost);
       anatomy.dispose();
       renderer.dispose();
-      renderer.forceContextLoss();
+      // A context the browser already lost cannot be released again (three.js would warn).
+      if (!renderer.getContext().isContextLost()) {
+        renderer.forceContextLoss();
+      }
       canvas.remove();
     },
   };

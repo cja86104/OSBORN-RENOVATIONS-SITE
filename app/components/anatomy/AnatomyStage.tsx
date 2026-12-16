@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { AnatomyEngine, LabelPosition } from "../../anatomy/engine.ts";
 import { loadAnatomyEngine } from "../../anatomy/load.ts";
 import { canUse3D, stillBeat, stillFor } from "../../anatomy/stills.ts";
@@ -33,11 +33,18 @@ const LABELS: readonly { readonly id: LabelPosition["id"]; readonly text: string
 
 /** Matches the stylesheet's desktop layout. */
 const WIDE_LAYOUT = "(min-width: 56em)";
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 const STILL_SIZES = "(min-width: 56em) 58vw, 100vw";
 
+/** Whether this browser can draw WebGL. The test context is released at once, so it holds no graphics memory. */
 function webglAvailable(): boolean {
   const canvas = document.createElement("canvas");
-  return canvas.getContext("webgl2") !== null || canvas.getContext("webgl") !== null;
+  const context = canvas.getContext("webgl2") ?? canvas.getContext("webgl");
+  if (context === null) {
+    return false;
+  }
+  context.getExtension("WEBGL_lose_context")?.loseContext();
+  return true;
 }
 
 function saveDataOn(): boolean {
@@ -87,9 +94,26 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
   // Prerendered and while deciding: the drawing. Without 3D: a still. Otherwise the drawing until the 3D is up.
   const view: View = device === null ? "sketch" : !use3D || failed ? "still" : live ? "live" : "sketch";
   const mode: StageMode = view === "live" ? "live" : view === "sketch" && loading ? "loading" : "stills";
-  useEffect(() => {
+  // Reported before the browser paints and before the old 3D is released, so the stage's state
+  // attribute never says "live" while no canvas is there.
+  useLayoutEffect(() => {
     onMode(mode);
   }, [mode, onMode]);
+
+  // A window resized across the phone width, or reduced motion switched on, reaches the running 3D.
+  useEffect(() => {
+    const wide = matchMedia(WIDE_LAYOUT);
+    const motion = matchMedia(REDUCED_MOTION);
+    const update = (): void => {
+      engineRef.current?.setDevice({ narrow: !wide.matches, reducedMotion: motion.matches });
+    };
+    wide.addEventListener("change", update);
+    motion.addEventListener("change", update);
+    return () => {
+      wide.removeEventListener("change", update);
+      motion.removeEventListener("change", update);
+    };
+  }, []);
 
   useEffect(() => {
     const host = hostRef.current;
@@ -98,7 +122,9 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
     }
     let cancelled = false;
     let engine: AnatomyEngine | null = null;
-    const placeLabels = (labels: readonly LabelPosition[]): void => {
+    const drawn = (labels: readonly LabelPosition[], drawnProgress: number): void => {
+      // The progress the model is drawn at, for checking that it settles where the page says.
+      host.dataset.progress = drawnProgress.toFixed(3);
       for (const label of labels) {
         const element = labelRefs.current.get(label.id);
         if (element !== undefined) {
@@ -117,12 +143,13 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
             return;
           }
           engine = startAnatomy(host, {
-            reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+            reducedMotion: matchMedia(REDUCED_MOTION).matches,
             narrow: !matchMedia(WIDE_LAYOUT).matches,
             onContextLost: () => {
+              setLive(false);
               setLost(true);
             },
-            onFrame: placeLabels,
+            onFrame: drawn,
           });
           engineRef.current = engine;
           engine.setProgress(progressRef.current, true);
@@ -151,6 +178,7 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
       near.disconnect();
       engine?.dispose();
       engineRef.current = null;
+      host.removeAttribute("data-progress");
     };
   }, [use3D, attempt]);
 
@@ -158,9 +186,13 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
   const beatTitle = BEATS.find((entry) => entry.id === beat)?.title ?? "";
   const small = stillFor(beat, false);
   const large = stillFor(beat, true);
-  const toggle = ((): { readonly label: string; readonly act: () => void } | null => {
+  // One button, kept in place while the 3D starts after a choice, so keyboard focus is never dropped.
+  const toggle = ((): { readonly label: string; readonly act: (() => void) | null } | null => {
     if (view === "live") {
-      return { label: "Show stills", act: () => { setChoice("stills"); } };
+      return { label: "Show stills", act: () => { setLive(false); setChoice("stills"); } };
+    }
+    if (view === "sketch" && use3D && (choice !== "auto" || attempt > 0)) {
+      return { label: "Starting 3D…", act: null };
     }
     if (view !== "still" || !device?.webgl) {
       return null;
@@ -217,7 +249,12 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
         )}
       </div>
       {toggle !== null && (
-        <button type="button" className={styles.toggle} onClick={toggle.act}>
+        <button
+          type="button"
+          className={styles.toggle}
+          aria-disabled={toggle.act === null ? true : undefined}
+          onClick={toggle.act ?? undefined}
+        >
           {toggle.label}
         </button>
       )}

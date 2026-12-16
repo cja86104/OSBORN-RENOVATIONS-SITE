@@ -69,3 +69,20 @@ export const PALETTE: Readonly<Record<MaterialKey, MaterialSpec>> = {
   bark: matte(0x5a3f2b, 1),
   lamp: { color: 0x2a2a2a, roughness: 0.4, metalness: 0, emissive: 0xffb466 },
 };
+
+/** Scene colours outside the house's materials: sky and sun (day to dusk), the Systems cutaway greys, ground and lights. */
+export const SKY_DAY = 0xe4e9ef;
+export const SKY_DUSK = 0x7a88ad;
+/** The hemisphere light's colour from below (warm earth). */
+export const SKY_GROUND = 0x4c443a;
+export const SUN_DAY = 0xfff0da;
+export const SUN_DUSK = 0xff9a52;
+/** Frame and deck during the Systems cutaway, so the trade colours stand out. */
+export const GREY_FRAME = 0x77797a;
+export const GREY_DECK = 0x5e605f;
+/** The chalk blueprint outline (the site's chalk). */
+export const BLUEPRINT_CHALK = 0xf0efeb;
+export const GROUND = 0x5e554b;
+export const LAWN = 0x5c8a3a;
+/** Porch and window lights at dusk. */
+export const WARM_LIGHT = 0xffa857;

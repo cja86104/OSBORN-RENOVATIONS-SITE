@@ -11,6 +11,7 @@ declare const styles: {
   readonly section: string;
   readonly stage: string;
   readonly stages: string;
+  readonly status: string;
   readonly swatch: string;
   readonly text: string;
   readonly title: string;

@@ -26,7 +26,21 @@ import { blueprintLines } from "./house/blueprint.ts";
 import { HOUSE, type Vec3 } from "./house/dimensions.ts";
 import { type Piece, type PieceKind, createRandom } from "./house/pieces.ts";
 import { SYSTEM_LABEL_ANCHORS } from "./house/systems.ts";
-import { type MaterialKey, PALETTE } from "./palette.ts";
+import {
+  BLUEPRINT_CHALK,
+  GREY_DECK,
+  GREY_FRAME,
+  GROUND,
+  LAWN,
+  type MaterialKey,
+  PALETTE,
+  SKY_DAY as SKY_DAY_COLOUR,
+  SKY_DUSK as SKY_DUSK_COLOUR,
+  SKY_GROUND,
+  SUN_DAY as SUN_DAY_COLOUR,
+  SUN_DUSK as SUN_DUSK_COLOUR,
+  WARM_LIGHT as WARM_LIGHT_COLOUR,
+} from "./palette.ts";
 import { pieceMatrix } from "./placement.ts";
 import {
   blueprintOpacity,
@@ -70,12 +84,12 @@ const WARM_LIGHT = 9;
  * preparing one blocked the page for about a second on slow devices (Phase 4, Task 7).
  */
 const SKY_LIGHT = 2.3;
-const SKY_DAY = new Color(0xe4e9ef);
-const SKY_DUSK = new Color(0x7a88ad);
-const SUN_DAY = new Color(0xfff0da);
-const SUN_DUSK = new Color(0xff9a52);
-const GREY_FRAME = new Color(0x77797a);
-const GREY_DECK = new Color(0x5e605f);
+const SKY_DAY = new Color(SKY_DAY_COLOUR);
+const SKY_DUSK = new Color(SKY_DUSK_COLOUR);
+const SUN_DAY = new Color(SUN_DAY_COLOUR);
+const SUN_DUSK = new Color(SUN_DUSK_COLOUR);
+const GREY_FRAME_COLOUR = new Color(GREY_FRAME);
+const GREY_DECK_COLOUR = new Color(GREY_DECK);
 
 function material(key: MaterialKey): MeshStandardMaterial {
   const spec = PALETTE[key];
@@ -163,12 +177,12 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
   });
 
   // Blueprint and string lines.
-  const blueprintMaterial = new LineDashedMaterial({ color: 0xf0efeb, dashSize: 0.28, gapSize: 0.16, transparent: true, depthWrite: false });
+  const blueprintMaterial = new LineDashedMaterial({ color: BLUEPRINT_CHALK, dashSize: 0.28, gapSize: 0.16, transparent: true, depthWrite: false });
   const blueprint = new LineSegments(lines(blueprintLines()), blueprintMaterial);
   blueprint.computeLineDistances();
   blueprint.renderOrder = 2;
   const { x0, x1, z0, z1 } = HOUSE;
-  const stringMaterial = new LineBasicMaterial({ color: 0xff5a1f, transparent: true, opacity: 0 });
+  const stringMaterial = new LineBasicMaterial({ color: PALETTE.flag.color, transparent: true, opacity: 0 });
   const strings = new LineSegments(
     lines([
       [[x0 - 0.8, 0.55, z0], [x1 + 0.8, 0.55, z0]],
@@ -182,11 +196,11 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
 
   // Ground and lawn, fading into the page.
   const fade = radialFade();
-  const groundMaterial = new MeshStandardMaterial({ color: 0x5e554b, roughness: 1, alphaMap: fade, transparent: true });
+  const groundMaterial = new MeshStandardMaterial({ color: GROUND, roughness: 1, alphaMap: fade, transparent: true });
   const ground = new Mesh(new PlaneGeometry(44, 44), groundMaterial);
   ground.rotation.x = -Math.PI / 2;
   ground.receiveShadow = true;
-  const lawnMaterial = new MeshStandardMaterial({ color: 0x5c8a3a, roughness: 1, alphaMap: fade, transparent: true, opacity: 0 });
+  const lawnMaterial = new MeshStandardMaterial({ color: LAWN, roughness: 1, alphaMap: fade, transparent: true, opacity: 0 });
   const lawn = new Mesh(new PlaneGeometry(40, 40), lawnMaterial);
   lawn.rotation.x = -Math.PI / 2;
   lawn.position.y = 0.01;
@@ -194,7 +208,7 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
   scene.add(ground, lawn);
 
   // Lights: sky, sun with shadows, and warm lights inside for dusk.
-  const sky = new HemisphereLight(SKY_DAY, 0x4c443a, SKY_LIGHT);
+  const sky = new HemisphereLight(SKY_DAY, SKY_GROUND, SKY_LIGHT);
   const sun = new DirectionalLight(SUN_DAY, 2.6);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -202,7 +216,7 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
   sun.shadow.bias = -0.0004;
   sun.shadow.normalBias = 0.03;
   const warm = ([[-2.6, 2.4, 0.6], [3.4, 2.6, -1.8], [-2.4, 5.2, -1.6], [3.6, 5.2, -2.4], [0.9, 2.5, 4.7]] satisfies Vec3[]).map((p) => {
-    const light = new PointLight(0xffa857, 0, 9, 1.6);
+    const light = new PointLight(WARM_LIGHT_COLOUR, 0, 9, 1.6);
     light.position.set(p[0], p[1], p[2]);
     return light;
   });
@@ -243,8 +257,8 @@ export function createAnatomyScene(pieces: readonly Piece[]): AnatomyScene {
       m.visible = shown > 0.01;
       m.emissiveIntensity = SYSTEM_GLOW;
     }
-    timber.color.copy(timberColour).lerp(GREY_FRAME, focus * 0.85);
-    osb.color.copy(osbColour).lerp(GREY_DECK, focus * 0.85);
+    timber.color.copy(timberColour).lerp(GREY_FRAME_COLOUR, focus * 0.85);
+    osb.color.copy(osbColour).lerp(GREY_DECK_COLOUR, focus * 0.85);
     const glass = materialFor("glass", false);
     glass.emissiveIntensity = evening * GLASS_GLOW;
     glass.opacity = 0.5 + evening * 0.42;

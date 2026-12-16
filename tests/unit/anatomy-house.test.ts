@@ -1,8 +1,23 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { buildHouse } from "../../app/anatomy/house/index.ts";
 import { PALETTE } from "../../app/anatomy/palette.ts";
 
 const house = buildHouse();
+
+describe("model colours", () => {
+  it("live only in palette.ts", () => {
+    const folder = join(import.meta.dirname, "../../app/anatomy");
+    const files = readdirSync(folder, { recursive: true, encoding: "utf8" }).filter(
+      (file) => file.endsWith(".ts") && file !== "palette.ts",
+    );
+    expect(files.length).toBeGreaterThan(5);
+    for (const file of files) {
+      expect(readFileSync(join(folder, file), "utf8"), file).not.toMatch(/0x[0-9a-f]{6}\b/i);
+    }
+  });
+});
 
 describe("the house as data", () => {
   it("is the same house every time", () => {

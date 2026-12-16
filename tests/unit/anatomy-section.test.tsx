@@ -46,6 +46,16 @@ describe("anatomy section", () => {
     }
   });
 
+  it("hides the Build stages navigation itself until the page's script is running", () => {
+    const nav = /<nav[^>]*>/.exec(render())?.[0] ?? "";
+    expect(nav).toContain('aria-label="Build stages"');
+    expect(nav).toMatch(/\shidden(=""|\s|>)/);
+  });
+
+  it("has a polite status line for announcing the chosen stage, empty at first", () => {
+    expect(render()).toMatch(/<p[^>]*role="status"[^>]*><\/p>/);
+  });
+
   it("shows the four trade colours beside their names in the Systems stage", () => {
     const html = render();
     expect(TRADE_LEGEND.map((entry) => entry.token)).toEqual(["--trade-hot", "--trade-cold", "--trade-power", "--trade-air"]);

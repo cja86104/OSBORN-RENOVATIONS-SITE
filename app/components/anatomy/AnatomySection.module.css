@@ -69,8 +69,19 @@
   cursor: pointer;
 }
 
+.stages[hidden],
 .stages button[hidden] {
   display: none;
+}
+
+/* Read by screen readers only: which stage a stage button just showed. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .stages button[aria-current="step"] {

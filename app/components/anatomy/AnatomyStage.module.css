@@ -80,6 +80,10 @@
   cursor: pointer;
 }
 
+.toggle[aria-disabled="true"] {
+  cursor: progress;
+}
+
 .toggle:focus-visible {
   outline: var(--focus-ring-width) solid var(--surface-focus);
   outline-offset: var(--focus-ring-offset);

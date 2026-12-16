@@ -49,6 +49,59 @@ async function scrollToSection(page: import("@playwright/test").Page): Promise<v
   await page.getByRole("heading", { level: 2, name: "From the ground up." }).scrollIntoViewIfNeeded();
 }
 
+/** Records every WebGL context the page creates (three.js and any capability check), from the first moment. */
+const TRACK_WEBGL = `{
+  const contexts = [];
+  window.__anatomyContexts = contexts;
+  const original = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (kind, ...rest) {
+    const context = original.call(this, kind, ...rest);
+    if ((kind === "webgl" || kind === "webgl2") && context !== null && !contexts.includes(context)) {
+      contexts.push(context);
+    }
+    return context;
+  };
+}`;
+
+/** How many WebGL contexts the page has created, and how many are still open (not lost or released). */
+async function webglContexts(page: import("@playwright/test").Page): Promise<{ created: number; open: number }> {
+  return page.evaluate(() => {
+    const list: unknown = Reflect.get(window, "__anatomyContexts");
+    if (!Array.isArray(list)) {
+      return { created: -1, open: -1 };
+    }
+    const contexts: unknown[] = list;
+    const open = contexts.filter(
+      (context) =>
+        (context instanceof WebGLRenderingContext || context instanceof WebGL2RenderingContext) && !context.isContextLost(),
+    ).length;
+    return { created: contexts.length, open };
+  });
+}
+
+/** From now on, notes any moment the stage claims the 3D is live while it holds no canvas. */
+async function watchForEmptyLive(page: import("@playwright/test").Page): Promise<void> {
+  await page.locator("[data-anatomy]").evaluate((stage) => {
+    Reflect.set(window, "__anatomyEmptyLive", false);
+    const check = (): void => {
+      if (stage.getAttribute("data-anatomy") === "live" && stage.querySelector("canvas") === null) {
+        Reflect.set(window, "__anatomyEmptyLive", true);
+      }
+    };
+    new MutationObserver(check).observe(stage, { attributes: true, childList: true, subtree: true });
+  });
+}
+
+async function sawEmptyLive(page: import("@playwright/test").Page): Promise<boolean> {
+  return page.evaluate(() => Reflect.get(window, "__anatomyEmptyLive") === true);
+}
+
+/** The build progress the 3D model is drawn at (0–6), written by the engine after every frame. */
+async function modelProgress(page: import("@playwright/test").Page): Promise<number> {
+  const value = await page.locator("[data-anatomy] [data-progress]").getAttribute("data-progress");
+  return value === null ? Number.NaN : Number(value);
+}
+
 test("the 3D starts when the visitor reaches it, with exactly one canvas", async ({ page }) => {
   await page.goto("/");
   await scrollToSection(page);
@@ -68,6 +121,8 @@ test("a stage jump in the middle of a move settles on the chosen stage (Review F
   await expect(stages.getByRole("button", { name: "Foundation", exact: true })).toHaveAttribute("aria-current", "step");
   await page.waitForTimeout(1500);
   await expect(stages.locator('[aria-current="step"]')).toHaveText("Foundation");
+  // The model itself, not only the button, settles on Foundation (stage 0).
+  await expect.poll(async () => Math.floor(await modelProgress(page)), { timeout: 10000 }).toBe(0);
 });
 
 test("turning the phone keeps the 3D filling its stage without sideways scrolling (Review Focus 2)", async ({ page }) => {
@@ -95,6 +150,7 @@ test("turning the phone keeps the 3D filling its stage without sideways scrollin
 });
 
 test("leaving the home page before the 3D arrives leaves nothing behind (Review Focus 3)", async ({ page }) => {
+  await page.addInitScript({ content: TRACK_WEBGL });
   await page.route(ENGINE_CHUNK, async (route) => {
     await new Promise((resolve) => setTimeout(resolve, 2000));
     await route.continue();
@@ -102,7 +158,12 @@ test("leaving the home page before the 3D arrives leaves nothing behind (Review 
   await page.goto("/");
   await page.locator("footer").getByRole("link", { name: "Services" }).click();
   await expect(page).toHaveURL(/\/services$/);
+  const atLeaving = await webglContexts(page);
   await page.waitForTimeout(2500);
+  // The 3D code arrived after the visitor left: it must not have created a renderer (a new context).
+  const later = await webglContexts(page);
+  expect(later.created).toBe(atLeaving.created);
+  expect(later.open).toBe(0);
   await expect(page.locator("canvas")).toHaveCount(0);
   await page.goBack();
   await scrollToSection(page);
@@ -120,6 +181,58 @@ test("arriving part-way down the section shows the right stage when the 3D start
   await stages.getByRole("button", { name: "Finishes", exact: true }).click();
   await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
   await expect(stages.locator('[aria-current="step"]')).toHaveText("Finishes");
+  await expect.poll(async () => Math.floor(await modelProgress(page)), { timeout: 10000 }).toBe(4);
+});
+
+test("a layout change without scrolling still updates the build progress (Review Focus 4)", async ({ page }) => {
+  await page.goto("/");
+  const stages = page.getByRole("navigation", { name: "Build stages" });
+  await stages.getByRole("button", { name: "Systems", exact: true }).click();
+  await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await expect.poll(async () => Math.floor(await modelProgress(page)), { timeout: 10000 }).toBe(3);
+  const before = await modelProgress(page);
+  // Taller chapters, as after a late font swap; scroll anchoring off so the browser sends no scroll event.
+  await page.addStyleTag({ content: "html { overflow-anchor: none; } [data-stage-chapter] { padding-top: 30vh; }" });
+  await expect.poll(async () => modelProgress(page), { timeout: 10000 }).not.toBe(before);
+});
+
+test("a stage button tells screen readers which stage is showing", async ({ page }) => {
+  await page.goto("/");
+  await scrollToSection(page);
+  const stages = page.getByRole("navigation", { name: "Build stages" });
+  await stages.getByRole("button", { name: "Systems", exact: true }).click();
+  await expect(page.locator("[data-anatomy]").getByRole("status")).toHaveText("Showing: Systems");
+});
+
+test.describe("on a sharp screen", () => {
+  test.use({ deviceScaleFactor: 2 });
+
+  test("the 3D is drawn at the screen's sharpness without stretching, and lighter on a phone-sized window (Review Focus 2)", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/");
+    await scrollToSection(page);
+    const stage = page.locator("[data-anatomy]");
+    await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+    const drawn = (): Promise<{ ratio: number; bufferAspect: number; boxAspect: number }> =>
+      stage.locator("canvas").evaluate((canvas) => {
+        if (!(canvas instanceof HTMLCanvasElement)) {
+          return { ratio: 0, bufferAspect: 0, boxAspect: 0 };
+        }
+        return {
+          ratio: canvas.width / canvas.clientWidth,
+          bufferAspect: canvas.width / canvas.height,
+          boxAspect: canvas.clientWidth / canvas.clientHeight,
+        };
+      });
+    const wide = await drawn();
+    expect(wide.ratio).toBeCloseTo(2, 1);
+    expect(Math.abs(wide.bufferAspect - wide.boxAspect)).toBeLessThan(0.02);
+    // Same visit, window narrowed to a phone: the lighter phone setting (at most 1.5×) takes over.
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect.poll(async () => (await drawn()).ratio, { timeout: 5000 }).toBeCloseTo(1.5, 1);
+    const narrow = await drawn();
+    expect(Math.abs(narrow.bufferAspect - narrow.boxAspect)).toBeLessThan(0.02);
+  });
 });
 
 test("with reduced motion the 3D still starts and the stage buttons still work", async ({ page }) => {
@@ -179,34 +292,65 @@ test("frame time while scrolling the build (desktop Chromium, recorded)", async 
   }
 });
 
-test("starting the 3D never freezes the page for more than half a second", async ({ page, browserName }) => {
-  test.skip(browserName !== "chromium", "Measured in Chromium only.");
-  // Every gap between screen updates is recorded from the first moment of the page. Starting the
-  // 3D once froze the page for over a second, long enough that a tap on Menu went unanswered.
-  // Judged on software rendering too: a frozen page is a real failure there, not a slow frame.
-  await page.addInitScript({
-    content: `{
-      let last = performance.now();
-      let longest = 0;
-      const tick = (now) => {
-        longest = Math.max(longest, now - last);
-        last = now;
-        window.__anatomyLongestGap = longest;
+for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+  test(`starting the 3D never freezes the page for more than half a second (${String(size.width)}px)`, async ({ page, browserName }) => {
+    test.skip(browserName !== "chromium", "Measured in Chromium only.");
+    await page.setViewportSize(size);
+    // Every gap between screen updates is recorded from the first moment of the page. Starting the
+    // 3D once froze the page for over a second, long enough that a tap on Menu went unanswered.
+    // Judged on software rendering too: a frozen page is a real failure there, not a slow frame.
+    await page.addInitScript({
+      content: `{
+        let last = performance.now();
+        let longest = 0;
+        const tick = (now) => {
+          longest = Math.max(longest, now - last);
+          last = now;
+          window.__anatomyLongestGap = longest;
+          requestAnimationFrame(tick);
+        };
         requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-    }`,
+      }`,
+    });
+    await page.goto("/");
+    await scrollToSection(page);
+    await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+    await page.waitForTimeout(2500);
+    const longest = await page.evaluate(() => {
+      const value: unknown = Reflect.get(window, "__anatomyLongestGap");
+      return typeof value === "number" ? value : Number.NaN;
+    });
+    test.info().annotations.push({ type: "longest pause", description: `${longest.toFixed(0)} ms` });
+    expect(longest).toBeLessThanOrEqual(500);
   });
+}
+
+test("leaving the home page after the 3D started releases every graphics context", async ({ page }) => {
+  await page.addInitScript({ content: TRACK_WEBGL });
   await page.goto("/");
   await scrollToSection(page);
   await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
-  await page.waitForTimeout(2500);
-  const longest = await page.evaluate(() => {
-    const value: unknown = Reflect.get(window, "__anatomyLongestGap");
-    return typeof value === "number" ? value : Number.NaN;
-  });
-  test.info().annotations.push({ type: "longest pause", description: `${longest.toFixed(0)} ms` });
-  expect(longest).toBeLessThanOrEqual(500);
+  expect((await webglContexts(page)).open).toBeGreaterThan(0);
+  await page.locator("footer").getByRole("link", { name: "Services" }).click();
+  await expect(page).toHaveURL(/\/services$/);
+  await expect.poll(async () => (await webglContexts(page)).open).toBe(0);
+});
+
+test("Show stills and Show in 3D keep keyboard focus and never claim 3D without a canvas", async ({ page }) => {
+  await page.goto("/");
+  await scrollToSection(page);
+  const stage = page.locator("[data-anatomy]");
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await watchForEmptyLive(page);
+  await stage.getByRole("button", { name: "Show stills" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(stage).toHaveAttribute("data-anatomy", "stills");
+  await expect(stage.getByRole("button", { name: "Show in 3D" })).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await expect(stage.getByRole("button", { name: "Show stills" })).toBeFocused();
+  await expect(stage.locator("canvas")).toHaveCount(1);
+  expect(await sawEmptyLive(page)).toBe(false);
 });
 
 test("Show stills swaps the 3D for still pictures, and Show in 3D brings it back", async ({ page }) => {
@@ -258,6 +402,12 @@ test("without WebGL the stage shows stills and never tries 3D", async ({ page })
 });
 
 test("if the graphics context is lost, stills take over and Try 3D again restores it", async ({ page }) => {
+  const warnings: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "warning") {
+      warnings.push(message.text());
+    }
+  });
   await page.goto("/");
   await scrollToSection(page);
   const stage = page.locator("[data-anatomy]");
@@ -268,7 +418,13 @@ test("if the graphics context is lost, stills take over and Try 3D again restore
     }
   });
   await expect(stage).toHaveAttribute("data-anatomy", "stills");
-  await stage.getByRole("button", { name: "Try 3D again" }).click();
+  await watchForEmptyLive(page);
+  await stage.getByRole("button", { name: "Try 3D again" }).focus();
+  await page.keyboard.press("Enter");
   await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+  await expect(stage.getByRole("button", { name: "Show stills" })).toBeFocused();
   await expect(stage.locator("canvas")).toHaveCount(1);
+  expect(await sawEmptyLive(page)).toBe(false);
+  // Releasing an already-lost context must not make three.js warn.
+  expect(warnings.filter((text) => text.includes("WEBGL_lose_context"))).toEqual([]);
 });
