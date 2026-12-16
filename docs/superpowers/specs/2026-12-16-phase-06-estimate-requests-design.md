@@ -1,6 +1,6 @@
 # Phase 6 — Estimate requests: design
 
-**Status:** draft for Chris's approval, 16 December 2026 (builder check done; Chris answered its four open questions the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (Phase 6, §07, §08.1–08.3, §10, D07) and CLAUDE.md. Builds on the accepted Phases 1–5.
+**Status:** approved by Chris, 16 December 2026, including the package `@supabase/supabase-js` (builder check done; Chris answered its four open questions the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (Phase 6, §07, §08.1–08.3, §10, D07) and CLAUDE.md. Builds on the accepted Phases 1–5.
 
 ## 1. Intent
 
