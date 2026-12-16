@@ -39,11 +39,6 @@
 
 .material-granite {
   --surface-control: var(--color-pewter);
-  /* Monochrome light and shadow for the static architectural specimen, not body text. */
-  --surface-specimen-dark: var(--color-graphite);
-  --surface-specimen-shadow: var(--color-steel);
-  --surface-specimen-mid: var(--color-osborn-grey);
-  --surface-specimen-lit: var(--color-concrete);
   --on-surface: var(--color-chalk);
   /* Pewter measures 4.34:1 on the lightest granite patches, under the 4.5:1 small-text minimum,
      so small secondary text is chalk here; pewter stays for large type, rules and details. */

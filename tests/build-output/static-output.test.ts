@@ -75,17 +75,20 @@ describe("static build output", () => {
     expect(html).not.toContain("<canvas");
   });
 
-  it("prerenders the disclosed opening specimen without image transfers and links to the real Anatomy chapter", async () => {
+  it("prerenders the disclosed responsive completed-house still and links to the real Anatomy chapter", async () => {
     const html = await readClientFile("index.html");
     const opening = html.indexOf('id="opening"');
     const anatomy = html.indexOf('id="anatomy-of-a-build"');
     expect(opening).toBeGreaterThanOrEqual(0);
     expect(anatomy).toBeGreaterThan(opening);
     const hero = html.slice(opening, anatomy);
-    expect(hero).toContain('aria-label="Architectural illustration of the Anatomy house"');
+    expect(hero).toContain('alt="Illustration of the completed Anatomy house with lit windows and porch light"');
+    expect(hero).toContain('src="/anatomy/opening-720.webp"');
+    expect(hero).toContain('/anatomy/opening-720.webp 720w, /anatomy/opening-1440.webp 1440w');
     expect(hero).toContain("Architectural illustration, not an actual Osborn project.</figcaption></figure>");
     expect(hero).toContain('href="#anatomy-of-a-build"');
-    expect(hero).not.toMatch(/<(?:canvas|img)\b/);
+    expect(hero).not.toContain("<canvas");
+    expect(hero.match(/<img\b/g)).toHaveLength(1);
   });
 
   it("not-found page is a root 404.html", async () => {
@@ -229,7 +232,12 @@ describe("static build output", () => {
         }
       }
     }
-    expect(media, "initial fonts and images").toBeLessThanOrEqual(500 * KIB);
+    // The approved color opening still is the sole addition to the original 500 KiB budget.
+    // Count the largest responsive candidate, not just the fallback src used by the HTML parser.
+    const openingFallback = (await stat(join(CLIENT_DIR, "anatomy/opening-720.webp"))).size;
+    const openingLarge = (await stat(join(CLIENT_DIR, "anatomy/opening-1440.webp"))).size;
+    expect(media - openingFallback, "initial fonts and images excluding the approved opening").toBeLessThanOrEqual(500 * KIB);
+    expect(media - openingFallback + Math.max(openingFallback, openingLarge), "initial fonts and images including the opening, Chris-approved 560 KiB").toBeLessThanOrEqual(560 * KIB);
   });
 
   it("contains nothing from the local navigation review build", async () => {
@@ -287,7 +295,7 @@ describe("static build output", () => {
     expect([...initial], "initial home JavaScript").not.toContain(chunk);
   });
 
-  it("ships a still picture of every stage in two sizes, inserted by script only", async () => {
+  it("ships a still picture of every stage in two sizes, plus only the approved opening still in prerendered HTML", async () => {
     for (const beat of BEATS) {
       for (const width of [720, 1440]) {
         const file = join(CLIENT_DIR, "anatomy", `${beat.id}-${String(width)}.webp`);
@@ -295,8 +303,15 @@ describe("static build output", () => {
         expect((await stat(file)).size, file).toBeLessThanOrEqual(120 * KIB);
       }
     }
+    for (const width of [720, 1440]) {
+      const file = join(CLIENT_DIR, "anatomy", `opening-${String(width)}.webp`);
+      expect(await exists(file), file).toBe(true);
+      expect((await stat(file)).size, file).toBeLessThanOrEqual(68 * KIB);
+    }
     for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
-      expect(await readClientFile(file), file).not.toContain("/anatomy/");
+      const html = await readClientFile(file);
+      const anatomyFiles = [...new Set(html.match(/\/anatomy\/[\w-]+\.webp/g) ?? [])].sort();
+      expect(anatomyFiles, file).toEqual(file === "index.html" ? ["/anatomy/opening-1440.webp", "/anatomy/opening-720.webp"] : []);
     }
   });
 

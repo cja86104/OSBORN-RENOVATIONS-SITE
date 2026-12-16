@@ -4,7 +4,8 @@ import { stageIndex } from "./progress.ts";
 /**
  * Still pictures of the 3D house, one per beat, rendered from the real scene by
  * `npm run stills` (scripts/render-anatomy-stills.ts) into public/anatomy/. They are shown when
- * 3D is unavailable or declined, and are added to the page by script only, never prerendered.
+ * 3D is unavailable or declined, and stage stills are added to the page by script only. The
+ * separately exported house-only opening still is the sole prerendered Anatomy image.
  */
 
 export interface Still {

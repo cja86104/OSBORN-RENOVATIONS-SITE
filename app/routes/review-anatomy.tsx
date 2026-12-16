@@ -23,6 +23,7 @@ export default function ReviewAnatomy() {
   const [ready, setReady] = useState(false);
   const index = Math.min(BEATS.length - 1, Math.max(0, Math.round(Number(params.get("stage") ?? BEATS.length - 1)) || 0));
   const beat = BEATS[index] ?? BEATS[BEATS.length - 1];
+  const opening = params.get("view") === "opening";
 
   useEffect(() => {
     const host = hostRef.current;
@@ -31,6 +32,20 @@ export default function ReviewAnatomy() {
     }
     let cancelled = false;
     let engine: AnatomyEngine | null = null;
+    let disposeOpening: (() => void) | undefined;
+    if (opening) {
+      void import("../anatomy/review-opening.ts").then(({ renderOpening }) => {
+        if (cancelled) return;
+        disposeOpening = renderOpening(host);
+        setReady(true);
+      }).catch((error: unknown) => {
+        console.error(error);
+      });
+      return () => {
+        cancelled = true;
+        disposeOpening?.();
+      };
+    }
     loadAnatomyEngine()
       .then(({ startAnatomy }) => {
         if (cancelled) {
@@ -54,11 +69,11 @@ export default function ReviewAnatomy() {
       cancelled = true;
       engine?.dispose();
     };
-  }, [beat]);
+  }, [beat, opening]);
 
   return (
     <main className={`material-granite ${styles.page}`}>
-      <p className={styles.title}>{beat?.title}</p>
+      <p className={styles.title}>{opening ? "Completed house — opening still" : beat?.title}</p>
       <div ref={hostRef} className={styles.host} data-ready={ready ? "true" : "false"} />
     </main>
   );

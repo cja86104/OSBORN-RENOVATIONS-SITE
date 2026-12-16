@@ -10,13 +10,16 @@ for (const width of [320, 390, 768, 896, 1280]) {
     const opening = page.locator("#opening");
     const heading = opening.getByRole("heading", { level: 1, name: COMPANY.headline });
     const call = opening.getByRole("link", { name: `Call or text ${COMPANY.phone.display}` });
-    const illustration = opening.getByRole("img", { name: "Architectural illustration of the Anatomy house" });
+    const illustration = opening.getByRole("img", { name: "Illustration of the completed Anatomy house with lit windows and porch light" });
     const explore = opening.getByRole("link", { name: "Explore the build" });
     await expect(heading).toBeVisible();
     await expect(opening.getByText(HOME.intro, { exact: true })).toBeVisible();
     await expect(illustration).toBeVisible();
     await expect(opening.locator("figcaption")).toHaveText("Architectural illustration, not an actual Osborn project.");
-    await expect(opening.locator("canvas, img")).toHaveCount(0);
+    await expect(opening.locator("canvas")).toHaveCount(0);
+    await expect(opening.locator("img")).toHaveCount(1);
+    await expect(illustration).toHaveAttribute("srcset", "/anatomy/opening-720.webp 720w, /anatomy/opening-1440.webp 1440w");
+    await expect.poll(() => illustration.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
     await expect(call).toHaveAttribute("href", `tel:${COMPANY.phone.tel}`);
     await expect(explore).toHaveAttribute("href", "#anatomy-of-a-build");
     for (const link of [call, explore]) {
@@ -51,7 +54,7 @@ test("the opening is readable and navigable without scripts and with reduced mot
   try {
     const page = await context.newPage();
     await page.goto("/");
-    await expect(page.locator("#opening").getByRole("img", { name: "Architectural illustration of the Anatomy house" })).toBeVisible();
+    await expect(page.locator("#opening").getByRole("img", { name: "Illustration of the completed Anatomy house with lit windows and porch light" })).toBeVisible();
     await page.locator('#opening a[href="#anatomy-of-a-build"]').click();
     await expect(page).toHaveURL("/#anatomy-of-a-build");
     await expect(page.locator("#anatomy-of-a-build").getByRole("heading", { name: ANATOMY.heading })).toBeInViewport();

@@ -2,7 +2,6 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import { ANATOMY } from "../../app/content/anatomy.ts";
-import { absoluteOpenings } from "../../app/anatomy/house/dimensions.ts";
 import { ABOUT } from "../../app/content/about.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
@@ -27,22 +26,24 @@ function renderAt(path: string): string {
 }
 
 describe("home route", () => {
-  it("introduces the actual model with a labelled static architectural specimen and direct wayfinding", () => {
+  it("introduces the actual completed model with a disclosed responsive color still and direct wayfinding", () => {
     const html = renderAt("/");
     const opening = html.indexOf('id="opening"');
     const anatomy = html.indexOf('id="anatomy-of-a-build"');
     expect(opening).toBeGreaterThanOrEqual(0);
     expect(anatomy).toBeGreaterThan(opening);
     const hero = html.slice(opening, anatomy);
-    expect(hero).toContain('aria-label="Architectural illustration of the Anatomy house"');
+    expect(hero).toContain('alt="Illustration of the completed Anatomy house with lit windows and porch light"');
+    expect(hero).toContain('src="/anatomy/opening-720.webp"');
+    expect(hero).toContain('/anatomy/opening-720.webp 720w, /anatomy/opening-1440.webp 1440w');
+    expect(hero).toContain('width="720" height="600"');
     expect(hero).toContain("Architectural illustration, not an actual Osborn project.</figcaption></figure>");
     expect(hero).toContain('href="#anatomy-of-a-build"');
     expect(hero).toContain(`href="tel:${COMPANY.phone.tel}"`);
     expect(hero).toContain(escapeHtml(COMPANY.headline));
     expect(hero).toContain(escapeHtml(HOME.intro));
-    expect(hero.match(/data-specimen-opening=/g)).toHaveLength(absoluteOpenings().filter((opening) => opening.wall.name === "front" || opening.wall.name === "right").length);
     expect(hero).not.toContain("<canvas");
-    expect(hero).not.toContain("<img");
+    expect(hero.match(/<img\b/g)).toHaveLength(1);
   });
 
   it("renders John's headline as the page heading and a Call or text button", () => {

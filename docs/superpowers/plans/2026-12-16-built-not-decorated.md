@@ -29,11 +29,18 @@ Approved: 16 December 2026. See [approved design](../specs/2026-12-16-built-not-
 - [x] Read back files, run strict local gates and browser regression, review desktop/mobile captures and record [Section 3 handoff](../../BUILT-NOT-DECORATED-SECTION-03.md).
 - [x] Chris approved Section 3 and authorized proceeding to Section 4 on 16 December 2026 (physical iPhone/Vercel refinement results not reported).
 
-## Section 4 - Opening and cross-route composition (acceptance requested)
+## Section 4 - Opening and cross-route composition (accepted)
 
 - [x] Read the canonical blueprint, approved refinement, current homepage, content/assets, model geometry, materials and affected public routes/tests.
 - [x] Write RED tests for verified prerendered opening, specimen, disclosure and real Anatomy anchor; no new image transfers.
 - [x] Implement responsive two-part granite opening from actual house dimensions; preserve headline/intro/phone action, accepted Anatomy and all later chapters. Bring Services/About contact closings into the same graphite material.
 - [x] Add responsive, keyboard and no-script browser tests and static build gate. Record specimen provenance.
 - [x] Read back, run all local verification, inspect actual desktop/mobile output and run browser regression; record [Section 4 handoff](../../BUILT-NOT-DECORATED-SECTION-04.md) and unresolved acceptance checks.
-- [ ] Chris accepts Section 4; stop here.
+- [x] Chris accepted Section 4 on 16 December 2026, closing the visual refinement. Physical iPhone Safari, Vercel refinement preview, formal accessibility review and released photography remain outstanding. Stop here; no authorization to deploy or begin another phase.
+
+## Narrow opening color amendment (authorized 16 December 2026)
+
+- [x] Confirm actual completed still, scene, assets and budget. Chris explicitly requested the isolated completed house with lights in color and approved a 560 KiB homepage media budget.
+- [x] Export house-only dusk stills via the existing model in local review; retain live scene, original stage stills, layout and disclosure. Use one prerendered responsive image and preserve original 500 KiB base media and JavaScript/3D limits.
+- [x] Run lint, typecheck, unit and build-output tests; inspect actual desktop and emulated iPhone captures.
+- [x] Focused browser regression passed (90 passed, 4 existing skips, zero failures), [handoff](../../BUILT-NOT-DECORATED-OPENING-COLOR.md) recorded. Stop for Chris.
