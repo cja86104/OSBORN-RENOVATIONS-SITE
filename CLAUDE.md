@@ -11,7 +11,7 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 ## Current phase
 
-Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) is not yet authorized. Do not start a phase without Chris's go-ahead.
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was authorized by Chris on 15 December 2026 and is implemented; acceptance is requested: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) is not yet authorized. Do not start a phase without Chris's go-ahead.
 
 ## Hard rules (non-negotiable)
 
@@ -69,7 +69,9 @@ Commands (full table in README.md):
 - `npm run build:review`: local-only build in `build-review/` that adds `/review/navigation`, where every nav item has a destination; view it with `node tests/e2e/serve.ts build-review/client 4174` (add `0.0.0.0` to open it from a phone on the same Wi-Fi). Never deploy it (it is gitignored, and a build-output test proves production contains none of it)
 
 Project layout:
-- `app/site-routes.ts`: the only list of prerendered paths. Add a path only when its approved route and content exist.
+- `app/site-routes.ts`: the only list of prerendered paths (home, every entry in `CONTENT_PAGES`, 404). Add a path only when its approved route and content exist.
+- `app/content/`: `company.ts` (every Osborn fact; sources in docs/CONTENT-SOURCES.md), `pages.ts` (`CONTENT_PAGES`: published content pages, which drive routes, prerendering and navigation), page copy (`home.ts`, `services.ts`, `about.ts`, `privacy.ts`, `accessibility.ts`, `text-page.ts`) and `structured-data.ts` (home-page JSON-LD from verified facts only). To publish a page: add its copy and route file, then its `CONTENT_PAGES` entry.
+- `app/components/content/`: ContactBlock, ProcessSteps, TextPage (Privacy and Accessibility)
 - `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages. `root.tsx` wraps every page in the site shell (skip link, header, one `main`, footer) unless the route exports `handle = { siteShell: false }` (only the review page)
 - `app/styles/`: `tokens.css` (the only file with hex colours), `materials.css`, `typography.css`, `motion.css`, `responsive.css`, `global.css`; textures and their measured `manifest.json` in `app/styles/textures/`
 - `app/components/ui/` (Surface, DisplayHeading, Kicker, ButtonLink) and `app/components/navigation/` (nav registry, header, phone menu, footer)
@@ -109,6 +111,16 @@ Rules for every page and component:
 - Breakpoints that depend on text width are in em (the header switches at 64em), so they follow the visitor's default font size. `MobileMenu`'s `DESKTOP_QUERY` must match the header's breakpoint.
 - The home page is about 8 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
 - A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
+- Phones show a compact "Call" link beside Menu (the "Call or text" nav item); the footer shows the phone, "Carlisle, PA" and the line `PA Home Improvement Contractor Registration PA080439 · Insured` on every page.
+
+## Public content rules (Phase 3)
+
+- Never write "licensed"/"licenced", "fully insured", "BBB", "accredited", ratings, stars, reviews or prices (a build-output test scans every page). Say "registered and insured". The BBB is mentioned only once Chris supplies the public profile link.
+- The email (`john@johnosbornrenovations.com`) appears only when `COMPANY.email.verified` is true; Chris sets it after confirming the mailbox sends and receives.
+- John's mailing address is private and never stored in this repository. Location on the site is "Carlisle, PA" only; the JSON-LD has no street address or postal code.
+- Downtown Harrisburg is not served (John); it is not stated on pages and belongs to the Phase 6 estimate form.
+- The Privacy page must stay true: if the site ever adds a form, analytics, cookies or an outside script, update `app/content/privacy.ts` first (the build-output test fails on cookies or outside scripts).
+- No project photos until Phase 5; John's photo only after an asset-register entry.
 
 ## Related, separate product
 

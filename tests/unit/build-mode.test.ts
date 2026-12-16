@@ -18,6 +18,7 @@ describe("build mode", () => {
   it("the production build has no review page and builds into build/", async () => {
     const { routePaths, config } = await loadBuildSetup(undefined);
     expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual([]);
+    expect(config.prerender).toEqual(["/", "/services", "/about", "/privacy", "/accessibility", "/404"]);
     expect(config.prerender).toEqual([...PRERENDERED_PATHS]);
     expect(config.buildDirectory).toBe("build");
   });
@@ -25,7 +26,15 @@ describe("build mode", () => {
   it("the review build adds the navigation review page and builds into build-review/", async () => {
     const { routePaths, config } = await loadBuildSetup("1");
     expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation"]);
-    expect(config.prerender).toEqual([...PRERENDERED_PATHS, "/review/navigation"]);
+    expect(config.prerender).toEqual([
+      "/",
+      "/services",
+      "/about",
+      "/privacy",
+      "/accessibility",
+      "/404",
+      "/review/navigation",
+    ]);
     expect(config.buildDirectory).toBe("build-review");
   });
 

@@ -1,0 +1,47 @@
+.band {
+  padding-block: var(--space-9) var(--space-8);
+}
+
+.bandContent {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.body {
+  flex: 1 0 auto;
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-7);
+  max-width: calc(66ch + 2 * var(--gutter));
+}
+
+.section {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.section p {
+  margin: 0;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.05;
+}
+
+.link {
+  color: var(--on-surface);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.updated {
+  margin: 0;
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+}

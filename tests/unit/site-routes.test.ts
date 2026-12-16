@@ -4,6 +4,7 @@ import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 describe("PRERENDERED_PATHS", () => {
   it("lists home, every content page and the not-found page", () => {
+    expect(PRERENDERED_PATHS).toEqual(["/", "/services", "/about", "/privacy", "/accessibility", "/404"]);
     expect(PRERENDERED_PATHS).toEqual(["/", ...CONTENT_PAGES.map((page) => page.path), "/404"]);
   });
 

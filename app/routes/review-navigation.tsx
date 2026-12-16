@@ -36,6 +36,7 @@ function reviewItems(definitions: readonly NavItemDefinition[]): NavItem[] {
     label,
     href: `#${anchorFor(label)}`,
     external: destination.kind !== "page",
+    kind: destination.kind,
     emphasis,
   }));
 }

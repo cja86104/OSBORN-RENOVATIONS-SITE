@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 import { SERVICES } from "../../app/content/services.ts";
+import { businessJsonLd } from "../../app/content/structured-data.ts";
 import Home, { meta as homeMeta } from "../../app/routes/home.tsx";
 import NotFound, { meta as notFoundMeta } from "../../app/routes/not-found.tsx";
 
@@ -55,7 +56,12 @@ describe("home route", () => {
   });
 
   it("titles the page with the company name and keeps it out of search until the real domain is live", () => {
-    expect(homeMeta()).toEqual([{ title: "Osborn Renovations" }, { name: "robots", content: "noindex, nofollow" }]);
+    expect(homeMeta()).toEqual([
+      { title: "Osborn Renovations" },
+      { name: "description", content: HOME.description },
+      { name: "robots", content: "noindex, nofollow" },
+      { "script:ld+json": businessJsonLd(COMPANY) },
+    ]);
   });
 });
 

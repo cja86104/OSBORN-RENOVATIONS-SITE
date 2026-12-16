@@ -30,6 +30,11 @@ export interface CompanyFacts {
   readonly estimateTurnaround: string;
 }
 
+/** Lower-cases the first letter, so a fact written as a label reads inside a sentence. */
+function inSentence(text: string): string {
+  return `${text.charAt(0).toLowerCase()}${text.slice(1)}`;
+}
+
 export const COMPANY: CompanyFacts = {
   name: "Osborn Renovations",
   legalName: "Osborn Renovations LLC",
@@ -50,3 +55,6 @@ export const COMPANY: CompanyFacts = {
   responsePromise: "We'll get back to you within 2 days.",
   estimateTurnaround: "3–5 days",
 };
+
+/** The service area as it reads mid-sentence: "within 30 miles of Carlisle". */
+export const SERVICE_AREA_IN_SENTENCE = inSentence(COMPANY.serviceArea);

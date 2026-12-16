@@ -15,7 +15,7 @@ Turn the site from a styled shell into something Chris can show people: who Osbo
 - A real contact path on every page: phone (call or text) now, email once the mailbox works.
 - The PA registration number on every page (Pennsylvania requires it in advertising).
 - Every published fact traceable to its source and date; nothing unconfirmed shows.
-- All drafted wording approved by John before release.
+- ~~All drafted wording approved by John before release.~~ *(Superseded by the amendment at the top: no approval gate; Chris approves the wording.)*
 
 **Non-goals (later phases)**
 - 3D Anatomy of a Build (4); project photos, individual service pages, Our Work (5); estimate form and its privacy terms (6); client portal (7); domain, search indexing, analytics, Google Business Profile (8).
@@ -89,6 +89,8 @@ Raw answers stay out of the repository (they include a private mailing address).
 
 ### 5.2 Copy and approval
 
+> Superseded in part by the amendment at the top: the review file for John and the approval gate below were removed (15 December 2026). Pages publish when their route and copy exist; Chris approves the wording at each task.
+
 - All page wording beyond John's own words is drafted by Claude from the confirmed facts only, in plain, confident language, no superlatives or claims beyond §3.
 - Before release, the complete wording of every page goes to John in an HTML review file (same style as the questionnaire), each block with an Approve / Change box; John's approval and date are recorded in `docs/CONTENT-SOURCES.md`. Pages ship only with approved wording.
 - **Approval gate (builder's call):** each page's copy in `app/content/` carries `approval: { status: "draft" } | { status: "approved", approvedOn: "YYYY-MM-DD", by: "John Osborn" }`. Drafts are real proposed wording, never placeholders. A page is added to `PRERENDERED_PATHS` (and so to the production build and navigation) only when its copy is approved; until then it appears only in the local review build, which is how Chris and John see the pages before approval. A test fails if a published page has draft copy. Changes John asks for are made and go back to him for another round; only the wording he finally approves is marked approved. Chris may commit at any time: a draft can never reach the live site.
@@ -101,10 +103,10 @@ Raw answers stay out of the repository (they include a private mailing address).
 - Tests:
   - Every prerendered page shows the registration line and the phone number.
   - The word "licensed"/"licenced", "BBB", "accredited", "fully insured", star/rating text and any review markup appear nowhere in the build output.
-  - The email appears nowhere while `emailVerified` is false.
+  - The email is never displayed while `emailVerified` is false (no page shows it and the JSON-LD omits it). It is John's confirmed public web address, not private, so it may appear in the site's source code and browser JavaScript; it is hidden only until the mailbox is confirmed to work (amended 15 December 2026 after the code review).
   - `PRERENDERED_PATHS` contains exactly the published routes; nav shows only items whose pages exist.
   - Each page has a unique title and description.
-  - No page in `PRERENDERED_PATHS` has draft copy; approved copy records its date and approver.
+  - ~~No page in `PRERENDERED_PATHS` has draft copy; approved copy records its date and approver.~~ *(Superseded by the amendment at the top: no approval gate; Chris approves the wording.)*
 
 ### 5.4 Structured data and metadata
 
@@ -122,7 +124,7 @@ Phase 2 system unchanged: materials, Antonio headlines, square buttons, asymmetr
 
 ## 6. Acceptance (blueprint Phase 3)
 
-- All published facts have an approved source (CONTENT-SOURCES.md); John's approval of the final wording recorded.
+- All published facts have an approved source (CONTENT-SOURCES.md); wording approved by Chris under John's standing approval (amendment).
 - Direct loads of every page work; real links only; useful headings; one h1 per page.
 - Phone verified (`tel:` link dials on the physical iPhone).
 - Useful without 3D or photos.
@@ -136,5 +138,5 @@ Phase 2 system unchanged: materials, Antonio headlines, square buttons, asymmetr
 ## 8. Left to the builder
 
 - Exact layout of each section within the approved design system.
-- Drafting page copy from §3 for John's approval.
+- Drafting page copy from §3 for Chris's approval (amendment).
 - File names inside `app/content/`, component split, test file layout.

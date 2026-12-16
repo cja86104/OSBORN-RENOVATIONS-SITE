@@ -1,10 +1,11 @@
-import { COMPANY } from "./company.ts";
+import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "./company.ts";
 
 /**
  * Home page wording, written from John's confirmed facts only (docs/CONTENT-SOURCES.md).
  * The headline and promise are John's own words and live in company.ts.
  */
 export interface HomeCopy {
+  readonly description: string;
   readonly intro: string;
   readonly services: { readonly heading: string; readonly intro: string };
   readonly process: {
@@ -15,7 +16,8 @@ export interface HomeCopy {
 }
 
 export const HOME: HomeCopy = {
-  intro: `${COMPANY.name} has served homes and businesses within 30 miles of Carlisle since ${String(COMPANY.since)}: kitchens, bathrooms, basements, additions, roofing and more, done by our crew and the subcontractors we work with.`,
+  description: `${COMPANY.name}: kitchen, bathroom and basement remodels, additions and repairs for homes and businesses in ${COMPANY.locality}, ${COMPANY.region}, since ${String(COMPANY.since)}.`,
+  intro: `${COMPANY.name} has served homes and businesses ${SERVICE_AREA_IN_SENTENCE} since ${String(COMPANY.since)}: kitchens, bathrooms, basements, additions, roofing and more, done by our crew and the subcontractors we work with.`,
   services: {
     heading: "What we do",
     intro:
@@ -42,7 +44,7 @@ export const HOME: HomeCopy = {
       },
       {
         title: "The finish",
-        text: `A final walkthrough, a punch list and your sign-off close the job. ${COMPANY.warranty} If something isn't right after the job, we make it right.`,
+        text: `A final walkthrough, a punch list and your sign-off close the job. ${COMPANY.warranty}`,
       },
     ],
   },

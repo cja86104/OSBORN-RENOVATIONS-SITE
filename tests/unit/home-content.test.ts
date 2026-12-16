@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPANY } from "../../app/content/company.ts";
+import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 import { SERVICES } from "../../app/content/services.ts";
 
@@ -58,8 +58,20 @@ describe("home wording", () => {
     }
   });
 
-  it("mentions the year, area and kind of clients John confirmed", () => {
+  it("mentions the year and the service area John confirmed", () => {
     expect(HOME.intro).toContain(String(COMPANY.since));
-    expect(HOME.intro).toContain("Carlisle");
+    expect(HOME.intro).toContain(SERVICE_AREA_IN_SENTENCE);
+    expect(SERVICE_AREA_IN_SENTENCE).toBe("within 30 miles of Carlisle");
+  });
+
+  it("ends the finish step on John's approved warranty wording, adding no promise of its own", () => {
+    const finish = HOME.process.steps.at(-1)?.text ?? "";
+    expect(finish.endsWith(COMPANY.warranty)).toBe(true);
+  });
+
+  it("describes the business for search results from confirmed facts", () => {
+    expect(HOME.description).toContain(COMPANY.name);
+    expect(HOME.description).toContain(String(COMPANY.since));
+    expect(HOME.description).toContain(`${COMPANY.locality}, ${COMPANY.region}`);
   });
 });

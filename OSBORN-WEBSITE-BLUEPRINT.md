@@ -521,7 +521,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 0 · Master blueprint | Accepted by Chris (2026-12-11) | This document; no app implementation |
 | 1 · Foundation | Accepted by Chris (2026-12-11) — all gates passed incl. Vercel (osborn-site-sigma.vercel.app) and physical iPhone Safari | Exact toolchain resolved (Node 24.24.0, npm 11.21.3, React 19.3.1, React Router 8.5.4, Vite 8.4.2, TypeScript 6.0.3); lint, typecheck, unit, build-output and Playwright (Chris, Windows) pass. See docs/PHASE-01-FOUNDATION.md. |
 | 2 · Design system | Accepted by Chris (2026-12-14); visual and physical-iPhone results not recorded | Osborn Grey tokens and materials, self-hosted fonts, logo recolours, site shell, phone menu (review build); fresh code review: 12 findings, all fixed; unit 72/72, build-output 9/9, Playwright 73 passed / 9 skipped (Chris, Windows, 2026-12-14). See docs/PHASE-02-DESIGN-SYSTEM.md. |
-| 3 · Public content | Planned | None |
+| 3 · Public content | Implemented; acceptance requested (2026-12-15) | John Osborn's confirmed facts (`app/content/company.ts`, docs/CONTENT-SOURCES.md); editorial home, Services, About, Privacy, Accessibility; phone Call link; home JSON-LD; every page noindex until Phase 8. See docs/PHASE-03-PUBLIC-CONTENT.md. |
 | 4 · Anatomy of a Build | Planned | None |
 | 5 · Portfolio | Planned | None |
 | 6 · Website intake | Planned | None |
@@ -541,6 +541,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-13 | v1.0.4 No intro | Chris cancelled the proposed eagle introduction: no intro or loading preview before the site; the no-waiting rule stands. |
 | 2026-12-14 | v1.0.5 Phase 2 palette | §06.1 palette replaced by the Osborn Grey palette Chris approved on 11 December 2026 (adds granite and pewter; new values). Phase 2 implemented; acceptance pending. |
 | 2026-12-14 | v1.0.6 Phase 2 accepted | Chris accepted Phase 2 (design system, layout and navigation). Phase 3 awaits his go-ahead. |
+| 2026-12-15 | v1.0.7 Phase 3 content decisions | Chris authorized Phase 3 with John Osborn's answers (D04 resolved for Phase 3). Every page stays noindex until the real domain is live in Phase 8 (replaces opening home in Phase 3). No analytics. One Services page now; individual service pages in Phase 5 with John's photos. John gave standing approval to Chris's wording, so there is no separate approval gate. Phone Call link in the header on phones. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 

@@ -6,13 +6,17 @@
 
 .bar {
   display: flex;
+  /* Only when nothing else fits (narrowest phones with a large default font) do Call and Menu drop to a second row. */
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-6);
+  gap: var(--space-3) var(--space-6);
   min-height: 4.5rem;
   padding-block: var(--space-3);
 }
 
 .brand {
+  /* Never squeezed: the real wordmark keeps its proportions; the buttons make room instead. */
+  flex: none;
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
@@ -20,6 +24,7 @@
 
 .wordmark {
   width: auto;
+  max-width: none;
   height: 2rem;
 }
 
@@ -64,6 +69,22 @@
   text-decoration: none;
   text-transform: uppercase;
   cursor: pointer;
+}
+
+/* Narrow phones (under 360px at the default font): tighter spacing so the wordmark, Call and Menu fit. */
+@media (max-width: 22.4375em) {
+  .bar {
+    column-gap: var(--space-3);
+  }
+
+  .actions {
+    gap: var(--space-2);
+  }
+
+  .call,
+  .menuButton {
+    padding: 0 var(--space-3);
+  }
 }
 
 /* In em, so the switch moves with the visitor's default font size (64em = 1024px at 16px). */

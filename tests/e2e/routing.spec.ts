@@ -98,16 +98,33 @@ for (const path of ["/", "/does-not-exist"]) {
   });
 }
 
-test("phones get a Call link and a Menu in the header bar", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const call = page.locator("header").getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" });
-  await expect(call).toBeVisible();
-  await expect(call).toHaveAttribute("href", "tel:+17177015458");
-  await expect(page.locator("header").getByRole("button", { name: "Menu" })).toBeVisible();
-});
+for (const width of [320, 390]) {
+  test(`phones get a Call link and a Menu in the header bar at ${String(width)}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const call = page.locator("header").getByRole("link", { name: "Call Osborn Renovations at 717-701-5458" });
+    await expect(call).toBeVisible();
+    await expect(call).toHaveAttribute("href", "tel:+17177015458");
+    await expect(page.locator("header").getByRole("button", { name: "Menu" })).toBeVisible();
+  });
 
-test("the Services page loads directly and from the menu", async ({ page }) => {
+  test(`the header wordmark keeps its proportions at ${String(width)}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const wordmark = page.locator("header").getByRole("img", { name: "Osborn Renovations" });
+    await expect(wordmark).toBeVisible();
+    const ratios = await wordmark.evaluate((element) => {
+      if (!(element instanceof HTMLImageElement)) {
+        throw new Error("The header wordmark is not an image.");
+      }
+      const box = element.getBoundingClientRect();
+      return { rendered: box.width / box.height, natural: element.naturalWidth / element.naturalHeight };
+    });
+    expect(Math.abs(ratios.rendered - ratios.natural)).toBeLessThan(0.02);
+  });
+}
+
+test("the Services page loads directly and from the footer", async ({ page }) => {
   const response = await page.goto("/services");
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1, name: "Services" })).toBeVisible();
@@ -142,3 +159,47 @@ test("the home page offers a Call or text button and John's promise", async ({ p
   );
   await expect(page.getByRole("main")).toContainText("If it's not right, we make it right.");
 });
+
+test("the About page loads directly and from the footer", async ({ page }) => {
+  const response = await page.goto("/about");
+  expect(response?.status()).toBe(200);
+  await expect(page.getByRole("heading", { level: 1, name: "About" })).toBeVisible();
+  await expect(page.getByText("John Osborn, Owner").first()).toBeVisible();
+  await expect(page).toHaveTitle("About | Osborn Renovations");
+  await page.goto("/");
+  await page.locator("footer").getByRole("link", { name: "About" }).click();
+  await expect(page).toHaveURL(/\/about$/);
+});
+
+for (const width of [320, 390, 768, 1280]) {
+  test(`no sideways scrolling at ${String(width)}px on /about`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/about");
+    await expectNoHorizontalOverflow(page);
+  });
+}
+
+const LEGAL_PAGES: readonly { path: string; title: string }[] = [
+  { path: "/privacy", title: "Privacy" },
+  { path: "/accessibility", title: "Accessibility" },
+];
+
+for (const { path, title } of LEGAL_PAGES) {
+  test(`the ${title} page loads directly and from the footer`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.getByRole("heading", { level: 1, name: title })).toBeVisible();
+    await expect(page).toHaveTitle(`${title} | Osborn Renovations`);
+    await page.goto("/");
+    await page.locator("footer").getByRole("link", { name: title }).click();
+    await expect(page).toHaveURL(new RegExp(`${path}$`));
+  });
+
+  for (const width of [320, 1280]) {
+    test(`no sideways scrolling at ${String(width)}px on ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto(path);
+      await expectNoHorizontalOverflow(page);
+    });
+  }
+}

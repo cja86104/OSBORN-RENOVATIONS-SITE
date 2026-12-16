@@ -8,10 +8,12 @@ Independent public website by Allen Code Co., designed around The Anatomy of a B
 - [Repository instructions](CLAUDE.md): operating rules for all contributors.
 - [Foundation decisions and blockers](docs/PHASE-01-FOUNDATION.md): approved selection and actual toolchain evidence.
 - [Design system, layout and navigation](docs/PHASE-02-DESIGN-SYSTEM.md): Phase 2 decisions, files and evidence.
+- [Public content and editorial home](docs/PHASE-03-PUBLIC-CONTENT.md): Phase 3 decisions, files and evidence.
+- [Content sources](docs/CONTENT-SOURCES.md): the source of every Osborn fact on the site.
 - [Asset register](docs/ASSET-REGISTER.md): reference and publication permissions.
 - [Security review checklist](docs/SECURITY-REVIEW-CHECKLIST.md): required verification.
 
-Phases 0, 1 and 2 are accepted (Phase 2, the Osborn Grey design system, layout and navigation, on 14 December 2026). Phase 3 awaits Chris's go-ahead. The site has a home page (granite opening with the provisional headline) and a real 404 page, both kept out of search engines until Phase 3, inside the site shell (skip link, header, footer). Navigation items appear only once their pages exist, so the live header currently shows the wordmark only. There are no server routes, environment variables or business content yet.
+Phases 0, 1 and 2 are accepted (Phase 2, the Osborn Grey design system, layout and navigation, on 14 December 2026). Phase 3 (verified public content and editorial home) is implemented and awaiting Chris's acceptance. The site has a home page (John's headline, promise, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. There are no forms, analytics, cookies, server routes or environment variables.
 
 ## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2)
 
@@ -60,6 +62,8 @@ npm ci
 | Path | Contents |
 | --- | --- |
 | `app/root.tsx`, `app/routes.ts`, `app/routes/` | Site shell and pages; `app/site-routes.ts` lists the prerendered paths |
+| `app/content/` | Company facts (`company.ts`), the published content pages (`pages.ts`), page copy and the home-page structured data |
+| `app/components/content/` | ContactBlock, ProcessSteps, TextPage |
 | `app/styles/` | Tokens (the only hex colours), materials, typography, motion, responsive rules, global base; `textures/` with their measured manifest |
 | `app/components/ui/` | Surface, DisplayHeading, Kicker, ButtonLink |
 | `app/components/navigation/` | Nav registry, header, phone menu, footer |
@@ -81,16 +85,16 @@ Phase 1 has no environment variables. App code may not read `import.meta.env` or
 
 ## Build baseline
 
-Measured 14 December 2026 (Phase 2, after the code-review fixes) from the production build on Node 24.24.0 / npm 11.21.3 (Linux). JavaScript is what `index.html` loads, gzip level 9. The build-output test enforces both budgets on every build.
+Measured 15 December 2026 (Phase 3, clean install, after the code-review fixes) from the production build on Node 24.24.0 / npm 11.21.3 (Linux). JavaScript is what `index.html` loads, gzip level 9. The build-output test enforces both budgets on every build.
 
 | What | Size | Budget |
 | --- | --- | --- |
-| Home page JavaScript (9 files) | 114.80 KiB gzip | ≤ 200 KiB |
-| Main stylesheet | 12.52 KiB raw, 4.57 KiB gzip | — |
+| Home page JavaScript (13 files) | 119.49 KiB gzip | ≤ 200 KiB |
+| Main stylesheet | 13.44 KiB raw, 4.73 KiB gzip | — |
 | Fonts and images a first visit can download (all woff2 files, desktop textures, header wordmark, favicon) | 491.76 KiB | ≤ 500 KiB |
 
 The fonts-and-images figure is a worst case: it counts both desktop textures (granite 203.9 KiB, concrete 174.0 KiB) although the home page shows only granite, every Hanken Grotesk subset (browsers fetch only the ones the page's characters need), the header wordmark (33.1 KiB) and the favicon (7.8 KiB). The apple-touch-icon is left out because iOS fetches it only when the page is added to the Home Screen. Phones load the 900px textures (44.4 and 37.1 KiB). **Only about 8 KiB of the budget is left:** any new texture, font weight or above-the-fold image needs something else to shrink first (for example, smaller desktop textures).
 
 ## Release boundary
 
-No private business records, credentials, generated project depictions masquerading as real work, or client photos without approval belong in this repository. No production deployment is authorized. The only deployment is the noindexed check at osborn-site-sigma.vercel.app. `build-review/` is local only and never deployed. Phase 3 starts only after Chris accepts Phase 2.
+No private business records, credentials, generated project depictions masquerading as real work, or client photos without approval belong in this repository. No production deployment is authorized. The only deployment is the noindexed check at osborn-site-sigma.vercel.app. `build-review/` is local only and never deployed. Phase 4 starts only after Chris accepts Phase 3.

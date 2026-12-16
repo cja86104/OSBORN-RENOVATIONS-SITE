@@ -5,6 +5,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 **Sources**
 - **Q:** John Osborn's website questionnaire, returned 15 December 2026.
 - **P:** John Osborn's answers given in person to Chris Allen, 15 December 2026 (John present; he approved his answers the same day).
+- **C:** Confirmed by Chris Allen from John, 15 December 2026, answering the Phase 3 code review.
 
 ## Facts
 
@@ -25,7 +26,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 | Not served | Downtown Harrisburg (Harrisburg otherwise served) | Q 2.10, P | Not stated on pages; for the Phase 6 estimate form. |
 | Clients | Homes and commercial | Q 2.11 | |
 | Response promise | We'll get back to you within 2 days. | Q 2.8, 7.6, P | |
-| Services | Kitchen remodels, bathroom remodels, home additions, roofing, flooring, basement finishing, decks and porches, siding, windows and doors, drywall and painting, carpentry and trim, small repairs and service calls, insurance or storm-damage repairs | Q 3 | All offered and shown; work done by Osborn's crew and subcontractors. An unnamed "other" service is left off (P). |
+| Services | Kitchen remodels, bathroom remodels, home additions, roofing, flooring, basement finishing, decks and porches, siding, windows and doors, drywall and painting, carpentry and trim, small repairs and service calls, insurance or storm-damage repairs | Q 3, C | All offered and shown; work done by Osborn's crew and subcontractors. An unnamed "other" service is left off (P). C: John does all the work named in each service's description on the Services page (`app/content/services.ts`), e.g. lighting and ventilation in bathrooms; cabinets, countertops and backsplashes in kitchens; framing and insulation in basements; additions from the foundation up; crown molding and built-ins; preparation under new flooring; windows and doors inside and out. |
 | Lead services | Bathrooms, kitchens, basements | Q 3.1 | |
 | Job size | All sizes | Q 3.3 | |
 | Permits and inspections | Handled for the customer | Q 3.4 | |
@@ -33,7 +34,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 | Process | Owner sets up the home visit; visit free; estimate free, within 3–5 days, with options to choose from; deposits and payments discussed per job; no financing; office and crew are the contacts during work; updates by call, text and the Osborn app; drop cloths and plastic, home left as clean as possible; final walkthrough, punch list and sign-off | Q 5.1–5.10, P | |
 | Warranty | Our workmanship is guaranteed, typically for one year; your contract states the exact terms. | Q 5.11, P | Wording approved by John. |
 | Promise | I show up. I will return your call, I will follow up. If it's not right, we make it right. | Q 4.2, 4.4 | John's own words. |
-| Background | Construction work from high school; 8 years in the U.S. Air Force as a jet mechanic; accounting; his own shoe business; worked alongside better tradesmen, then made the company his own | Q 4.1, 4.9 | To be written professionally for John's approval. |
+| Background | Construction work from high school; 8 years in the U.S. Air Force as a jet mechanic; accounting; his own shoe business; worked alongside better tradesmen, then made the company his own | Q 4.1, 4.9, C | Written for the About page; wording approved by Chris (John's standing approval). C: John founded Osborn Renovations in 2006; "what you have, you work for, and hard work matters in the trade" and "learning from the ones better than him" are John's own words. "Air Force veteran" follows from his eight years' service. |
 | Photo of John | To be supplied by John | Q 4.8 | Published only after an asset-register entry. |
 | Privacy and accessibility contact | John Osborn | Q 10.1, 10.2 | |
 | BBB | Listed with the BBB; accreditation not confirmed | Q 1.7, P | Not mentioned on the site until Chris supplies the public profile link; then a plain link only. |

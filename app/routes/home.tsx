@@ -7,6 +7,7 @@ import { Surface } from "../components/ui/Surface.tsx";
 import { COMPANY } from "../content/company.ts";
 import { HOME } from "../content/home.ts";
 import { SERVICES } from "../content/services.ts";
+import { businessJsonLd } from "../content/structured-data.ts";
 import { PRERENDERED_PATHS } from "../site-routes.ts";
 import type { Route } from "./+types/home";
 import styles from "./home.module.css";
@@ -16,8 +17,10 @@ const SERVICES_PAGE_PUBLISHED = PRERENDERED_PATHS.includes("/services");
 export function meta(): Route.MetaDescriptors {
   return [
     { title: "Osborn Renovations" },
+    { name: "description", content: HOME.description },
     // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
     { name: "robots", content: "noindex, nofollow" },
+    { "script:ld+json": businessJsonLd(COMPANY) },
   ];
 }
 

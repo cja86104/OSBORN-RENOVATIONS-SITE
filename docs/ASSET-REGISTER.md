@@ -1,6 +1,6 @@
 # Public website asset register
 
-Register as of Phase 2 (checked 14 December 2026 against the shipped files). An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
+Register as of Phase 3 (checked 15 December 2026 against the shipped files; Phase 3 published no new image, font or other asset). An entry records an identified reference, not permission to publish. Store only public-approved assets in the website repository. Keep original consent/onboarding documents and private originals outside public source control.
 
 | Asset or asset category | Source / purpose | Status | Production authorization required |
 | --- | --- | --- | --- |
@@ -9,6 +9,7 @@ Register as of Phase 2 (checked 14 December 2026 against the shipped files). An 
 | Osborn wordmark and eagle emblem (company logo) | Contractor OS repo `docs/design/2026-12-08-locked-mockups/osborn-wordmark-navy.png` and `osborn-eagle-emblem.png` | **Approved** by Chris, 11 December 2026, as the actual company logo; chalk and graphite recolours approved for the public site. No vector version exists | See published assets below |
 | Architectural scene geometry, materials and stills | Phase 4 asset pipeline | Not created | Renderer/asset pipeline approval, rights, architectural plausibility, verified performance |
 | Web fonts | Phase 2 typography | **Approved** by Chris, 11 December 2026: Antonio and Hanken Grotesk via Fontsource 5.3.1, OFL-1.1 | See published assets below |
+| Photo of John Osborn (About page) | To be supplied by John (questionnaire Q 4.8) | Not received; not in repository | Entry below with John's permission before publication |
 | Actual Osborn project photos / before-after pairs | Phase 5 editorial portfolio | No approved publication assets recorded | Owner release, homeowner consent, accurate caption, safe derivative, withdrawal process |
 | Contractor OS public projection | Optional Phase 7 interface | No verified app publication contract | Recorded consent and owner release for each public derivative; version and revocation |
 

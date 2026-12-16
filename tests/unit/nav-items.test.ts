@@ -51,14 +51,14 @@ describe("availableNavItems", () => {
 
   it("shows only items whose page is published, keeping order and emphasis", () => {
     expect(availableNavItems(PRIMARY_NAV, ["/", "/services", "/request-estimate"], { clientPortalUrl: null, phoneTel: null })).toEqual([
-      { label: "Services", href: "/services", external: false, emphasis: "link" },
-      { label: "Request an Estimate", href: "/request-estimate", external: false, emphasis: "button" },
+      { label: "Services", href: "/services", external: false, emphasis: "link", kind: "page" },
+      { label: "Request an Estimate", href: "/request-estimate", external: false, emphasis: "button", kind: "page" },
     ]);
   });
 
   it("shows the Client Portal as an external link when a secure portal address is configured", () => {
     expect(availableNavItems(PRIMARY_NAV, ["/"], { clientPortalUrl: "https://portal.example.com", phoneTel: null })).toEqual([
-      { label: "Client Portal", href: "https://portal.example.com/", external: true, emphasis: "link" },
+      { label: "Client Portal", href: "https://portal.example.com/", external: true, emphasis: "link", kind: "client-portal" },
     ]);
   });
 
@@ -69,13 +69,21 @@ describe("availableNavItems", () => {
 
   it("adds the phone as a tel: link when a phone number is configured", () => {
     expect(availableNavItems(PRIMARY_NAV, ["/"], { clientPortalUrl: null, phoneTel: "+17177015458" })).toEqual([
-      { label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button" },
+      { label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button", kind: "phone" },
     ]);
   });
 
   it("recognises the phone item", () => {
-    expect(isPhoneItem({ label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button" })).toBe(true);
-    expect(isPhoneItem({ label: "Services", href: "/services", external: false, emphasis: "link" })).toBe(false);
+    expect(
+      isPhoneItem({ label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button", kind: "phone" }),
+    ).toBe(true);
+    // Decided by the item's kind, not its address: the review build points the phone item at a section.
+    expect(
+      isPhoneItem({ label: "Call or text", href: "#review-call-or-text", external: true, emphasis: "button", kind: "phone" }),
+    ).toBe(true);
+    expect(isPhoneItem({ label: "Services", href: "/services", external: false, emphasis: "link", kind: "page" })).toBe(
+      false,
+    );
   });
 
   it("never links to the not-found page, even if asked to", () => {

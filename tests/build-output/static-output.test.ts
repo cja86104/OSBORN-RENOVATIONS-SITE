@@ -2,6 +2,7 @@ import { access, readFile, readdir, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 
 // Run through `npm run test:build`, which builds first.
@@ -58,9 +59,70 @@ describe("static build output", () => {
     expect(await exists(join(CLIENT_DIR, "__spa-fallback.html"))).toBe(false);
   });
 
-  it("only approved HTML documents are emitted", async () => {
+  it("only published HTML documents are emitted", async () => {
     const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html")).sort();
-    expect(htmlFiles).toEqual(["404.html", "index.html", "services/index.html"]);
+    expect(htmlFiles).toEqual([
+      "404.html",
+      "about/index.html",
+      "accessibility/index.html",
+      "index.html",
+      "privacy/index.html",
+      "services/index.html",
+    ]);
+  });
+
+  it("gives every page its own title, keeps it out of search and shows the phone and registration", async () => {
+    const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html"));
+    const titles = new Set<string>();
+    for (const file of htmlFiles) {
+      const html = await readClientFile(file);
+      const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
+      expect(title, `${file} title`).toBeDefined();
+      titles.add(title ?? "");
+      expect(html, `${file} robots`).toContain(file === "404.html" ? NOT_FOUND_ROBOTS_META : HOME_ROBOTS_META);
+      expect(countRobotsMetas(html), `${file} robots count`).toBe(1);
+      expect(html, `${file} registration`).toContain(`PA Home Improvement Contractor Registration ${COMPANY.registration}`);
+      expect(html, `${file} phone`).toContain(`href="tel:${COMPANY.phone.tel}"`);
+      expect(html, `${file} phone text`).toContain(COMPANY.phone.display);
+    }
+    expect(titles.size, "unique titles").toBe(htmlFiles.length);
+  });
+
+  it("gives every page except the 404 its own description", async () => {
+    const pages = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html") && file !== "404.html");
+    const descriptions = new Set<string>();
+    for (const file of pages) {
+      const html = await readClientFile(file);
+      const found = [...html.matchAll(/<meta name="description" content="([^"]*)"\/>/g)].map((m) => m[1] ?? "");
+      expect(found, `${file} descriptions`).toHaveLength(1);
+      expect(found[0], `${file} description`).not.toBe("");
+      descriptions.add(found[0] ?? "");
+    }
+    expect(descriptions.size, "unique descriptions").toBe(pages.length);
+  });
+
+  it("makes no claim John has not confirmed and shows no unverified email", async () => {
+    // Whole words, so "decorating" or "upstairs" never trip it.
+    const forbidden = /\b(licensed|licenced|fully insured|bbb|accredited|ratings?|stars?)\b/i;
+    for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
+      const html = await readClientFile(file);
+      expect(html, `${file} claim`).not.toMatch(forbidden);
+      expect(html, `${file} review link`).not.toMatch(/href="\/review/);
+      if (!COMPANY.email.verified) {
+        expect(html, `${file} email`).not.toContain(COMPANY.email.address);
+      }
+    }
+  });
+
+  it("describes the business for search engines on the home page only", async () => {
+    const ldJson = /<script type="application\/ld\+json">([^<]+)<\/script>/;
+    const match = ldJson.exec(await readClientFile("index.html"));
+    expect(match, "home JSON-LD").not.toBeNull();
+    const parsed: unknown = JSON.parse(match?.[1] ?? "null");
+    expect(parsed).toMatchObject({ "@type": "HomeAndConstructionBusiness", telephone: COMPANY.phone.tel });
+    for (const file of ["about/index.html", "services/index.html", "privacy/index.html", "accessibility/index.html", "404.html"]) {
+      expect(await readClientFile(file), file).not.toMatch(ldJson);
+    }
   });
 
   it("serves every font from this site and never from a font host", async () => {
@@ -127,6 +189,18 @@ describe("static build output", () => {
       const content = await readClientFile(file);
       expect(content.includes("review/navigation"), `${file} mentions review/navigation`).toBe(false);
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
+    }
+  });
+
+  it("sets no cookies and loads no outside scripts, as the Privacy page says", async () => {
+    for (const file of await listFiles(CLIENT_DIR)) {
+      const content = await readClientFile(file);
+      if (file.endsWith(".js")) {
+        expect(content.includes("document.cookie"), `${file} uses document.cookie`).toBe(false);
+      }
+      if (file.endsWith(".html")) {
+        expect(content, `${file} loads an outside script`).not.toMatch(/<script[^>]+src="(https?:)?\/\//);
+      }
     }
   });
 

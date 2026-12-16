@@ -16,6 +16,8 @@ export interface NavItem {
   href: string;
   external: boolean;
   emphasis: "link" | "button";
+  /** What the item points at, so the header and footer can place the phone item by kind. */
+  kind: NavDestination["kind"];
 }
 
 const NOT_FOUND_PATH = "/404";
@@ -59,9 +61,9 @@ export interface NavOptions {
 
 const TEL_PREFIX = "tel:";
 
-/** True for the phone item (a tel: link), which the header and footer place differently. */
+/** True for the phone item, which the header and footer place differently. */
 export function isPhoneItem(item: NavItem): boolean {
-  return item.href.startsWith(TEL_PREFIX);
+  return item.kind === "phone";
 }
 
 /**
@@ -80,14 +82,14 @@ export function availableNavItems(
   for (const { label, destination, emphasis } of items) {
     if (destination.kind === "client-portal") {
       if (portalHref !== null) {
-        available.push({ label, href: portalHref, external: true, emphasis });
+        available.push({ label, href: portalHref, external: true, emphasis, kind: destination.kind });
       }
     } else if (destination.kind === "phone") {
       if (phoneTel !== null) {
-        available.push({ label, href: `${TEL_PREFIX}${phoneTel}`, external: true, emphasis });
+        available.push({ label, href: `${TEL_PREFIX}${phoneTel}`, external: true, emphasis, kind: destination.kind });
       }
     } else if (destination.path !== NOT_FOUND_PATH && published.has(destination.path)) {
-      available.push({ label, href: destination.path, external: false, emphasis });
+      available.push({ label, href: destination.path, external: false, emphasis, kind: destination.kind });
     }
   }
   return available;

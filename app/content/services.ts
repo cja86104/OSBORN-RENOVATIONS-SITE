@@ -1,4 +1,4 @@
-import { COMPANY } from "./company.ts";
+import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "./company.ts";
 
 /**
  * John's services (questionnaire, 15 December 2026), all offered and shown, done by Osborn's crew
@@ -96,7 +96,7 @@ export interface ServicesPageCopy {
 }
 
 export const SERVICES_PAGE: ServicesPageCopy = {
-  description: `Bathroom, kitchen and basement remodels, additions, roofing, flooring and more from ${COMPANY.name}, serving homes and businesses within 30 miles of Carlisle, PA.`,
-  intro: `${COMPANY.name} takes on jobs of every size for homes and businesses within 30 miles of Carlisle. Our crew does the work alongside the subcontractors we work with. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.`,
+  description: `Bathroom, kitchen and basement remodels, additions, roofing, flooring and more from ${COMPANY.name}, serving homes and businesses ${SERVICE_AREA_IN_SENTENCE}, ${COMPANY.region}.`,
+  intro: `${COMPANY.name} takes on jobs of every size for homes and businesses ${SERVICE_AREA_IN_SENTENCE}. Our crew does the work alongside the subcontractors we work with. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.`,
   contactHeading: "Ask about your project",
 };

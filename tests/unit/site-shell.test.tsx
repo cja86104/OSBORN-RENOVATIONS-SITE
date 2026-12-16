@@ -8,12 +8,12 @@ import { showsSiteShell } from "../../app/components/navigation/site-shell.ts";
 import { COMPANY, type CompanyFacts } from "../../app/content/company.ts";
 
 const PHONE = { display: "717-701-5458", tel: "+17177015458" };
-const CALL_ITEM: NavItem = { label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button" };
+const CALL_ITEM: NavItem = { label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button", kind: "phone" };
 const VERIFIED: CompanyFacts = { ...COMPANY, email: { address: COMPANY.email.address, verified: true } };
 
 const TWO_ITEMS: readonly NavItem[] = [
-  { label: "Services", href: "/services", external: false, emphasis: "link" },
-  { label: "Request an Estimate", href: "/request-estimate", external: false, emphasis: "button" },
+  { label: "Services", href: "/services", external: false, emphasis: "link", kind: "page" },
+  { label: "Request an Estimate", href: "/request-estimate", external: false, emphasis: "button", kind: "page" },
 ];
 
 function render(element: React.ReactElement): string {
@@ -93,7 +93,7 @@ describe("SiteFooter", () => {
   });
 
   it("lists link items but not the estimate button, plus legal links", () => {
-    const legal: readonly NavItem[] = [{ label: "Privacy", href: "/privacy", external: false, emphasis: "link" }];
+    const legal: readonly NavItem[] = [{ label: "Privacy", href: "/privacy", external: false, emphasis: "link", kind: "page" }];
     const html = render(<SiteFooter items={TWO_ITEMS} legal={legal} company={COMPANY} />);
     expect(html).toContain('href="/services"');
     expect(html).not.toContain('href="/request-estimate"');

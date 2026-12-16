@@ -35,6 +35,8 @@
 
 ### Task 1: Facts, approvals and content sources
 
+> Approval-gate steps in this task were superseded by the amendment above; the rest was built as written.
+
 **Files:**
 - Create: `app/content/approval.ts`, `app/content/company.ts`, `app/content/approvals.ts`, `docs/CONTENT-SOURCES.md`
 - Test: `tests/unit/content-company.test.ts`
@@ -51,6 +53,8 @@
 - [ ] **Step 4:** `npm run test`, `npm run typecheck`, `npm run lint` → PASS. Stop for Chris.
 
 ### Task 2: Publishing gate, routes and review index
+
+> Approval-gate steps in this task were superseded by the amendment above; the rest was built as written.
 
 **Files:**
 - Create: `app/content/pages.ts`, `app/content/drafts.ts`, `app/components/content/DraftNote.tsx` (+ module css), `app/routes/review-index.tsx`
@@ -91,6 +95,8 @@
 
 ### Task 4: Home page
 
+> Approval-gate steps in this task were superseded by the amendment above; the rest was built as written.
+
 **Files:**
 - Create: `app/content/home.ts`, `app/content/services.ts` (names, slugs and lead flags only), `app/components/content/ContactBlock.tsx`, `app/components/content/ProcessSteps.tsx` (+ css each)
 - Modify: `app/routes/home.tsx` (+ css), `tests/unit/routes-render.test.tsx`, `tests/build-output/static-output.test.ts`, `tests/e2e/routing.spec.ts`
@@ -106,6 +112,8 @@
 
 ### Task 5: Services page
 
+> Approval-gate steps in this task were superseded by the amendment above; the rest was built as written.
+
 **Files:**
 - Create: `app/routes/services.tsx` (+ css)
 - Modify: `app/content/services.ts`, `app/content/pages.ts`, routes/config tests, `tests/unit/routes-render.test.tsx`, `tests/e2e/routing.spec.ts`
@@ -117,6 +125,8 @@
 - [ ] **Steps 2–4:** RED → draft summaries from spec §3 (one or two sentences each, describing the work, no promises) → `npm run verify`, `npm run build:review`, screenshots. Stop for Chris.
 
 ### Task 6: About page
+
+> Approval-gate steps in this task were superseded by the amendment above; the rest was built as written.
 
 **Files:** Create `app/content/about.ts`, `app/routes/about.tsx` (+ css); modify pages/routes tests and e2e.
 
@@ -143,6 +153,8 @@
 
 ### Task 9: Wording review file for John
 
+> Dropped by the amendment above.
+
 **Files:** Create `scripts/copy-review.ts`; modify `package.json` (`"copy-review": "node scripts/copy-review.ts"`), `.gitignore` (`copy-review/`).
 
 **Interfaces:** `npm run copy-review` writes `copy-review/Osborn website wording for John.html`: every content block (`ContentKey`) with its full wording, current status, and Approve / Change fields; same look, autosave, "Save to finish later", "Copy answers" and "Send to Chris" (chris@allencodeco.com, `.txt` download) behaviour as the questionnaire. The text export lists, per key, "Approved" or the requested change, for Claude to apply.
@@ -151,6 +163,8 @@
 - [ ] **Steps 2–4:** RED → implement → run it; open in real Chrome: fill, send, save-for-later round trip, phone width. Send the file to Chris. Stop for Chris.
 
 ### Task 10: Approval round, docs, review and sign-off
+
+> Step 1 no longer applies (amendment above).
 
 **Files:** modify `app/content/approvals.ts` (from John's returned file), `docs/CONTENT-SOURCES.md`, create `docs/PHASE-03-PUBLIC-CONTENT.md`; update `README.md`, `CLAUDE.md` (content rules, approvals workflow, copy-review command), `docs/SECURITY-REVIEW-CHECKLIST.md`, blueprint §15/§16, `docs/ASSET-REGISTER.md` if John's photo arrives.
 
