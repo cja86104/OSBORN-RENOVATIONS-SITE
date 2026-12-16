@@ -96,7 +96,12 @@ export function checkProjects(
     if (!TOWN.test(project.town)) {
       problem(`town must be "<Town>, PA" only, got "${project.town}"`);
     }
+    const labels = new Set<string>();
     for (const { label, photo, caption } of project.photos) {
+      if (labels.has(label)) {
+        problem(`two photos labelled "${label}"`);
+      }
+      labels.add(label);
       if (blank(label) || blank(caption)) {
         problem("a photo has no label or caption");
       }
@@ -118,6 +123,22 @@ export function checkProjects(
     }
   }
   return problems;
+}
+
+/**
+ * The photo a project's card shows: its first supplied gallery photo, else the after photo of its
+ * before/after pair, else its first waiting slot (or one named after the project) as "Image coming soon".
+ */
+export function cardPhoto(project: Project): { readonly label: string; readonly photo: Photo | null } {
+  const supplied = project.photos.find((entry) => entry.photo !== null);
+  if (supplied !== undefined) {
+    return { label: supplied.label, photo: supplied.photo };
+  }
+  if (project.comparison !== null) {
+    return { label: "After", photo: project.comparison.after };
+  }
+  const first = project.photos[0];
+  return { label: first?.label ?? project.title, photo: null };
 }
 
 /** Stops a build whose project list cannot be published, listing every problem. */

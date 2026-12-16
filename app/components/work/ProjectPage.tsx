@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { PHOTO_SIZES } from "../../content/photos.ts";
 import type { Project } from "../../content/projects.ts";
 import { SERVICES } from "../../content/services.ts";
 import { ImageSlot } from "../content/ImageSlot.tsx";
@@ -32,8 +33,9 @@ export function ProjectPage({ project }: { project: Project }) {
       <Surface material="paper" className={styles.section}>
         <div className={`container ${styles.layout}`}>
           <div className={styles.story}>
-            {project.story.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
+            {project.story.map((paragraph, index) => (
+              // Paragraphs are never reordered, so their place is a stable key (and two equal paragraphs cannot collide).
+              <p key={index}>{paragraph}</p>
             ))}
           </div>
           {project.comparison !== null && (
@@ -46,7 +48,14 @@ export function ProjectPage({ project }: { project: Project }) {
           {project.photos.length > 0 && (
             <div className={styles.gallery}>
               {project.photos.map((entry) => (
-                <ImageSlot key={entry.label} photo={entry.photo} label={entry.label} shape="landscape" caption={entry.caption} />
+                <ImageSlot
+                  key={entry.label}
+                  photo={entry.photo}
+                  label={entry.label}
+                  shape="landscape"
+                  caption={entry.caption}
+                  sizes={PHOTO_SIZES.gallery}
+                />
               ))}
             </div>
           )}

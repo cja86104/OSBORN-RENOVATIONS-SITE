@@ -27,3 +27,17 @@ export function keyStep(key: string, value: number): number | null {
   const step = KEY_STEPS[key];
   return step === undefined ? null : clampPosition(step(value));
 }
+
+/** How far (px) a touch must move before it counts as a swipe or a drag rather than a tap. */
+const GESTURE_THRESHOLD = 8;
+
+/**
+ * What a touch that has moved (dx, dy) from where it started is doing: too small to tell yet, a
+ * mostly sideways drag of the divider, or a vertical swipe the page should scroll with.
+ */
+export function gestureIntent(dx: number, dy: number): "undecided" | "drag" | "scroll" {
+  if (Math.max(Math.abs(dx), Math.abs(dy)) < GESTURE_THRESHOLD) {
+    return "undecided";
+  }
+  return Math.abs(dx) > Math.abs(dy) ? "drag" : "scroll";
+}

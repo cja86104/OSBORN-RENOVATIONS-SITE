@@ -10,7 +10,8 @@ import { PROJECTS, workPaths } from "../../app/content/projects.ts";
 // Run through `npm run test:build`, which builds first.
 const CLIENT_DIR = join(import.meta.dirname, "..", "..", "build", "client");
 const HOME_ROBOTS_META = '<meta name="robots" content="noindex, nofollow"/>';
-const NOT_FOUND_ROBOTS_META = '<meta name="robots" content="noindex"/>';
+// The not-found page too: every page is noindex, nofollow until the real domain is live (Phase 8).
+const NOT_FOUND_ROBOTS_META = HOME_ROBOTS_META;
 const KIB = 1024;
 
 function countRobotsMetas(html: string): number {

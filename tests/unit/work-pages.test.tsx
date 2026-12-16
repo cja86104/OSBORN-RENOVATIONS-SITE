@@ -52,6 +52,13 @@ describe("portfolio grid", () => {
     expect(nested).not.toContain("<h2");
   });
 
+  it("links each card to its project page, or wherever it is told to", () => {
+    expect(render(<WorkGrid projects={[fixture("a")]} headingLevel={2} />)).toContain('href="/work/a"');
+    const elsewhere = render(<WorkGrid projects={[fixture("a")]} headingLevel={2} hrefFor={() => "#project-page"} />);
+    expect(elsewhere).toContain('href="/#project-page"');
+    expect(elsewhere).not.toContain('href="/work/a"');
+  });
+
   it("shows the first photo, or Image coming soon when the project has none yet", () => {
     expect(render(<WorkGrid headingLevel={2} projects={[fixture("a")]} />)).toContain('src="/work/test/after-720.webp"');
     const waiting = render(<WorkGrid headingLevel={2} projects={[fixture("a", { photos: [] })]} />);

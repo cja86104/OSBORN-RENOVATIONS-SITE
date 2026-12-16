@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { BeforeAfter } from "../../app/components/work/BeforeAfter.tsx";
-import { clampPosition, keyStep, positionFromPointer } from "../../app/components/work/comparison.ts";
+import { clampPosition, gestureIntent, keyStep, positionFromPointer } from "../../app/components/work/comparison.ts";
 import type { Photo } from "../../app/content/photos.ts";
 
 // Test-only data: describes no real job.
@@ -37,6 +37,15 @@ describe("comparison position", () => {
   });
 });
 
+describe("touch gestures", () => {
+  it("leaves a mostly vertical swipe to the page and takes a mostly sideways one", () => {
+    expect(gestureIntent(2, 3)).toBe("undecided");
+    expect(gestureIntent(4, 20)).toBe("scroll");
+    expect(gestureIntent(-20, 4)).toBe("drag");
+    expect(gestureIntent(12, 12)).toBe("scroll");
+  });
+});
+
 describe("before and after", () => {
   it("shows both photos, a slider at the middle and the caption", () => {
     const html = renderToString(<BeforeAfter before={BEFORE} after={AFTER} caption="Test caption." />);
@@ -47,9 +56,20 @@ describe("before and after", () => {
     expect(html).toContain('aria-valuemin="0"');
     expect(html).toContain('aria-valuemax="100"');
     expect(html).toContain('aria-valuenow="50"');
-    expect(html).toContain('aria-valuetext="50% after"');
+    expect(html).toContain('aria-valuetext="50% before, 50% after"');
     expect(html).toMatch(/role="slider"[^>]*tabindex="0"|tabindex="0"[^>]*role="slider"/);
     expect(html).toMatch(/<figcaption[^>]*>Test caption.<\/figcaption>/);
+  });
+
+  it("keeps the handle fully inside the photo at either end", () => {
+    const html = renderToString(<BeforeAfter before={BEFORE} after={AFTER} caption="Test caption." />);
+    expect(html).toContain("left:clamp(calc(var(--tap-target) / 2), 50%, calc(100% - var(--tap-target) / 2))");
+  });
+
+  it("tells the browser how wide the photos show, so a phone does not download the largest size", () => {
+    const wide = { ...BEFORE, srcSet: "/work/test/before-720.webp 720w, /work/test/before-1440.webp 1440w" };
+    const html = renderToString(<BeforeAfter before={wide} after={{ ...wide, alt: "After" }} caption="Test caption." />);
+    expect((html.match(/sizes="/g) ?? []).length).toBe(2);
   });
 
   it("clips each photo to its own side of the divider, so neither shows through the other", () => {

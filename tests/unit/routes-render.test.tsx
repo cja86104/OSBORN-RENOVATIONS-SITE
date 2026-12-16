@@ -92,6 +92,6 @@ describe("not-found route", () => {
   });
 
   it("titles the page Page not found and is never indexed", () => {
-    expect(notFoundMeta()).toEqual([{ title: "Page not found" }, { name: "robots", content: "noindex" }]);
+    expect(notFoundMeta()).toEqual([{ title: "Page not found" }, { name: "robots", content: "noindex, nofollow" }]);
   });
 });

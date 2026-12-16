@@ -9,6 +9,13 @@
   overflow-wrap: anywhere;
 }
 
+/* A title with a very long word still wraps on a narrow phone instead of pushing the page sideways. */
+.bandContent h1 {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .services {
   display: flex;
   flex-wrap: wrap;

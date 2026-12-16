@@ -30,6 +30,12 @@ describe("image slot", () => {
     expect(html).not.toContain(IMAGE_COMING_SOON);
   });
 
+  it("passes how wide the photo shows along with its sizes, and only when there are sizes", () => {
+    const sized = { ...PHOTO, srcSet: "/work/test/after-720.webp 720w, /work/test/after-1440.webp 1440w" };
+    expect(renderToString(<ImageSlot photo={sized} label="After" shape="landscape" sizes="50vw" />)).toMatch(/<img[^>]*sizes="50vw"/);
+    expect(renderToString(<ImageSlot photo={PHOTO} label="After" shape="landscape" sizes="50vw" />)).not.toContain("sizes=");
+  });
+
   it("captions a waiting slot too, so the caption is ready when the photo arrives", () => {
     const html = renderToString(<ImageSlot photo={null} label="After" shape="landscape" caption="The finished kitchen." />);
     expect(html).toMatch(/<figcaption[^>]*>The finished kitchen.<\/figcaption>/);

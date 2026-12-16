@@ -13,3 +13,16 @@ export interface Photo {
  * been supplied says this. Text is never a placeholder.
  */
 export const IMAGE_COMING_SOON = "Image coming soon";
+
+/**
+ * How wide photos show (the img sizes attribute), so a phone downloads the smaller file. Content is at
+ * most 77.5rem wide (--content-max).
+ */
+export const PHOTO_SIZES = {
+  /** Portfolio and home cards: one column on phones, two on tablets, three at full width. */
+  card: "(min-width: 77.5rem) 25rem, (min-width: 40rem) 50vw, 100vw",
+  /** Project page gallery: one column on phones, two from tablets. */
+  gallery: "(min-width: 77.5rem) 38rem, (min-width: 44rem) 50vw, 100vw",
+  /** Before/after pair: the full content width. */
+  comparison: "(min-width: 77.5rem) 77.5rem, 100vw",
+};

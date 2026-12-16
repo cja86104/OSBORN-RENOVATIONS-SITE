@@ -8,6 +8,8 @@ interface ImageSlotProps {
   label: string;
   shape: "portrait" | "landscape" | "square";
   caption?: string;
+  /** How wide the photo shows (the img sizes attribute), used when the photo comes in several sizes. */
+  sizes?: string;
 }
 
 /**
@@ -15,7 +17,7 @@ interface ImageSlotProps {
  * same size, so pages can be built before the photos arrive. A build-output test lists every slot
  * still waiting (data-image-pending).
  */
-export function ImageSlot({ photo, label, shape, caption }: ImageSlotProps) {
+export function ImageSlot({ photo, label, shape, caption, sizes }: ImageSlotProps) {
   return (
     <figure className={`${styles.slot} ${styles[shape]}`}>
       {photo === null ? (
@@ -32,6 +34,7 @@ export function ImageSlot({ photo, label, shape, caption }: ImageSlotProps) {
           className={styles.frame}
           src={photo.src}
           srcSet={photo.srcSet}
+          sizes={photo.srcSet === undefined ? undefined : sizes}
           width={photo.width}
           height={photo.height}
           alt={photo.alt}

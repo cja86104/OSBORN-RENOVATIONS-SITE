@@ -34,7 +34,7 @@ test("the before/after slider works by keyboard", async ({ page }) => {
   await expect(control).toHaveAttribute("aria-valuenow", "70");
   await page.keyboard.press("Home");
   await expect(control).toHaveAttribute("aria-valuenow", "0");
-  await expect(control).toHaveAttribute("aria-valuetext", "100% after");
+  await expect(control).toHaveAttribute("aria-valuetext", "0% before, 100% after");
 });
 
 test("dragging past the edge stops the divider at the edge, and it stops following once released (Review Focus 3)", async ({ page, isMobile }) => {
@@ -54,6 +54,21 @@ test("dragging past the edge stops the divider at the edge, and it stops followi
   await expect(control).toHaveAttribute("aria-valuenow", "100");
   await page.mouse.move(box.x + box.width / 4, middle, { steps: 5 });
   await expect(control).toHaveAttribute("aria-valuenow", "100");
+});
+
+test("a right-click on the photo leaves the divider where it is", async ({ page, isMobile }) => {
+  test.skip(isMobile, "Mouse buttons are a desktop check.");
+  await page.goto("/review/work");
+  const control = await slider(page);
+  const box = await control.locator("..").boundingBox();
+  if (box === null) {
+    throw new Error("comparison has no box");
+  }
+  await page.mouse.move(box.x + box.width / 5, box.y + box.height / 2);
+  await page.mouse.down({ button: "right" });
+  await page.mouse.move(box.x + box.width / 10, box.y + box.height / 2, { steps: 3 });
+  await page.mouse.up({ button: "right" });
+  await expect(control).toHaveAttribute("aria-valuenow", "50");
 });
 
 test("a tap on the photo moves the divider there, and the page still scrolls up and down over it", async ({ page, isMobile }) => {

@@ -8,6 +8,7 @@ import {
   type ProjectRelease,
   assertPublishable,
   checkProjects,
+  cardPhoto,
   workPaths,
 } from "../../app/content/projects.ts";
 import { SERVICES } from "../../app/content/services.ts";
@@ -79,6 +80,14 @@ describe("project checks", () => {
     }
   });
 
+  it("rejects two photos with the same label on one project", () => {
+    const photos = [
+      { label: "After", photo: null, caption: "One." },
+      { label: "After", photo: null, caption: "Two." },
+    ];
+    expect(checkProjects([fixture("a", { photos })], SERVICE_SLUGS, releasesFor("a")).join(" ")).toContain('a: two photos labelled "After"');
+  });
+
   it("rejects a photo without alt text or a caption", () => {
     const photo = { src: "/work/a/after-720.webp", width: 720, height: 480, alt: "" };
     expect(checkProjects([fixture("a", { photos: [{ label: "After", photo, caption: "Caption." }] })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
@@ -108,6 +117,29 @@ describe("project checks", () => {
     expect(() => {
       assertPublishable([fixture("a")], SERVICE_SLUGS, releasesFor("a"));
     }).not.toThrow();
+  });
+});
+
+describe("card photo", () => {
+  const supplied = { src: "/work/a/kitchen-720.webp", width: 720, height: 480, alt: "Kitchen" };
+  const after = { src: "/work/a/after-720.webp", width: 720, height: 480, alt: "After" };
+
+  it("is the first supplied photo, even when an earlier one is still waiting", () => {
+    const photos = [
+      { label: "Waiting", photo: null, caption: "Waiting." },
+      { label: "Kitchen", photo: supplied, caption: "Kitchen." },
+    ];
+    expect(cardPhoto(fixture("a", { photos }))).toEqual({ label: "Kitchen", photo: supplied });
+  });
+
+  it("is the comparison's after photo when no gallery photo is supplied", () => {
+    const project = fixture("a", { comparison: { before: supplied, after, caption: "Pair." } });
+    expect(cardPhoto(project)).toEqual({ label: "After", photo: after });
+  });
+
+  it("is the first waiting slot, or one named after the project, when nothing is supplied", () => {
+    expect(cardPhoto(fixture("a"))).toEqual({ label: "After", photo: null });
+    expect(cardPhoto(fixture("a", { photos: [] }))).toEqual({ label: "Test project", photo: null });
   });
 });
 

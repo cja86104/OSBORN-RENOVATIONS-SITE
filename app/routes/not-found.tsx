@@ -5,8 +5,8 @@ import { Surface } from "../components/ui/Surface.tsx";
 import styles from "./not-found.module.css";
 
 export function meta(): MetaDescriptor[] {
-  // The not-found page is never indexed, including after the site goes public in Phase 3.
-  return [{ title: "Page not found" }, { name: "robots", content: "noindex" }];
+  // Never indexed, and its links not followed, like every page until the real domain is live in Phase 8.
+  return [{ title: "Page not found" }, { name: "robots", content: "noindex, nofollow" }];
 }
 
 export default function NotFound() {
