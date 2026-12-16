@@ -1,6 +1,6 @@
 # Phase 5 — In the Making and portfolio
 
-**State:** Authorized by Chris on 16 December 2026. Implemented by Claude on 16 December 2026 (laptop), in 8 tasks, stopping after each for Chris's Playwright run and commit. A fresh code review of the whole phase found 2 critical, 3 important and 12 minor issues; all 17 are fixed (below). Local gates pass after a clean install. Chris's Playwright run is green after the review fixes. **Acceptance requested:** waiting on Chris's Vercel check and physical iPhone check. The master blueprint controls this document.
+**State:** Authorized by Chris on 16 December 2026. Implemented by Claude on 16 December 2026 (laptop), in 8 tasks, stopping after each for Chris's Playwright run and commit. A fresh code review of the whole phase found 2 critical, 3 important and 12 minor issues; all 17 are fixed (below). Local gates pass after a clean install. Chris's Playwright run is green after the review fixes, and his Vercel and physical iPhone checks passed ("it all passes"). **Accepted by Chris on 16 December 2026.** The master blueprint controls this document.
 
 - Design (approved by Chris, 16 December 2026): [docs/superpowers/specs/2026-12-16-phase-05-in-the-making-design.md](superpowers/specs/2026-12-16-phase-05-in-the-making-design.md)
 - Plan (8 tasks; executed natively, stopping after each for Chris): [docs/superpowers/plans/2026-12-16-phase-05-in-the-making.md](superpowers/plans/2026-12-16-phase-05-in-the-making.md)
@@ -91,14 +91,14 @@ To unpublish: delete the entry, its release record and its photos, then rebuild.
 | Every published project and photo has release authority, accurate captions and provenance | Passed: none published yet; the build refuses a project without release IDs, captions, alt text, its photo files or their asset-register rows |
 | No private data | Passed: town only ("<Town>, PA"), release records never reach the browser, no homeowner names, addresses, dates or prices in the project shape |
 | Truthful empty state | Passed: while there are no projects there is no portfolio page, menu link or home chapter (build-output test) |
-| Comparison usable by keyboard and touch | Passed in Chromium and emulated WebKit (e2e); physical iPhone: Chris |
+| Comparison usable by keyboard and touch | Passed in Chromium and emulated WebKit (e2e); Chris's checks passed 16 December 2026 |
 | Removal behaviour verified in a controlled build | Passed: removing the last project leaves the empty state (build-output test); a removed project's address is the real 404 |
 | No app publication claimed | Passed: no Contractor OS connection (Phase 7) |
 | Fresh code review, every finding resolved | Done: 17 of 17 (16 December 2026) |
 | Playwright e2e after review fixes (Chris, Windows) | Passed: green, 16 December 2026 |
-| Vercel deployment: About shows the portrait slot, no "Our Work" link, `/work` is 404 | Pending: Chris |
-| Physical iPhone Safari: About layout, no sideways scrolling; optionally `/review/work` locally (slider by touch, vertical swipe scrolls) | Pending: Chris |
-| Phase acceptance | Pending: Chris |
+| Vercel deployment: About shows the portrait slot, no "Our Work" link, `/work` is 404 | Passed (Chris, 16 December 2026) |
+| Physical iPhone Safari: About layout, no sideways scrolling; optionally `/review/work` locally (slider by touch, vertical swipe scrolls) | Passed (Chris, 16 December 2026): "it all passes" |
+| Phase acceptance | **Accepted by Chris, 16 December 2026** |
 
 ## Open (not blocking)
 
