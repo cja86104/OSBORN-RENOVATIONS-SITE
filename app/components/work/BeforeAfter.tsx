@@ -10,7 +10,8 @@ interface BeforeAfterProps {
 }
 
 /**
- * A real before/after pair: before on the left of the divider, after on the right. Drag, tap or
+ * A real before/after pair: before on the left of the divider, after on the right. Each photo is
+ * clipped to its own side, so neither shows through the other (even where a photo is transparent). Drag, tap or
  * click to move the divider; by keyboard it is a slider (arrows, Page Up/Down, Home, End). Vertical
  * page scrolling still works over it on touch screens.
  */
@@ -67,6 +68,7 @@ export function BeforeAfter({ before, after, caption }: BeforeAfterProps) {
       >
         <img
           className={styles.photo}
+          style={{ clipPath: `inset(0 ${String(100 - position)}% 0 0)` }}
           src={before.src}
           srcSet={before.srcSet}
           width={before.width}

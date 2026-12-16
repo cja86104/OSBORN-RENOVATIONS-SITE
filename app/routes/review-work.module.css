@@ -1,0 +1,17 @@
+.banner {
+  padding-block: var(--space-4);
+}
+
+.bannerText {
+  margin: 0;
+  font-weight: 700;
+}
+
+.section {
+  padding-block: var(--space-8);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-6);
+}

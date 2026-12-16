@@ -51,4 +51,10 @@ describe("before and after", () => {
     expect(html).toMatch(/role="slider"[^>]*tabindex="0"|tabindex="0"[^>]*role="slider"/);
     expect(html).toMatch(/<figcaption[^>]*>Test caption.<\/figcaption>/);
   });
+
+  it("clips each photo to its own side of the divider, so neither shows through the other", () => {
+    const html = renderToString(<BeforeAfter before={BEFORE} after={AFTER} caption="Test caption." />);
+    expect(html).toMatch(/clip-path:inset\(0 50% 0 0\)[^>]*src="\/work\/test\/before-720.webp"/);
+    expect(html).toMatch(/clip-path:inset\(0 0 0 50%\)[^>]*src="\/work\/test\/after-720.webp"/);
+  });
 });

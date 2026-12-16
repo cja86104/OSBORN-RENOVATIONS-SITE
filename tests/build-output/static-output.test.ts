@@ -201,6 +201,7 @@ describe("static build output", () => {
       expect(content.includes("review/navigation"), `${file} mentions review/navigation`).toBe(false);
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
       expect(content.includes("review/anatomy"), `${file} mentions review/anatomy`).toBe(false);
+      expect(content.includes("review/work"), `${file} mentions review/work`).toBe(false);
     }
   });
 

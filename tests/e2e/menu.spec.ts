@@ -189,6 +189,10 @@ test.describe("phone menu", () => {
     await expect(page).toHaveURL(/\/$/);
     await page.goBack();
     await expect(page).toHaveURL(/\/review\/navigation\/?$/);
+    // The address changes before the page is drawn; wait until this page is really on screen, as a
+    // person would, before opening the menu (opening it during the change closes it as the page lands).
+    await expect(page).toHaveTitle("Navigation review");
+    await expect(page.getByRole("heading", { name: "From the ground up." })).toHaveCount(0);
     await menuButton(page).click();
     await expect(menuDialog(page)).toBeVisible();
     // Forward to the home page: this page's header, and its open menu, are removed.
