@@ -1,4 +1,5 @@
 import { COMPANY } from "./company.ts";
+import type { Photo } from "./photos.ts";
 
 /**
  * About page wording: John's background from his questionnaire answers (4.1, 4.9) and his further
@@ -9,6 +10,8 @@ export interface AboutCopy {
   readonly story: readonly string[];
   readonly credentials: string;
   readonly contactHeading: string;
+  /** John's portrait: shows "Image coming soon" until he supplies it (asset register first). */
+  readonly portrait: { readonly label: string; readonly photo: Photo | null };
 }
 
 export const ABOUT: AboutCopy = {
@@ -20,4 +23,5 @@ export const ABOUT: AboutCopy = {
   ],
   credentials: `Registered as a Pennsylvania Home Improvement Contractor (${COMPANY.registration}) and insured.`,
   contactHeading: "Talk to John",
+  portrait: { label: `Photo of ${COMPANY.owner.name}`, photo: null },
 };

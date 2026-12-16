@@ -1,0 +1,42 @@
+.slot {
+  display: grid;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.portrait .frame {
+  aspect-ratio: 4 / 5;
+}
+
+.landscape .frame {
+  aspect-ratio: 3 / 2;
+}
+
+.square .frame {
+  aspect-ratio: 1;
+}
+
+.pending {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  border: 2px dashed var(--surface-control);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 700;
+  letter-spacing: var(--tracking-label);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.caption {
+  color: var(--on-surface-muted);
+  font-size: 0.9375rem;
+}

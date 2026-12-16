@@ -261,6 +261,21 @@ describe("static build output", () => {
     }
   });
 
+  it("lists every image slot still waiting for its photo, and shows Image coming soon nowhere else", async () => {
+    const pending: string[] = [];
+    for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
+      const html = await readClientFile(file);
+      for (const match of html.matchAll(/data-image-pending="([^"]*)"/g)) {
+        pending.push(`${file}: ${match[1] ?? ""}`);
+      }
+      const slots = (html.match(/data-image-pending="/g) ?? []).length;
+      const words = (html.match(/>Image coming soon</g) ?? []).length;
+      expect(words, `${file}: "Image coming soon" outside an image slot`).toBe(slots);
+    }
+    // Waiting for John's photos (Chris, 2026-12-16). Remove a line here when its photo is added.
+    expect(pending).toEqual(["about/index.html: Photo of John Osborn"]);
+  });
+
   it("ships no source maps", async () => {
     const maps = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".map"));
     expect(maps).toEqual([]);

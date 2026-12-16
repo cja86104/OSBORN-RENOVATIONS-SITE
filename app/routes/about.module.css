@@ -18,6 +18,26 @@
   align-items: start;
 }
 
+.storyWithPortrait {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.portrait {
+  width: min(100%, 18rem);
+}
+
+@media (min-width: 48em) {
+  .storyWithPortrait {
+    grid-template-columns: 14rem minmax(0, 1fr);
+  }
+
+  .portrait {
+    width: 100%;
+  }
+}
+
 .story {
   display: grid;
   gap: var(--space-4);

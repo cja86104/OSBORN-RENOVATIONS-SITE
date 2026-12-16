@@ -17,6 +17,16 @@ function render(): string {
   return renderToString(<Stub initialEntries={["/about"]} />);
 }
 
+describe("about portrait", () => {
+  it("has John's portrait slot, waiting for his photo", () => {
+    expect(ABOUT.portrait.label).toBe("Photo of John Osborn");
+    expect(ABOUT.portrait.photo).toBeNull();
+    const html = render();
+    expect(html).toContain('data-image-pending="Photo of John Osborn"');
+    expect(html).toContain(">Image coming soon<");
+  });
+});
+
 describe("about wording", () => {
   it("tells John's story from his own answers", () => {
     const story = ABOUT.story.join(" ");

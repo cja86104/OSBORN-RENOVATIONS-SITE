@@ -1,5 +1,6 @@
 import type { MetaDescriptor } from "react-router";
 import { ContactBlock } from "../components/content/ContactBlock.tsx";
+import { ImageSlot } from "../components/content/ImageSlot.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
@@ -16,7 +17,7 @@ export function meta(): MetaDescriptor[] {
   ];
 }
 
-/** About: John's story, his promise and the registration. His photo is added once he supplies it. */
+/** About: John's portrait, his story, his promise and the registration. */
 export default function About() {
   return (
     <>
@@ -31,10 +32,15 @@ export default function About() {
 
       <Surface material="paper" className={styles.section}>
         <div className={`container ${styles.storyLayout}`}>
-          <div className={styles.story}>
-            {ABOUT.story.map((paragraph) => (
-              <p key={paragraph}>{paragraph}</p>
-            ))}
+          <div className={styles.storyWithPortrait}>
+            <div className={styles.portrait}>
+              <ImageSlot photo={ABOUT.portrait.photo} label={ABOUT.portrait.label} shape="portrait" />
+            </div>
+            <div className={styles.story}>
+              {ABOUT.story.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
           </div>
           <figure className={styles.promise}>
             <blockquote className={styles.quote}>
