@@ -1,0 +1,249 @@
+.section {
+  padding-block: var(--space-8) var(--space-9);
+  border-top: 2px solid var(--surface-control);
+  box-shadow: inset 0 12px 20px color-mix(in srgb, var(--surface-recess) 65%, transparent);
+}
+
+.section::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: .45rem;
+  background: linear-gradient(to bottom, var(--surface-control), var(--surface-raised) 35%, var(--surface-recess));
+  content: "";
+}
+
+.content { display: grid; gap: var(--space-7); }
+.header { display: grid; gap: var(--space-5); align-items: center; }
+.introduction { display: grid; gap: var(--space-4); }
+.introduction h2 { max-width: 15ch; }
+.introduction p { max-width: 60ch; margin: 0; }
+
+.bridge {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  max-width: 26rem;
+  min-height: 8rem;
+  margin-inline: auto;
+  border-bottom: 1px solid var(--surface-rule);
+  padding: var(--space-3) var(--space-4);
+}
+
+.bridge::after {
+  position: absolute;
+  right: 50%;
+  bottom: calc(-1 * var(--space-7));
+  width: 1px;
+  height: var(--space-7);
+  background: var(--surface-rule);
+  content: "";
+}
+
+.explorer { display: grid; gap: var(--space-5); align-items: start; }
+
+.controls {
+  display: none;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.controls legend {
+  padding: 0;
+  margin-bottom: var(--space-3);
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+.option { position: relative; min-width: 0; }
+
+.radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--surface-control);
+  background: color-mix(in srgb, var(--surface-recess) 65%, transparent);
+  color: var(--on-surface);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.chevron {
+  display: inline-block;
+  flex: none;
+  width: .48rem;
+  height: .48rem;
+  border-block-start: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.radio:checked + .choice {
+  box-shadow: inset 4px 0 var(--surface-control);
+  border-width: 2px;
+  background: var(--surface-raised);
+  padding-inline-start: calc(var(--space-3) - 1px);
+}
+
+.radio:focus-visible + .choice {
+  outline: var(--focus-ring-width) solid var(--surface-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+@media (hover: hover) {
+  .choice:hover { box-shadow: inset 0 -3px var(--surface-control); }
+  .radio:checked + .choice:hover { box-shadow: inset 4px 0 var(--surface-control), inset 0 -3px var(--surface-control); }
+}
+
+.drawings, .details { display: grid; gap: var(--space-5); min-width: 0; }
+.drawing { margin: 0; min-width: 0; }
+
+.board {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  background-color: var(--surface-recess);
+  background-image: linear-gradient(var(--surface-rule) 1px, transparent 1px), linear-gradient(to right, var(--surface-rule) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+  border: 1px solid var(--surface-control);
+  box-shadow: inset 0 0 0 4px var(--surface-raised), inset 0 0 32px var(--surface-recess), 0 14px 26px color-mix(in srgb, var(--surface-recess) 75%, transparent);
+  padding: var(--space-4);
+}
+
+.viewLabel {
+  justify-self: start;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--surface-recess);
+  color: var(--on-surface);
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+.plan { display: block; width: 100%; height: auto; overflow: visible; }
+.plan line, .plan path, .plan rect, .plan circle, .plan ellipse { vector-effect: non-scaling-stroke; }
+.wall, .partition, .window, .door, .detail, .guide, .leader, .systemDuct, .systemWater, .systemWire { fill: none; stroke: var(--on-surface); }
+.wall { stroke-width: 3; }
+.partition { stroke-width: 1.5; }
+.window { stroke-width: 1; }
+.door { stroke-width: 1; stroke-dasharray: 2 3; }
+.detail { stroke-width: 1; }
+.guide { stroke-width: 1; stroke-dasharray: 3 4; opacity: .65; }
+.leader { stroke-width: 1.5; }
+.marker { fill: var(--on-surface); stroke: var(--surface-recess); stroke-width: 1; }
+
+.highlight {
+  fill: color-mix(in srgb, var(--surface-control) 25%, var(--surface-recess));
+  stroke: var(--on-surface);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.envelope { fill: none; stroke: var(--on-surface); stroke-width: 6; stroke-dasharray: 6 3; }
+.systemDuct { stroke-width: 4; }
+.systemWater { stroke-width: 2; stroke-dasharray: 4 2; }
+.systemWire { stroke-width: 2; stroke-dasharray: 1 4; }
+
+.systemLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  background: var(--surface-recess);
+  font-size: var(--text-small);
+}
+
+.systemLegend li { display: flex; align-items: center; gap: var(--space-2); }
+.waterKey, .wireKey, .ductKey { width: 1.4rem; flex: none; border-top: 2px dashed var(--on-surface); }
+.wireKey { border-top-style: dotted; }
+.ductKey { border-top: 4px solid var(--on-surface); }
+
+.drawingLabel {
+  fill: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: .37px;
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--surface-recess);
+  stroke-width: .07px;
+}
+
+.caption { margin-top: var(--space-3); color: var(--on-surface-muted); font-size: var(--text-small); }
+.detailPanel { display: grid; gap: var(--space-3); align-content: start; border-top: 1px solid var(--surface-rule); padding-top: var(--space-4); }
+.detailPanel h3 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
+.links { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.links li { border-bottom: 1px solid var(--surface-rule); }
+.links a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-height: var(--tap-target); padding-block: var(--space-2); font-weight: 600; }
+.details > a { justify-self: start; }
+
+@media (max-width: 35em) {
+  /* The readable HTML title identifies the view on phones; avoid tiny inline drawing labels. */
+  .drawingLabel, .leader { display: none; }
+  .bridge { max-width: 18rem; height: 10rem; }
+}
+
+/* True native radio selection even without JavaScript. Browsers without :has show all the content. */
+@supports selector(:has(*)) {
+  .controls { display: block; }
+  .drawing, .detailPanel { display: none; }
+  .explorer:has(input[value="kitchen"]:checked) [data-plan="kitchen"],
+  .explorer:has(input[value="kitchen"]:checked) [data-area="kitchen"],
+  .explorer:has(input[value="bathroom"]:checked) [data-plan="bathroom"],
+  .explorer:has(input[value="bathroom"]:checked) [data-area="bathroom"],
+  .explorer:has(input[value="basement"]:checked) [data-plan="basement"],
+  .explorer:has(input[value="basement"]:checked) [data-area="basement"],
+  .explorer:has(input[value="exterior"]:checked) [data-plan="exterior"],
+  .explorer:has(input[value="exterior"]:checked) [data-area="exterior"],
+  .explorer:has(input[value="structure"]:checked) [data-plan="structure"],
+  .explorer:has(input[value="structure"]:checked) [data-area="structure"],
+  .explorer:has(input[value="systems"]:checked) [data-plan="systems"],
+  .explorer:has(input[value="systems"]:checked) [data-area="systems"] { display: grid; }
+}
+
+@media (min-width: 56em) {
+  .header { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .explorer { grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr); grid-template-rows: max-content 1fr; gap: var(--space-5) var(--space-6); }
+  .drawings { grid-column: 1; grid-row: 1 / span 2; }
+  .controls { grid-column: 2; grid-row: 1; }
+  .details { grid-column: 2; grid-row: 2; }
+  .board { padding: var(--space-6); }
+  .plan { max-height: 34rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .bridge {
+      animation: draft-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+
+@keyframes draft-reveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}

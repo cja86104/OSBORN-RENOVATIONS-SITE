@@ -8,6 +8,7 @@ export interface HomeCopy {
   readonly description: string;
   readonly intro: string;
   readonly services: { readonly heading: string; readonly intro: string };
+  readonly exhibits: { readonly heading: string };
   readonly process: {
     readonly heading: string;
     readonly steps: readonly { readonly title: string; readonly text: string }[];
@@ -21,10 +22,11 @@ export const HOME: HomeCopy = {
   description: `${COMPANY.name}: kitchen, bathroom and basement remodels, additions and repairs for homes and businesses in ${COMPANY.locality}, ${COMPANY.region}, since ${String(COMPANY.since)}.`,
   intro: `${COMPANY.name} has served homes and businesses ${SERVICE_AREA_IN_SENTENCE} since ${String(COMPANY.since)}: kitchens, bathrooms, basements, additions, roofing and more, done by our crew and the subcontractors we work with.`,
   services: {
-    heading: "What we do",
+    heading: "What can we build for you?",
     intro:
       "Jobs of every size, for homes and businesses. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.",
   },
+  exhibits: { heading: "Every detail. Every trade." },
   process: {
     heading: "How a job runs",
     steps: [

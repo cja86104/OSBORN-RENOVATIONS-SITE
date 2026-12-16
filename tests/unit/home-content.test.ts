@@ -10,6 +10,7 @@ function homeText(): string[] {
     HOME.intro,
     HOME.services.heading,
     HOME.services.intro,
+    HOME.exhibits.heading,
     HOME.process.heading,
     ...HOME.process.steps.flatMap((step) => [step.title, step.text]),
     HOME.contact.heading,

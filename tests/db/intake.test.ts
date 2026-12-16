@@ -7,6 +7,8 @@ import { PostgrestClient } from "@supabase/postgrest-js";
 import { StorageClient } from "@supabase/storage-js";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { newReference } from "../../app/intake/reference.ts";
+import { supabaseIntake } from "../../server/intake/supabase.ts";
+import type { SavedRequest } from "../../server/intake/types.ts";
 
 const PROJECT_URL = process.env.TEST_SUPABASE_URL ?? "";
 const SECRET_KEY = process.env.TEST_SUPABASE_SECRET_KEY ?? "";
@@ -224,5 +226,83 @@ describe.runIf(CONFIGURED)("estimate request database (test project)", () => {
     const small = await admin.storage.from(BUCKET).upload(`${folder}/3.jpg`, JPEG_START, { contentType: "image/jpeg" });
     expect(small.error).toBeNull();
     expect((await admin.storage.from(BUCKET).remove([`${folder}/3.jpg`])).error).toBeNull();
+  });
+
+  describe("the server's Supabase store", () => {
+    let intake: ReturnType<typeof supabaseIntake>;
+    const attemptHash = `test-${randomUUID()}`;
+    const uploaded: string[] = [];
+
+    beforeAll(() => {
+      intake = supabaseIntake(PROJECT_URL, SECRET_KEY);
+    });
+
+    afterAll(async () => {
+      expect((await admin.db.from("intake_attempts").delete().eq("ip_hash", attemptHash)).error).toBeNull();
+      if (uploaded.length > 0) {
+        expect((await admin.storage.from(BUCKET).remove(uploaded)).error).toBeNull();
+      }
+    });
+
+    function saved(operationId: string, reference = freshReference()): SavedRequest {
+      return {
+        operationId,
+        reference,
+        sourcePath: "/request-estimate",
+        name: "Test Person",
+        phone: "7175550100",
+        email: null,
+        location: "Carlisle, PA",
+        service: "kitchens",
+        description: "Test request from the database tests.",
+        timeline: null,
+        budget: null,
+        privacyNoticeVersion: "2026-12-16",
+        downtownHarrisburg: false,
+      };
+    }
+
+    it("saves once, answers a repeat with the same reference, and reports a taken reference", async () => {
+      const operation = newOperation();
+      const request = saved(operation);
+      expect(await intake.store.accept(request, [])).toEqual({ kind: "saved", reference: request.reference, created: true });
+      expect(await intake.store.accept(request, [])).toEqual({ kind: "saved", reference: request.reference, created: false });
+      expect(await intake.store.accept(saved(newOperation(), request.reference), [])).toEqual({ kind: "reference-taken" });
+    });
+
+    it("counts recorded attempts for one hashed address", async () => {
+      const before = Date.now() - 60_000;
+      expect(await intake.store.recentAttempts(attemptHash, before)).toBe(0);
+      await intake.store.recordAttempt(attemptHash);
+      await intake.store.recordAttempt(attemptHash);
+      expect(await intake.store.recentAttempts(attemptHash, before)).toBe(2);
+      expect(await intake.store.recentAttempts(attemptHash, Date.now() + 60_000)).toBe(0);
+    });
+
+    it("gives an upload link a browser can send a JPEG to with no key, then reads its size and first bytes", async () => {
+      const path = `pending/${randomUUID()}/1.jpg`;
+      const url = await intake.photos.uploadUrl(path);
+      const photo = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
+      const upload = await fetch(url, { method: "PUT", headers: { "content-type": "image/jpeg" }, body: photo });
+      expect(upload.ok, `upload answered ${String(upload.status)}`).toBe(true);
+      uploaded.push(path);
+      const check = await intake.photos.inspect(path);
+      expect(check?.bytes).toBe(photo.length);
+      expect(Array.from(check?.head ?? [])).toEqual([0xff, 0xd8, 0xff]);
+    });
+
+    it("refuses a second upload to the same link's path", async () => {
+      const path = `pending/${randomUUID()}/1.jpg`;
+      const photo = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]);
+      const first = await fetch(await intake.photos.uploadUrl(path), { method: "PUT", headers: { "content-type": "image/jpeg" }, body: photo });
+      expect(first.ok).toBe(true);
+      uploaded.push(path);
+      const again = await fetch(await intake.photos.uploadUrl(path), { method: "PUT", headers: { "content-type": "image/jpeg" }, body: photo });
+      expect(again.ok).toBe(false);
+    });
+
+    it("reports a photo that was never uploaded as missing", async () => {
+      expect(await intake.photos.inspect(`pending/${randomUUID()}/1.jpg`)).toBeNull();
+    });
   });
 });

@@ -81,8 +81,12 @@ npm ci
 | `app/components/navigation/` | Nav registry, header, phone menu, footer |
 | `app/assets/brand/`, `public/` | Wordmarks; favicon and home-screen icon |
 | `config/` | Build steps and the review-build switch (Node only) |
+| `app/intake/` | Estimate request rules shared by the form and the server: fields, limits, choices, references, service slugs |
+| `api/` | Vercel functions (server only): `estimate-uploads`, `estimate-requests` |
+| `server/intake/` | The functions' logic, settings and Supabase store (server only; never imported by browser code) |
+| `supabase/` | Database migrations and how to apply them |
 | `scripts/` | CSS Module declaration generator, review build |
-| `tests/unit/`, `tests/build-output/`, `tests/e2e/` | Vitest unit, Vitest build-output, Playwright |
+| `tests/unit/`, `tests/build-output/`, `tests/e2e/`, `tests/db/` | Vitest unit, Vitest build-output, Playwright, Vitest database tests (test Supabase project) |
 
 ## Routing and deployment
 
@@ -93,7 +97,22 @@ npm ci
 
 ## Environment contract
 
-The browser code has no environment variables. Database tests read only the `TEST_SUPABASE_` variables from `.env.local` (git-ignored; never production keys). App code may not read `import.meta.env` or `process.env` (enforced by ESLint). The build-output test fails if `process.env`, `SUPABASE`, `service_role` or `sk_live` appear in browser files. Server-only values will never use the `VITE_` prefix.
+The browser code has no environment variables. App code may not read `import.meta.env` or `process.env` (enforced by ESLint). The build-output test fails if `process.env`, `SUPABASE`, the other server key names, or the Supabase clients appear in browser files. Server-only values never use the `VITE_` prefix.
+
+The server functions (Phase 6) read these Vercel environment variables. Until every required one is set, they answer 503 and save nothing.
+
+| Variable | Production | Preview |
+| --- | --- | --- |
+| `SUPABASE_URL`, `SUPABASE_SECRET_KEY` | production Supabase project | test Supabase project |
+| `RESEND_API_KEY` | Resend key for the site | same |
+| `INTAKE_EMAIL_TO` | john@johnosbornrenovations.com | Chris |
+| `INTAKE_EMAIL_FROM` | chris@allencodeco.com | same |
+| `INTAKE_ALERT_TO` | Chris and John, comma-separated | Chris |
+| `INTAKE_HASH_SECRET` | a long random value | a different long random value |
+| `CRON_SECRET` | a long random value | a different long random value |
+| `INTAKE_ALLOWED_ORIGINS` | optional: the real domain(s), comma-separated, once live (Phase 8) | not needed |
+
+Each deployment also accepts requests from its own Vercel addresses (`VERCEL_URL`, `VERCEL_BRANCH_URL`, `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel provides). Database tests read only the `TEST_SUPABASE_` variables from `.env.local` (git-ignored; never production keys).
 
 ## Build baseline
 

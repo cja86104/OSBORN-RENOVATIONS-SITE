@@ -17,7 +17,20 @@ const KIB = 1024;
 function countRobotsMetas(html: string): number {
   return html.split('<meta name="robots"').length - 1;
 }
-const FORBIDDEN_IN_BROWSER_OUTPUT = ["process.env", "SUPABASE", "service_role", "sk_live"];
+// Server code and its key names (Phase 6) must never reach the browser.
+const FORBIDDEN_IN_BROWSER_OUTPUT = [
+  "process.env",
+  "SUPABASE",
+  "service_role",
+  "sk_live",
+  "RESEND_API_KEY",
+  "INTAKE_HASH_SECRET",
+  "CRON_SECRET",
+  "accept_estimate_request",
+  "createSignedUploadUrl",
+  "PostgrestClient",
+  "StorageClient",
+];
 
 async function exists(path: string): Promise<boolean> {
   try {
@@ -286,7 +299,12 @@ describe("static build output", () => {
       expect(words, `${file}: "Image coming soon" outside an image slot`).toBe(slots);
     }
     // Waiting for John's photos (Chris, 2026-12-16). Remove a line here when its photo is added.
-    expect(pending).toEqual(["about/index.html: Photo of John Osborn"]);
+    expect(pending.sort()).toEqual([
+      "about/index.html: Photo of John Osborn",
+      "index.html: Kitchen remodels",
+      "index.html: Bathroom remodels",
+      "index.html: Basement finishing",
+    ].sort());
   });
 
   it.runIf(PROJECTS.length === 0)("publishes no portfolio while there are no projects (also the state after the last one is removed)", async () => {

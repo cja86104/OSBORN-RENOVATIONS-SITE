@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
 import { PROJECT_RELEASES } from "./app/content/project-releases.ts";
 import { PROJECTS, assertPublishable } from "./app/content/projects.ts";
+import { SERVICE_EXHIBITS, exhibitPhoto } from "./app/content/service-exhibits.ts";
 import { SERVICES } from "./app/content/services.ts";
 import { PRERENDERED_PATHS } from "./app/site-routes.ts";
 import { IS_REVIEW_BUILD } from "./config/build-mode.ts";
@@ -20,6 +21,10 @@ assertPublishable(
 const photoProblems = photoFileProblems(PROJECTS, "public", readFileSync("docs/ASSET-REGISTER.md", "utf8"));
 if (photoProblems.length > 0) {
   throw new Error(`Project photos cannot be published:\n${photoProblems.join("\n")}`);
+}
+// Service exhibits may reference only explicitly selected, validated published project photos.
+for (const exhibit of SERVICE_EXHIBITS) {
+  exhibitPhoto(exhibit, PROJECTS);
 }
 
 export default {

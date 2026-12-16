@@ -35,7 +35,9 @@
 4. Add any waiting photo slots to the pending-slots list in `tests/build-output/static-output.test.ts`, so the gaps stay visible.
 5. `npm run verify`: the build stops with every problem listed if the entry or its photos are not ready.
 
-To unpublish: delete the entry, its release record and its photos, then rebuild. The page then returns the real 404, and every link to it (portfolio, home chapter, menu once the last project is gone) disappears. Copies others already downloaded cannot be recalled.
+**Built, Not Decorated Section 2 (16 December 2026):** the lead-service exhibits may use an explicitly selected gallery photo from a published project with the matching service. After steps 1-4, set the matching entry in `app/content/service-exhibits.ts` to the actual `projectSlug` and exact gallery `photoLabel`, and remove that exhibit's pending-slot test entry. The existing project checks still validate the release and asset files; the build additionally rejects invalid or missing exhibit selections. Do not choose a photo automatically or infer its subject. An exhibit with `selection: null` uses the approved image waiting slot.
+
+To unpublish: reset any exhibit reference to that project in `app/content/service-exhibits.ts` to `selection: null` and restore its pending-slot entry in the build-output test, delete the project entry, its release record and its photos, then rebuild. The page then returns the real 404, and every link to it (portfolio, home chapter, exhibits, menu once the last project is gone) disappears. Copies others already downloaded cannot be recalled.
 
 ## Decisions made during implementation
 

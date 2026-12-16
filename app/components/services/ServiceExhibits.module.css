@@ -1,0 +1,87 @@
+.section {
+  border-top: 2px solid var(--surface-control);
+  padding-block: var(--space-8) var(--space-9);
+}
+
+.content {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.content > h2 { max-width: 19ch; }
+
+.exhibits {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.exhibit {
+  display: grid;
+  grid-template-areas: "copy" "photo" "actions";
+  align-content: start;
+  gap: var(--space-5);
+  min-width: 0;
+  border-block-start: 1px solid var(--surface-control);
+  padding-block-start: var(--space-5);
+}
+
+.copy {
+  grid-area: copy;
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.copy h3 {
+  font-size: clamp(2rem, 4vw, 3.65rem);
+}
+
+.copy p { max-width: 48ch; }
+
+.mount {
+  grid-area: photo;
+  position: relative;
+  min-width: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--surface-control);
+  box-shadow: 4px 4px var(--surface-rule);
+}
+
+.mount::before, .mount::after {
+  position: absolute;
+  width: var(--space-5);
+  height: var(--space-5);
+  border-color: var(--surface-control);
+  border-style: solid;
+  pointer-events: none;
+  content: "";
+}
+
+.mount::before { inset: -1px auto auto -1px; border-width: 3px 0 0 3px; }
+.mount::after { inset: auto -1px -1px auto; border-width: 0 3px 3px 0; }
+
+.actions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.actions > a { max-width: 100%; overflow-wrap: anywhere; }
+.projectLink { display: inline-flex; align-items: center; min-height: var(--tap-target); font-weight: 700; }
+
+@media (min-width: 56em) {
+  .exhibits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-7); }
+  .exhibit:first-child {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: 1fr auto auto 1fr;
+    grid-template-areas: ". photo" "copy photo" "actions photo" ". photo";
+    align-items: center;
+    gap: var(--space-5) var(--space-7);
+  }
+  .exhibit:first-child .actions { align-self: start; }
+  .exhibit:not(:first-child) { grid-template-rows: minmax(8rem, auto) 1fr auto; }
+  .mount { padding: var(--space-4); }
+}

@@ -1,0 +1,171 @@
+# AGENTS.md — Osborn Renovations public website
+
+Client: Osborn Renovations (owner John Osborn), Carlisle PA general contractor.
+Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
+
+## Read first, every session
+
+1. Read [OSBORN-WEBSITE-BLUEPRINT.md](OSBORN-WEBSITE-BLUEPRINT.md) in full before any plan or edit. It is the build authority for this website.
+2. Read the doc for the current phase in [docs/](docs/) and the actual files you will touch.
+3. Confirm the currently authorized phase in blueprint §15 (Build status). Work only inside it.
+
+## Current phase
+
+Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](docs/PHASE-04-ANATOMY-OF-A-BUILD.md), design in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (approved), plan in docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md, direction in the prototype docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped). Package `three` 0.187.0 approved. Phase 5 (In the Making and portfolio) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-05-IN-THE-MAKING.md](docs/PHASE-05-IN-THE-MAKING.md), design in docs/superpowers/specs/2026-12-16-phase-05-in-the-making-design.md (approved), plan in docs/superpowers/plans/2026-12-16-phase-05-in-the-making.md. Phase 6 (estimate requests) was authorized by Chris on 16 December 2026: design in docs/superpowers/specs/2026-12-16-phase-06-estimate-requests-design.md (approved); packages `@supabase/postgrest-js` and `@supabase/storage-js` 2.120.1 approved (server functions and database tests only; Chris approved them on 16 December 2026 in place of `@supabase/supabase-js`, whose sign-in types fail the strict typecheck). Plan in docs/superpowers/plans/2026-12-16-phase-06-estimate-requests.md; database migrations in supabase/migrations (how to apply: supabase/README.md); `npm run test:db` runs against the TEST Supabase project only. Do not start a phase without Chris's go-ahead.
+
+**Approved visual refinement (16 December 2026):** Built, Not Decorated, an extension of accepted Phases 2–5. Chris authorized Section 3 after Sections 1 and 2; the service exhibits retain their approved image waiting slots. Section 3 (connected process and owner/contact closing) is implemented; acceptance requested. See docs/BUILT-NOT-DECORATED-SECTION-03.md, docs/superpowers/specs/2026-12-16-built-not-decorated-design.md and docs/superpowers/plans/2026-12-16-built-not-decorated.md. Preserve all 17 verified services, the accepted 3D renderer, portfolio release checks and independent Phase 6 intake. Stop for Chris before Section 4.
+
+## Hard rules (non-negotiable)
+
+- **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.
+- **Git:** never create branches, commit, push, merge or deploy. Chris does all Git and releases himself.
+- **No error suppression:** no `@ts-ignore`, `@ts-expect-error`, `as any`, unsafe casts, `eslint-disable`, `ignoreBuildErrors`, or skipped/weakened checks. Fix root causes.
+- **No fakes:** no mock data, placeholder content, fake success states, TODO implementations, invented Osborn facts (reviews, prices, years in business, licenses, locations), or generated images presented as real Osborn work.
+- **Complete files**, not snippets or diffs, unless Chris asks for a diff.
+- **Work in named sections and stop between each** for Chris to confirm. Smallest safe change; don't refactor what wasn't asked.
+- **Code-review findings are all fixed** — including "minor" ones. Nothing is deferred or ignored.
+- **Packages:** approved selections only (blueprint §03, D02). No new dependency, renderer, UI kit, analytics, AI SDK, provider or model change without Chris's approval. Verify exact compatible versions before installing.
+- **No machine-wide changes** (global Node, global npm packages, system settings) without Chris's permission.
+- **AI:** none in this website's scope. If AI is ever approved, providers are OpenRouter or Ollama only — never the Anthropic API/SDK directly.
+- **Secrets and data:** no secrets in Vite client variables, browser bundles, source maps, logs or the repo. No Contractor OS database access, keys, shared auth or app source in this repo. No client PII in URLs, analytics or logs.
+- **Website facts and wording:** every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md) and was confirmed by John Osborn. John has given standing approval to Chris's changes, so Chris approves the wording; there is no separate approval step (Chris, 2026-12-15). Never invent a fact; ask Chris.
+- **Image slots (Chris, 2026-12-16):** an image slot whose photo has not been supplied shows "Image coming soon". This is the only placeholder allowed, now and in future; text is never a placeholder.
+- **Assets:** never publish a client photo, logo, font or other asset without recorded permission and provenance in [docs/ASSET-REGISTER.md](docs/ASSET-REGISTER.md).
+- **Supabase (approved for Phase 6, the website's own projects only):** reviewed SQL migrations, RLS on every table, explicit grants to `service_role` for every new table (the project does not grant them automatically), private storage, direct access-denial tests (`npm run test:db`), no secret key in the browser.
+
+## Workflow
+
+Use the superpowers skills workflow (brainstorming → writing-plans → executing-plans / test-driven-development → requesting-code-review → verification-before-completion).
+
+For each section:
+1. Read relevant files, dependencies, callers and contracts first.
+2. Make the change.
+3. Read the changed files back.
+4. Run the real checks: lint, strict typecheck, relevant tests, optimized production build, and affected mobile/browser checks.
+5. Fix every failure at the root before claiming done. If something cannot be verified, say so.
+6. Record physical iPhone Safari results separately from emulation; never claim device results from emulation.
+
+## Handoff report (end of every section/phase)
+
+- Phase and status (planned / in progress / blocked / acceptance requested / accepted by Chris).
+- Exact paths of files created, changed and deleted, and why.
+- Commands run with exit codes and results; failures and root-cause fixes.
+- Blueprint gate-by-gate status, known limitations, unverified items, out-of-scope findings.
+- Then stop for Chris.
+
+## Keeping this file current
+
+Update this AGENTS.md whenever a change calls for it: new scripts or commands, an approved toolchain/version matrix, new docs to follow, a phase change, or a new locked decision. Keep blueprint §15 Build status and §16 Amendment history in step with accepted changes.
+
+## Stack (approved, D02)
+
+Node 24 LTS, npm, React + React DOM, Vite, strict TypeScript, React Router framework mode with prerendering, ESLint, Vitest, Playwright. Independent Vercel deployment; Vercel Node functions only when the Phase 6 intake is approved. Not Next.js.
+
+Exact versions are in README.md (Toolchain) and package.json. TypeScript stays on 6.0.x until typescript-eslint supports 7.
+
+Commands (full table in README.md):
+- `npm ci`: install exactly from the lockfile (run first whenever switching between Windows and Linux)
+- `npm run lint`, `npm run typecheck`, `npm run test`, `npm run test:build`: Codex's gates; `npm run verify` runs all four
+- `npm run test:e2e`: Playwright; builds and serves both the production build (desktop Chromium + emulated iPhone 15 WebKit) and the review build (menu tests); Chris runs it on Windows
+- `npm run build`: static output in `build/client`; `npm run dev`: dev server
+- `npm run css-types`: regenerates the `X.module.d.css.ts` declaration next to every CSS Module; run it after adding or renaming a class (typecheck fails while any is missing or stale)
+- `npm run build:review`: local-only build in `build-review/` that adds `/review/navigation`, where every nav item has a destination, and `/review/anatomy?stage=0..6` (one 3D stage, used to render the stills); view it with `node tests/e2e/serve.ts build-review/client 4174` (add `0.0.0.0` to open it from a phone on the same Wi-Fi). Never deploy it (it is gitignored, and a build-output test proves production contains none of it)
+
+- `npm run stills [browser path]`: renders the 14 Anatomy stills into `public/anatomy/` from the review build (run `npm run build:review` first). Rerun after any change to the model, its colours or its lighting, and check each still stays ≤ 120 KiB (build-output test)
+
+The project does not use Prettier or any other formatter: never run one (it rewraps lines the project keeps longer).
+
+Project layout:
+- `app/site-routes.ts`: the only list of prerendered paths (home, every entry in `CONTENT_PAGES`, 404). Add a path only when its approved route and content exist.
+- `app/content/`: `company.ts` (every Osborn fact; sources in docs/CONTENT-SOURCES.md), `pages.ts` (`CONTENT_PAGES`: published content pages, which drive routes, prerendering and navigation), page copy (`home.ts`, `services.ts`, `about.ts`, `privacy.ts`, `accessibility.ts`, `text-page.ts`) and `structured-data.ts` (home-page JSON-LD from verified facts only). To publish a page: add its copy and route file, then its `CONTENT_PAGES` entry.
+- `app/components/content/`: ContactBlock, ProcessSteps, TextPage (Privacy and Accessibility)
+- `app/content/anatomy.ts`: the Anatomy chapters (`BEATS`), section copy and caption (`ANATOMY`), trade legend
+- `app/anatomy/`: the 3D. `progress.ts` (scroll → progress 0–6), `house/` (the house as data, 2,848 pieces), `palette.ts` (every model colour), `timeline.ts` and `placement.ts` (pure functions of progress), `scene.ts`, `engine.ts` (renderer lifecycle), `frame-policy.ts`, `load.ts` (the only dynamic import), `stills.ts`
+- `app/components/anatomy/`: AnatomySection (chapters, sticky stage, stage buttons), AnatomyStage (blueprint drawing, live 3D or still; Show stills / Show in 3D / Try 3D again), BlueprintSketch, useAnatomyProgress
+- `app/content/photos.ts` (Photo, IMAGE_COMING_SOON, PHOTO_SIZES) and `app/components/content/ImageSlot.tsx`: every image slot, a photo or "Image coming soon"
+- `app/content/service-exhibits.ts` and `app/components/services/ServiceExhibits.tsx`: the three lead-service exhibits, using existing service copy and explicitly selected published project gallery photos only; the build validates each selection. Waiting slots are approved until photography is released.
+- `app/content/projects.ts` (PROJECTS, checkProjects, assertPublishable, cardPhoto, workPaths) and `app/content/project-releases.ts` (release IDs, read only by the build); `config/check-photos.ts` (photo files and asset-register rows, checked at build time)
+- `app/components/work/`: WorkGrid, ProjectPage, BeforeAfter (+ comparison.ts), InTheMaking; routes `work.tsx`, `work-project.tsx` (published only once projects exist), `review-work.tsx` (review build only)
+- `public/anatomy/`: the 14 generated stills (asset register), inserted only by script when shown
+- `app/routes.ts`, `app/root.tsx`, `app/routes/`: routes and pages. `root.tsx` wraps every page in the site shell (skip link, header, one `main`, footer) unless the route exports `handle = { siteShell: false }` (only the review page)
+- `app/styles/`: `tokens.css` (the only file with hex colours), `materials.css`, `typography.css`, `motion.css`, `responsive.css`, `global.css`; textures and their measured `manifest.json` in `app/styles/textures/`
+- `app/components/ui/` (Surface, DisplayHeading, Kicker, ButtonLink) and `app/components/navigation/` (nav registry, header, phone menu, footer)
+- `app/site-config.ts`: `CLIENT_PORTAL_URL`, null until a verified https portal address is approved (Phase 7)
+- `config/build-mode.ts`: `IS_REVIEW_BUILD`, read only on the Node side (route table and build config)
+- `config/finalize-static-output.ts`: build step that creates the root `404.html` and removes the SPA fallback
+- `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
+- `vercel.json`: static Vercel deployment of `build/client`, no rewrites
+- Relative TypeScript imports use explicit `.ts`/`.tsx` extensions.
+- Robots meta is set per route in `meta()`: every page stays `noindex, nofollow` until the real domain is live in Phase 8 (Chris, 2026-12-15, replacing the 11 December plan to open home in Phase 3); the not-found page keeps `noindex` permanently.
+- `engines.node` is `>=24 <25` (Vercel picks its own Node 24 patch); `.nvmrc` pins 24.24.0 locally.
+- Implementation decisions and the Vercel preview checklist are in docs/PHASE-01-FOUNDATION.md.
+
+Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Desktop.
+
+## Who runs what
+
+- **Codex** writes the files and runs install, lint, strict typecheck, unit tests and the production build in its Linux shell (this folder is mounted there).
+- **Chris's Windows runtime:** Node 24.24.0 via nvm-windows, npm 11.21.3 (confirmed 2026-12-11).
+- **Chris** runs the major test suites (full Playwright/browser runs, physical iPhone checks) on Windows, and does all Git: he adds the repo to Git and commits once the files are set up.
+- **Codex's Linux runtime:** Node 24.24.0 + npm 11.21.3 (same as Chris's Windows), installed only inside Codex's workspace (not on Chris's machine). If it's missing in a new session, recreate it outside this folder:
+  `mkdir -p $HOME/tools/node24 && npm install --no-save --prefix $HOME/tools/node24 node@24.24.0 npm@11.21.3`
+  then put `$HOME/tools/node24/node_modules/.bin` first on PATH and confirm `node --version` (v24.24.0) and `npm --version` (11.21.3) before running anything.
+- **Machines:** Chris is working on his laptop (folder `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`) from 14 December 2026. His desktop holds an older uncommitted copy: discard it before pulling there.
+- **node_modules is platform-specific.** Some build tools ship separate Linux and Windows binaries. The lockfile covers both, so whoever switches sides runs `npm ci` first: Chris before his Windows test runs, Codex before its Linux checks. `node_modules/` is never committed.
+
+## Server code (Phase 6)
+
+- Vercel functions live in `api/` (one thin file each) and their logic in `server/intake/` (tested with in-memory stores in `tests/unit/intake-accept.test.ts`; the real Supabase store in `tests/db/`).
+- Server code, and the `app/intake/` files it shares with the browser, import with `.js` endings, never `.ts`: Vercel compiles each file to JavaScript and keeps import paths as written. ESLint enforces it, and `app/intake/` files take no imports from the rest of `app/`.
+- Browser code never imports `server/` (ESLint), and the build-output test fails if server code or key names reach `build/client`.
+- Server settings come from Vercel environment variables only (README, Environment contract). A missing setting makes the functions answer 503 and save nothing.
+- Logs carry a stage and an error name or code only: never what a visitor typed.
+
+## Brand and design system (Phase 2)
+
+Osborn's identity is grey (John's crew calls him "Osborn grey"). The Osborn Grey palette (Chris, 11 December 2026): graphite #242526, granite #393A39, steel #565857, osborn-grey #828480, pewter #B4B6B2, concrete #D6D5D0, chalk #F0EFEB, plus the real Osborn wordmark and eagle emblem (recoloured only). Headlines Antonio 700, body Hanken Grotesk, both self-hosted. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent colour needs Chris's approval.
+
+Rules for every page and component:
+- Hex colours exist only in `app/styles/tokens.css` (test-enforced). Everything else uses the tokens.
+- Every section is a material (`Surface material="granite|steel|concrete|paper|graphite"`) and takes its text, muted-text, rule and focus colours from it (`--on-surface`, `--on-surface-muted`, `--surface-rule`, `--surface-focus`). Components never choose text colours on their own. A new text/surface pairing must pass the contrast test, including the measured texture extremes.
+- A changed texture must be re-measured and its manifest entry updated; the test fails on any hash mismatch.
+- Component styles live in the component's `.module.css` with a generated declaration (`npm run css-types`).
+- Buttons are square, at least 44 × 44 px, with a visible focus ring on every surface; control borders use `--surface-control`; motion is off under reduced motion.
+- Breakpoints that depend on text width are in em (the header switches at 64em), so they follow the visitor's default font size. `MobileMenu`'s `DESKTOP_QUERY` must match the header's breakpoint.
+- The home page is about 8 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
+- A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
+- Phones show a compact "Call" link beside Menu (the "Call or text" nav item); the footer shows the phone, "Carlisle, PA" and the line `PA Home Improvement Contractor Registration PA080439 · Insured` on every page.
+
+## Portfolio rules (Phase 5)
+
+- Image slots use `ImageSlot`: a supplied photo, or "Image coming soon" (the only placeholder allowed). A new waiting slot is added to the pending-slots list in `tests/build-output/static-output.test.ts`.
+- A project is published only with John's real details, his release and the homeowner's consent. Release and consent are recorded privately; `project-releases.ts` holds only IDs (`REL-YYYY-NNN`, never names or dates) and must never be imported by page or component code (unit test).
+- Project data is public: town only ("<Town>, PA"), never a homeowner name, street address, exact date, price or private link. The build stops on any `checkProjects` problem.
+- Every supplied photo is WebP under `public/work/<slug>/`, has alt text and a caption, and its `public/work/<slug>/<file>` path has a row in docs/ASSET-REGISTER.md before it ships (build check).
+- A before/after comparison only for a real matched pair with both photos supplied.
+- To unpublish: clear any reference to the project in `app/content/service-exhibits.ts` (set `selection: null` and restore the pending-slot test entry), delete the project entry, its release record and its photos, then rebuild.
+- Stand-in content lives only in tests and in the review-build route `/review/work`, labelled as a layout check.
+
+## Anatomy of a Build rules (Phase 4)
+
+- The 3D is an illustration, never presented as an Osborn project: the caption "Illustration, not an Osborn project" stays on the stage at all times.
+- Model and scene colours live only in `app/anatomy/palette.ts` (a unit test forbids colours elsewhere in `app/anatomy`). The four trade colours must equal the page tokens `--trade-hot`, `--trade-cold`, `--trade-power`, `--trade-air` (test-pinned).
+- After any change to the model, its colours or its lighting: `npm run build:review`, then `npm run stills`, and record the regenerated stills in docs/ASSET-REGISTER.md if their description changes.
+- three.js loads only through `app/anatomy/load.ts`; the home page's first download must never include it (build-output test). The 3D chunk budget is 250 KiB gzip; no model files.
+- Nothing may block the page while the 3D starts: no reflection maps (PMREM/RoomEnvironment froze the page for about a second), shaders compile in the background, and an e2e fails any freeze over 500 ms.
+- Draw only while the build is moving, on screen and in a visible tab; release every WebGL context on leave (e2e counts them). Placement is computed from progress alone, never step by step.
+- The stage's `data-anatomy` is `stills`, `loading` or `live`, and never `live` without a canvas.
+- Stage chapters and their service links come from `app/content/anatomy.ts`; a chapter may link only to a published service.
+
+## Public content rules (Phase 3)
+
+- Never write "licensed"/"licenced", "fully insured", "BBB", "accredited", ratings, stars, reviews or prices (a build-output test scans every page). Say "registered and insured". The BBB is mentioned only once Chris supplies the public profile link.
+- The email (`john@johnosbornrenovations.com`) appears only when `COMPANY.email.verified` is true; Chris sets it after confirming the mailbox sends and receives.
+- John's mailing address is private and never stored in this repository. Location on the site is "Carlisle, PA" only; the JSON-LD has no street address or postal code.
+- Downtown Harrisburg is not served (John); it is not stated on pages and belongs to the Phase 6 estimate form.
+- The Privacy page must stay true: if the site ever adds a form, analytics, cookies or an outside script, update `app/content/privacy.ts` first (the build-output test fails on cookies or outside scripts).
+- Project photos and John's photo only after an asset-register entry (see Portfolio rules).
+
+## Related, separate product
+
+Contractor OS — Osborn's licensed business app — lives in the separate `Osborn-Renovations-Primary` repo. It is reference-only from here: never modify it from this repo, and the website must build, run and deploy without it (blueprint §07).

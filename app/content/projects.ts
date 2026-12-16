@@ -42,8 +42,8 @@ export interface Project {
  * The published projects, newest first. Empty until John supplies a real project. Add an entry only
  * with John's real details, its release IDs in project-releases.ts (John's release and the
  * homeowner's consent, recorded privately), and an asset-register row for every supplied photo. The
- * build refuses a list that fails checkProjects. To unpublish: delete the entry, its release record
- * and its photos, then rebuild.
+ * build refuses a list that fails checkProjects. To unpublish: clear any reference in service-exhibits.ts,
+ * restore its pending-slot test entry, delete the project entry, its release record and its photos, then rebuild.
  */
 export const PROJECTS: readonly Project[] = [];
 

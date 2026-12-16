@@ -13,6 +13,8 @@ Builder: Chris Allen, Allen Code Co. (solo). Every "we" means Chris.
 
 Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026 ([docs/PHASE-01-FOUNDATION.md](docs/PHASE-01-FOUNDATION.md)). Phase 2 (Osborn Grey design system, layout and navigation) was accepted by Chris on 14 December 2026: see [docs/PHASE-02-DESIGN-SYSTEM.md](docs/PHASE-02-DESIGN-SYSTEM.md), design in docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md, plan in docs/superpowers/plans/2026-12-11-phase-02-design-system.md. Phase 3 (verified public content and editorial home) was accepted by Chris on 15 December 2026: see [docs/PHASE-03-PUBLIC-CONTENT.md](docs/PHASE-03-PUBLIC-CONTENT.md), design in docs/superpowers/specs/2026-12-15-phase-03-public-content-design.md, plan in docs/superpowers/plans/2026-12-15-phase-03-public-content.md. Phase 4 (Anatomy of a Build) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-04-ANATOMY-OF-A-BUILD.md](docs/PHASE-04-ANATOMY-OF-A-BUILD.md), design in docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md (approved), plan in docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md, direction in the prototype docs/design/2026-12-15-phase-04-prototype/ (reference only, never shipped). Package `three` 0.187.0 approved. Phase 5 (In the Making and portfolio) was accepted by Chris on 16 December 2026 (Vercel and physical iPhone checks passed): see [docs/PHASE-05-IN-THE-MAKING.md](docs/PHASE-05-IN-THE-MAKING.md), design in docs/superpowers/specs/2026-12-16-phase-05-in-the-making-design.md (approved), plan in docs/superpowers/plans/2026-12-16-phase-05-in-the-making.md. Phase 6 (estimate requests) was authorized by Chris on 16 December 2026: design in docs/superpowers/specs/2026-12-16-phase-06-estimate-requests-design.md (approved); packages `@supabase/postgrest-js` and `@supabase/storage-js` 2.120.1 approved (server functions and database tests only; Chris approved them on 16 December 2026 in place of `@supabase/supabase-js`, whose sign-in types fail the strict typecheck). Plan in docs/superpowers/plans/2026-12-16-phase-06-estimate-requests.md; database migrations in supabase/migrations (how to apply: supabase/README.md); `npm run test:db` runs against the TEST Supabase project only. Do not start a phase without Chris's go-ahead.
 
+**Approved visual refinement (16 December 2026):** Built, Not Decorated, an extension of accepted Phases 2–5. Chris authorized Section 3 after Sections 1 and 2; the service exhibits retain their approved image waiting slots. Section 3 (connected process and owner/contact closing) is implemented; acceptance requested. See docs/BUILT-NOT-DECORATED-SECTION-03.md, docs/superpowers/specs/2026-12-16-built-not-decorated-design.md and docs/superpowers/plans/2026-12-16-built-not-decorated.md. Preserve all 17 verified services, the accepted 3D renderer, portfolio release checks and independent Phase 6 intake. Stop for Chris before Section 4.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.
@@ -29,7 +31,7 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 - **Website facts and wording:** every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md) and was confirmed by John Osborn. John has given standing approval to Chris's changes, so Chris approves the wording; there is no separate approval step (Chris, 2026-12-15). Never invent a fact; ask Chris.
 - **Image slots (Chris, 2026-12-16):** an image slot whose photo has not been supplied shows "Image coming soon". This is the only placeholder allowed, now and in future; text is never a placeholder.
 - **Assets:** never publish a client photo, logo, font or other asset without recorded permission and provenance in [docs/ASSET-REGISTER.md](docs/ASSET-REGISTER.md).
-- **If Supabase is ever approved here:** reviewed SQL migrations, RLS on every table, private storage, direct access-denial tests, auth before any private data access, no service key in the browser.
+- **Supabase (approved for Phase 6, the website's own projects only):** reviewed SQL migrations, RLS on every table, explicit grants to `service_role` for every new table (the project does not grant them automatically), private storage, direct access-denial tests (`npm run test:db`), no secret key in the browser.
 
 ## Workflow
 
@@ -81,6 +83,7 @@ Project layout:
 - `app/anatomy/`: the 3D. `progress.ts` (scroll → progress 0–6), `house/` (the house as data, 2,848 pieces), `palette.ts` (every model colour), `timeline.ts` and `placement.ts` (pure functions of progress), `scene.ts`, `engine.ts` (renderer lifecycle), `frame-policy.ts`, `load.ts` (the only dynamic import), `stills.ts`
 - `app/components/anatomy/`: AnatomySection (chapters, sticky stage, stage buttons), AnatomyStage (blueprint drawing, live 3D or still; Show stills / Show in 3D / Try 3D again), BlueprintSketch, useAnatomyProgress
 - `app/content/photos.ts` (Photo, IMAGE_COMING_SOON, PHOTO_SIZES) and `app/components/content/ImageSlot.tsx`: every image slot, a photo or "Image coming soon"
+- `app/content/service-exhibits.ts` and `app/components/services/ServiceExhibits.tsx`: the three lead-service exhibits, using existing service copy and explicitly selected published project gallery photos only; the build validates each selection. Waiting slots are approved until photography is released.
 - `app/content/projects.ts` (PROJECTS, checkProjects, assertPublishable, cardPhoto, workPaths) and `app/content/project-releases.ts` (release IDs, read only by the build); `config/check-photos.ts` (photo files and asset-register rows, checked at build time)
 - `app/components/work/`: WorkGrid, ProjectPage, BeforeAfter (+ comparison.ts), InTheMaking; routes `work.tsx`, `work-project.tsx` (published only once projects exist), `review-work.tsx` (review build only)
 - `public/anatomy/`: the 14 generated stills (asset register), inserted only by script when shown
@@ -110,6 +113,14 @@ Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Deskt
 - **Machines:** Chris is working on his laptop (folder `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`) from 14 December 2026. His desktop holds an older uncommitted copy: discard it before pulling there.
 - **node_modules is platform-specific.** Some build tools ship separate Linux and Windows binaries. The lockfile covers both, so whoever switches sides runs `npm ci` first: Chris before his Windows test runs, Claude before its Linux checks. `node_modules/` is never committed.
 
+## Server code (Phase 6)
+
+- Vercel functions live in `api/` (one thin file each) and their logic in `server/intake/` (tested with in-memory stores in `tests/unit/intake-accept.test.ts`; the real Supabase store in `tests/db/`).
+- Server code, and the `app/intake/` files it shares with the browser, import with `.js` endings, never `.ts`: Vercel compiles each file to JavaScript and keeps import paths as written. ESLint enforces it, and `app/intake/` files take no imports from the rest of `app/`.
+- Browser code never imports `server/` (ESLint), and the build-output test fails if server code or key names reach `build/client`.
+- Server settings come from Vercel environment variables only (README, Environment contract). A missing setting makes the functions answer 503 and save nothing.
+- Logs carry a stage and an error name or code only: never what a visitor typed.
+
 ## Brand and design system (Phase 2)
 
 Osborn's identity is grey (John's crew calls him "Osborn grey"). The Osborn Grey palette (Chris, 11 December 2026): graphite #242526, granite #393A39, steel #565857, osborn-grey #828480, pewter #B4B6B2, concrete #D6D5D0, chalk #F0EFEB, plus the real Osborn wordmark and eagle emblem (recoloured only). Headlines Antonio 700, body Hanken Grotesk, both self-hosted. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent colour needs Chris's approval.
@@ -132,7 +143,7 @@ Rules for every page and component:
 - Project data is public: town only ("<Town>, PA"), never a homeowner name, street address, exact date, price or private link. The build stops on any `checkProjects` problem.
 - Every supplied photo is WebP under `public/work/<slug>/`, has alt text and a caption, and its `public/work/<slug>/<file>` path has a row in docs/ASSET-REGISTER.md before it ships (build check).
 - A before/after comparison only for a real matched pair with both photos supplied.
-- To unpublish: delete the entry, its release record and its photos, then rebuild.
+- To unpublish: clear any reference to the project in `app/content/service-exhibits.ts` (set `selection: null` and restore the pending-slot test entry), delete the project entry, its release record and its photos, then rebuild.
 - Stand-in content lives only in tests and in the review-build route `/review/work`, labelled as a layout check.
 
 ## Anatomy of a Build rules (Phase 4)

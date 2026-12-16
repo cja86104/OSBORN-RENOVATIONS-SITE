@@ -1,21 +1,21 @@
+import { Link } from "react-router";
 import { AnatomySection } from "../components/anatomy/AnatomySection.tsx";
 import { ContactBlock } from "../components/content/ContactBlock.tsx";
 import { ProcessSteps } from "../components/content/ProcessSteps.tsx";
+import { ServiceExplorer } from "../components/services/ServiceExplorer.tsx";
+import { ServiceExhibits } from "../components/services/ServiceExhibits.tsx";
 import { ButtonLink } from "../components/ui/ButtonLink.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
 import { InTheMaking } from "../components/work/InTheMaking.tsx";
+import { ABOUT } from "../content/about.ts";
 import { COMPANY } from "../content/company.ts";
 import { HOME } from "../content/home.ts";
 import { PROJECTS } from "../content/projects.ts";
-import { SERVICES } from "../content/services.ts";
 import { businessJsonLd } from "../content/structured-data.ts";
-import { PRERENDERED_PATHS } from "../site-routes.ts";
 import type { Route } from "./+types/home";
 import styles from "./home.module.css";
-
-const SERVICES_PAGE_PUBLISHED = PRERENDERED_PATHS.includes("/services");
 
 export function meta(): Route.MetaDescriptors {
   return [
@@ -27,7 +27,7 @@ export function meta(): Route.MetaDescriptors {
   ];
 }
 
-/** Home: granite opening → Anatomy of a Build (granite) → In the Making (paper, once projects exist) → steel promise → concrete services → paper process and contact. */
+/** Home: opening, Anatomy of a Build, service explorer, lead service exhibits, genuine work, process and owner/contact. */
 export default function Home() {
   return (
     <>
@@ -45,40 +45,13 @@ export default function Home() {
 
       <AnatomySection />
 
+      <ServiceExplorer />
+
+      <ServiceExhibits projects={PROJECTS} />
+
       <InTheMaking projects={PROJECTS} />
 
-      <Surface material="steel" className={styles.section}>
-        <figure className={`container ${styles.promise}`}>
-          <blockquote className={styles.quote}>
-            <p>{COMPANY.promise}</p>
-          </blockquote>
-          <figcaption className={styles.attribution}>{`${COMPANY.owner.name}, ${COMPANY.owner.title}`}</figcaption>
-        </figure>
-      </Surface>
-
-      <Surface material="concrete" className={styles.section}>
-        <div className={`container ${styles.stack}`}>
-          <Kicker>Services</Kicker>
-          <DisplayHeading level={2} size="section">
-            {HOME.services.heading}
-          </DisplayHeading>
-          <p className={styles.lead}>{HOME.services.intro}</p>
-          <ul className={styles.services}>
-            {SERVICES.map((service) => (
-              <li key={service.slug} className={service.lead ? styles.leadService : styles.service}>
-                {service.name}
-              </li>
-            ))}
-          </ul>
-          {SERVICES_PAGE_PUBLISHED && (
-            <ButtonLink to="/services" tone="on-light">
-              About our services
-            </ButtonLink>
-          )}
-        </div>
-      </Surface>
-
-      <Surface material="paper" className={styles.section}>
+      <Surface material="paper" id="construction-process" className={styles.section}>
         <div className={`container ${styles.stack}`}>
           <Kicker>From first call to final walkthrough</Kicker>
           <DisplayHeading level={2} size="section">
@@ -88,13 +61,24 @@ export default function Home() {
         </div>
       </Surface>
 
-      <Surface material="paper" className={`${styles.section} ${styles.contactSection}`}>
-        <div className={`container ${styles.stack}`}>
-          <Kicker>Contact</Kicker>
-          <DisplayHeading level={2} size="section">
-            {HOME.contact.heading}
-          </DisplayHeading>
-          <ContactBlock company={COMPANY} />
+      <Surface material="graphite" id="owner-and-contact" className={styles.section}>
+        <div className={`container ${styles.closingLayout}`}>
+          <div className={styles.owner}>
+            <figure className={styles.promise}>
+              <blockquote className={styles.quote}>
+                <p>{COMPANY.promise}</p>
+              </blockquote>
+              <figcaption className={styles.attribution}>{`${COMPANY.owner.name}, ${COMPANY.owner.title}`}</figcaption>
+            </figure>
+            <p className={styles.credentials}>{ABOUT.credentials}</p>
+            <Link to="/about" className={styles.ownerLink}>Read John's story</Link>
+          </div>
+          <div className={styles.contact}>
+            <DisplayHeading level={2} size="section">
+              {HOME.contact.heading}
+            </DisplayHeading>
+            <ContactBlock company={COMPANY} />
+          </div>
         </div>
       </Surface>
     </>

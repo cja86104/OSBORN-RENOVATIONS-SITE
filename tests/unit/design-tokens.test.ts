@@ -207,6 +207,19 @@ describe("materials", () => {
       expect(css.includes("var(--color-"), relative(APP_DIR, file)).toBe(false);
     }
   });
+
+  it("graphite explorer recesses and raised steel keep foreground, control and focus readable", async () => {
+    const surface = materialDeclarations(await readStyles("materials.css"), "graphite");
+    const foreground = paletteColour(surface.get("--on-surface"));
+    const border = paletteColour(surface.get("--surface-control"));
+    const focus = paletteColour(surface.get("--surface-focus"));
+    for (const token of ["--surface-recess", "--surface-raised"]) {
+      const background = paletteColour(surface.get(token));
+      expect(contrast(foreground, background), token).toBeGreaterThanOrEqual(4.5);
+      expect(contrast(border, background), token).toBeGreaterThanOrEqual(3);
+      expect(contrast(focus, background), token).toBeGreaterThanOrEqual(3);
+    }
+  });
 });
 
 describe("skip link", () => {

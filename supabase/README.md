@@ -2,7 +2,7 @@
 
 The website's own Supabase projects hold estimate requests (Phase 6). They are separate from
 the Contractor OS app's database. Only the website's server functions use them, with the secret
-key; visitors' browsers never connect to Supabase.
+key. Visitors' browsers hold no key: they only upload photos, through one-time links the server issues.
 
 | Project | Used by | Email goes to |
 | --- | --- | --- |

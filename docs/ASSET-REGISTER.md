@@ -34,6 +34,15 @@ Register as of Phase 4 (checked 15 December 2026 against the shipped files; Phas
 
 Design references (not shipped): `docs/design/2026-12-11-phase-02-mockup/` holds the approved Phase 2 mockup and its images.
 
+## Built, Not Decorated (16 December 2026)
+
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Service explorer schematic drawings | Allen Code Co. for Osborn Renovations; external geometry projected from the approved procedural house, interior marks from its framing, finishes and systems; no new photo or external asset | Code-generated illustrations only; not actual project or engineering drawings | Chris, 2026-12-16 (authorized Section 2 after Section 1) | Inline SVG from `app/components/services/ServicePlan.tsx` and `plan-geometry.ts`; no external file | Labelled schematic; associated real services and caption in HTML | No identifying data | Remove explorer and its drawing modules, rebuild |
+| Kitchen, bathroom and basement service exhibits | Specific released project gallery photos only, each selected by Chris through `app/content/service-exhibits.ts` | No photographs received or authorized in the repository; Chris approved "Image coming soon" slots on 16 December 2026 | Publication requires the existing project release and consent checks, with each supplied photo registered separately | No new files in Section 2 | Existing `ImageSlot` names its waiting state; supplied photo uses its approved alt text and caption | No image data published yet | Clear the corresponding selection and restore the pending-slot test entry before removing a project or photo; rebuild |
+
+`Built from the ground up.png` is the approved design conversation reference only (not shipped, and no depicted layout is a real project or approved engineering plan).
+
 ## Required record for a future published asset
 
 Asset identifier, source and owner, approved revision, intended public route(s), clear license or consent reference, approval date and reviewer, public derivative filename, relevant accessibility description, identifying-data review, and removal/revocation instructions. Never expose a private consent artifact or personal data in a public register. Verify the actual source, not a filename alone. If authorization cannot be established, do not publish.

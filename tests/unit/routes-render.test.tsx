@@ -2,6 +2,7 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import { ANATOMY } from "../../app/content/anatomy.ts";
+import { ABOUT } from "../../app/content/about.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 import { PROJECTS } from "../../app/content/projects.ts";
@@ -39,6 +40,12 @@ describe("home route", () => {
     expect(opening).toBeGreaterThan(0);
     expect(anatomy).toBeGreaterThan(opening);
     expect(promise).toBeGreaterThan(anatomy);
+    const explorer = html.indexOf('id="explore-services"');
+    expect(explorer).toBeGreaterThan(anatomy);
+    expect(explorer).toBeLessThan(promise);
+    const exhibits = html.indexOf('id="service-exhibits"');
+    expect(exhibits).toBeGreaterThan(explorer);
+    expect(exhibits).toBeLessThan(promise);
   });
 
   it("shows the In the Making chapter only once there are projects", () => {
@@ -51,6 +58,35 @@ describe("home route", () => {
     const html = renderAt("/");
     expect(html).toContain(escapeHtml(COMPANY.promise));
     expect(html).toContain("John Osborn, Owner");
+  });
+
+  it("ends the narrative with an ordered process, then John's promise and real contact options", () => {
+    const html = renderAt("/");
+    const exhibits = html.indexOf('id="service-exhibits"');
+    const process = html.indexOf('id="construction-process"');
+    const closing = html.indexOf('id="owner-and-contact"');
+    expect(process).toBeGreaterThan(exhibits);
+    expect(closing).toBeGreaterThan(process);
+    const timeline = html.slice(process, closing);
+    expect(timeline).toMatch(/<ol[^>]*>/);
+    expect(timeline.match(/<li\b/g)).toHaveLength(HOME.process.steps.length);
+    let previous = 0;
+    HOME.process.steps.forEach((step, index) => {
+      const title = timeline.indexOf(escapeHtml(step.title), previous);
+      expect(title).toBeGreaterThan(previous);
+      expect(timeline.indexOf(escapeHtml(step.text), title)).toBeGreaterThan(title);
+      expect(timeline).toContain(`>${String(index + 1).padStart(2, "0")}</span>`);
+      previous = title;
+    });
+    const owner = html.slice(closing);
+    expect(owner).toContain(escapeHtml(COMPANY.promise));
+    expect(owner).toContain(`${COMPANY.owner.name}, ${COMPANY.owner.title}`);
+    expect(owner).toContain(escapeHtml(ABOUT.credentials));
+    expect(owner).toContain('href="/about"');
+    expect(owner).toContain(`href="tel:${COMPANY.phone.tel}"`);
+    expect(owner.includes(`href="mailto:${COMPANY.email.address}"`)).toBe(COMPANY.email.verified);
+    expect(owner).toContain(escapeHtml(HOME.contact.heading));
+    expect(owner).not.toContain("data-image-pending");
   });
 
   it("shows the introduction, services, process and contact sections", () => {
