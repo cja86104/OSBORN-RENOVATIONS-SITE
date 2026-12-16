@@ -1,6 +1,6 @@
 # Phase 4 — Anatomy of a Build
 
-**State:** Authorized by Chris on 15 December 2026. Implemented by Claude on 15–16 December 2026 (laptop), in 8 tasks, stopping after each for Chris's Playwright run and commit. A fresh code review of the whole phase found 0 critical, 2 important and 11 minor issues; all 13 are fixed (below). Local gates pass after a clean install. Chris's Playwright run is green after the review fixes. **Acceptance requested:** waiting on Chris's Vercel check and physical iPhone check. The master blueprint controls this document.
+**State:** Authorized by Chris on 15 December 2026. Implemented by Claude on 15–16 December 2026 (laptop), in 8 tasks, stopping after each for Chris's Playwright run and commit. A fresh code review of the whole phase found 0 critical, 2 important and 11 minor issues; all 13 are fixed (below). Local gates pass after a clean install. Chris's Playwright run is green after the review fixes, and his Vercel and physical iPhone checks passed ("it works perfectly on both desktop and mobile. could not be any better"). **Accepted by Chris on 16 December 2026.** The master blueprint controls this document.
 
 - Design (approved by Chris, 15 December 2026): [docs/superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md](superpowers/specs/2026-12-15-phase-04-anatomy-of-a-build-design.md)
 - Plan (8 tasks; executed natively, stopping after each for Chris): [docs/superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md](superpowers/plans/2026-12-15-phase-04-anatomy-of-a-build.md)
@@ -95,16 +95,16 @@
 | Real interactive geometry, not a video | Passed: 2,848 pieces drawn live by three.js |
 | Input updates the right stage, copy and service links | Passed: scroll and stage buttons drive one progress value; e2e checks the button and the model's own stage |
 | Interrupt works (no separate reset, §05.1 amendment) | Passed: placement from progress alone; a jump mid-move settles on the chosen stage (unit and e2e) |
-| Mobile scroll stays native | Passed in emulation: no pinned or locked scroll, no sideways scrolling at 320–1280 px. Physical iPhone: Chris |
+| Mobile scroll stays native | Passed: no pinned or locked scroll, no sideways scrolling at 320–1280 px (emulation); physical iPhone passed (Chris, 16 December 2026) |
 | Keyboard, reduced motion and failure states | Passed: stage buttons and toggles by keyboard with focus kept; reduced motion; no WebGL, broken 3D code, context loss with "Try 3D again" |
 | Resources disposed, no idle rendering | Passed: WebGL contexts counted and all released on leave; drawing only while moving, on screen and in a visible tab (unit) |
 | Graphics-off route gives the same public information | Passed: stills mode and the no-JavaScript page carry every chapter, service link and the caption |
 | Bundle and asset results recorded | Passed (above) |
 | Fresh code review, every finding resolved | Done: 13 of 13 (16 December 2026) |
 | Playwright e2e after review fixes (Chris, Windows) | Passed: green, 16 December 2026 |
-| Vercel deployment | Pending: Chris |
-| Physical iPhone Safari: scroll the whole build, cutaway, dusk, stage buttons, "Show stills", rotate, leave and return to home, no sideways scrolling; smoothness by eye | Pending: Chris |
-| Phase acceptance | Pending: Chris |
+| Vercel deployment | Checked by Chris, 16 December 2026: works on desktop and mobile |
+| Physical iPhone Safari: scroll the whole build, cutaway, dusk, stage buttons, "Show stills", rotate, leave and return to home, no sideways scrolling; smoothness by eye | Passed (Chris, 16 December 2026): "it works perfectly on both desktop and mobile. could not be any better". Smoothness judged by eye (recorded exception); no frame-time numbers |
+| Phase acceptance | **Accepted by Chris, 16 December 2026** |
 
 ## Open (not blocking)
 
