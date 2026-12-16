@@ -1,0 +1,19 @@
+.band {
+  padding-block: var(--space-9) var(--space-8);
+}
+
+.bandContent {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-5);
+}
+
+.intro {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.section {
+  padding-block: var(--space-9);
+}

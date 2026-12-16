@@ -1,0 +1,101 @@
+import { renderToString } from "react-dom/server";
+import { createRoutesStub } from "react-router";
+import { describe, expect, it } from "vitest";
+import { ProjectPage } from "../../app/components/work/ProjectPage.tsx";
+import { WorkGrid } from "../../app/components/work/WorkGrid.tsx";
+import type { Photo } from "../../app/content/photos.ts";
+import type { Project } from "../../app/content/projects.ts";
+import WorkProject, { meta as projectMeta } from "../../app/routes/work-project.tsx";
+import Work, { meta as workMeta } from "../../app/routes/work.tsx";
+
+// Test-only data: describes no real job.
+const PHOTO: Photo = { src: "/work/test/after-720.webp", width: 720, height: 480, alt: "Test after photo" };
+const BEFORE: Photo = { src: "/work/test/before-720.webp", width: 720, height: 480, alt: "Test before photo" };
+
+function fixture(slug: string, changes: Partial<Project> = {}): Project {
+  return {
+    slug,
+    title: `Test project ${slug}`,
+    summary: `Test summary ${slug}.`,
+    services: ["kitchens", "plumbing"],
+    town: "Mechanicsburg, PA",
+    story: ["First test paragraph.", "Second test paragraph."],
+    photos: [
+      { label: "Test finished room", photo: PHOTO, caption: "Test caption one." },
+      { label: "Test detail", photo: null, caption: "Test caption two." },
+    ],
+    comparison: null,
+    release: { owner: "Test owner release", homeowner: "Test homeowner consent" },
+    ...changes,
+  };
+}
+
+function render(element: React.ReactElement, path = "/"): string {
+  const Stub = createRoutesStub([{ path, Component: () => element }]);
+  return renderToString(<Stub initialEntries={[path]} />);
+}
+
+describe("portfolio grid", () => {
+  it("shows each project's title, town, summary and link", () => {
+    const html = render(<WorkGrid projects={[fixture("a"), fixture("b")]} />);
+    for (const slug of ["a", "b"]) {
+      expect(html).toContain(`Test project ${slug}`);
+      expect(html).toContain(`Test summary ${slug}.`);
+      expect(html).toContain(`href="/work/${slug}"`);
+    }
+    expect(html).toContain("Mechanicsburg, PA");
+  });
+
+  it("shows the first photo, or Image coming soon when the project has none yet", () => {
+    expect(render(<WorkGrid projects={[fixture("a")]} />)).toContain('src="/work/test/after-720.webp"');
+    const waiting = render(<WorkGrid projects={[fixture("a", { photos: [] })]} />);
+    expect(waiting).toContain(">Image coming soon<");
+    expect(waiting).toContain('data-image-pending="Test project a"');
+  });
+});
+
+describe("project page", () => {
+  it("shows the title, town, services by name with links, and the whole story", () => {
+    const html = render(<ProjectPage project={fixture("a")} />);
+    expect(html).toMatch(/<h1[^>]*>.*Test project a.*<\/h1>/s);
+    expect(html).toContain("Mechanicsburg, PA");
+    expect(html).toMatch(/href="\/services#kitchens"[^>]*>Kitchen remodels</);
+    expect(html).toMatch(/href="\/services#plumbing"[^>]*>Plumbing</);
+    expect(html).toContain("First test paragraph.");
+    expect(html).toContain("Second test paragraph.");
+  });
+
+  it("shows every photo with its caption, and Image coming soon for one not supplied yet (Review Focus 1)", () => {
+    const html = render(<ProjectPage project={fixture("a")} />);
+    expect(html).toContain('alt="Test after photo"');
+    expect(html).toContain("Test caption one.");
+    expect(html).toContain("Test caption two.");
+    expect(html).toContain('data-image-pending="Test detail"');
+  });
+
+  it("shows no comparison without a real pair (Review Focus 2)", () => {
+    const html = render(<ProjectPage project={fixture("a")} />);
+    expect(html).not.toContain('role="slider"');
+    expect(html).not.toContain(BEFORE.src);
+  });
+});
+
+describe("portfolio routes", () => {
+  it("keep the portfolio out of search engines with its own title and description", () => {
+    const tags = workMeta();
+    expect(tags).toContainEqual({ title: "Our Work | Osborn Renovations" });
+    expect(tags).toContainEqual({ name: "robots", content: "noindex, nofollow" });
+    expect(tags.some((tag) => "name" in tag && tag.name === "description")).toBe(true);
+  });
+
+  it("render the portfolio page with its heading", () => {
+    const Stub = createRoutesStub([{ path: "/work", Component: Work }]);
+    expect(renderToString(<Stub initialEntries={["/work"]} />)).toMatch(/<h1[^>]*>Our Work<\/h1>/);
+  });
+
+  it("show the not-found page for an unknown project", () => {
+    const Stub = createRoutesStub([{ path: "/work/:slug", Component: WorkProject }]);
+    expect(renderToString(<Stub initialEntries={["/work/no-such-project"]} />)).toContain("Page not found");
+    expect(projectMeta({ params: { slug: "no-such-project" } })).toContainEqual({ title: "Page not found" });
+  });
+});

@@ -1,0 +1,58 @@
+.band {
+  padding-block: var(--space-9) var(--space-8);
+}
+
+.bandContent {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  overflow-wrap: anywhere;
+}
+
+.services {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.services a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  color: var(--on-surface);
+  font-weight: 700;
+}
+
+.services a:focus-visible {
+  outline: var(--focus-ring-width) solid var(--surface-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.story {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 62ch;
+  font-size: 1.125rem;
+}
+
+.story p {
+  margin: 0;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6);
+}
