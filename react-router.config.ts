@@ -1,8 +1,19 @@
 import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
+import { PROJECT_RELEASES } from "./app/content/project-releases.ts";
+import { PROJECTS, assertPublishable } from "./app/content/projects.ts";
+import { SERVICES } from "./app/content/services.ts";
 import { PRERENDERED_PATHS } from "./app/site-routes.ts";
 import { IS_REVIEW_BUILD } from "./config/build-mode.ts";
 import { finalizeStaticOutput } from "./config/finalize-static-output.ts";
+
+// A project list that fails its checks (a street address, an unknown service, a missing release
+// record) stops the build here, before anything is published.
+assertPublishable(
+  PROJECTS,
+  SERVICES.map((service) => service.slug),
+  PROJECT_RELEASES,
+);
 
 export default {
   ssr: false,

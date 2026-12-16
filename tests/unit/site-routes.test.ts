@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { PRIMARY_NAV, availableNavItems } from "../../app/components/navigation/nav-items.ts";
 import { CONTENT_PAGES } from "../../app/content/pages.ts";
-import { PROJECTS, type Project } from "../../app/content/projects.ts";
+import { PROJECTS, type Project, workPaths } from "../../app/content/projects.ts";
 import { PRERENDERED_PATHS, prerenderedPaths } from "../../app/site-routes.ts";
 
 const WITHOUT_PROJECTS = ["/", "/services", "/about", "/privacy", "/accessibility", "/404"];
@@ -17,7 +17,6 @@ function fixture(slug: string): Project {
     story: ["Test paragraph."],
     photos: [],
     comparison: null,
-    release: { owner: "Test owner release", homeowner: "Test homeowner consent" },
   };
 }
 
@@ -26,9 +25,8 @@ function navLabels(paths: readonly string[]): string[] {
 }
 
 describe("PRERENDERED_PATHS", () => {
-  it("lists home, every content page and the not-found page", () => {
-    expect(PRERENDERED_PATHS).toEqual(WITHOUT_PROJECTS);
-    expect(PRERENDERED_PATHS).toEqual(["/", ...CONTENT_PAGES.map((page) => page.path), "/404"]);
+  it("lists home, every content page, the portfolio (once there are projects) and the not-found page", () => {
+    expect(PRERENDERED_PATHS).toEqual(["/", ...CONTENT_PAGES.map((page) => page.path), ...workPaths(PROJECTS), "/404"]);
   });
 
   it("follows the project list", () => {

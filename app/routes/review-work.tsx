@@ -63,7 +63,6 @@ const STAND_IN: Project = {
     after: illustration("complete", "Complete"),
     caption: "Stand-in pair: framing as before, complete as after.",
   },
-  release: { owner: "Review build only", homeowner: "Review build only" },
 };
 
 const STAND_IN_NO_PHOTOS: Project = {
@@ -89,7 +88,7 @@ export default function ReviewWork() {
           <DisplayHeading level={2} size="section">
             Portfolio grid
           </DisplayHeading>
-          <WorkGrid projects={[STAND_IN, STAND_IN_NO_PHOTOS]} />
+          <WorkGrid projects={[STAND_IN, STAND_IN_NO_PHOTOS]} headingLevel={3} />
         </div>
       </Surface>
       <ProjectPage project={STAND_IN} />

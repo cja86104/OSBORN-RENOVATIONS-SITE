@@ -22,7 +22,7 @@ export function InTheMaking({ projects }: { projects: readonly Project[] }) {
         <DisplayHeading level={2} size="section">
           {HOME.inTheMaking.heading}
         </DisplayHeading>
-        <WorkGrid projects={projects.slice(0, SHOWN)} />
+        <WorkGrid projects={projects.slice(0, SHOWN)} headingLevel={3} />
         <ButtonLink to="/work" tone="on-light">
           {HOME.inTheMaking.linkLabel}
         </ButtonLink>

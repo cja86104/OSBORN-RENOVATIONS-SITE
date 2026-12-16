@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 import { ANATOMY, BEATS } from "../../app/content/anatomy.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
+import { PROJECTS, workPaths } from "../../app/content/projects.ts";
 
 // Run through `npm run test:build`, which builds first.
 const CLIENT_DIR = join(import.meta.dirname, "..", "..", "build", "client");
@@ -72,14 +73,18 @@ describe("static build output", () => {
 
   it("only published HTML documents are emitted", async () => {
     const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html")).sort();
-    expect(htmlFiles).toEqual([
-      "404.html",
-      "about/index.html",
-      "accessibility/index.html",
-      "index.html",
-      "privacy/index.html",
-      "services/index.html",
-    ]);
+    const portfolio = workPaths(PROJECTS).map((path) => `${path.slice(1)}/index.html`);
+    expect(htmlFiles).toEqual(
+      [
+        "404.html",
+        "about/index.html",
+        "accessibility/index.html",
+        "index.html",
+        "privacy/index.html",
+        "services/index.html",
+        ...portfolio,
+      ].sort(),
+    );
   });
 
   it("gives every page its own title, keeps it out of search and shows the phone and registration", async () => {
@@ -277,7 +282,7 @@ describe("static build output", () => {
     expect(pending).toEqual(["about/index.html: Photo of John Osborn"]);
   });
 
-  it("publishes no portfolio while there are no projects (also the state after the last one is removed)", async () => {
+  it.runIf(PROJECTS.length === 0)("publishes no portfolio while there are no projects (also the state after the last one is removed)", async () => {
     expect(await exists(join(CLIENT_DIR, "work"))).toBe(false);
     for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
       const html = await readClientFile(file);

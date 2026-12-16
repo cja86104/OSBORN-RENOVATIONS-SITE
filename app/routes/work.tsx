@@ -31,7 +31,7 @@ export default function Work() {
       </Surface>
       <Surface material="paper" className={styles.section}>
         <div className="container">
-          <WorkGrid projects={PROJECTS} />
+          <WorkGrid projects={PROJECTS} headingLevel={2} />
         </div>
       </Surface>
     </>

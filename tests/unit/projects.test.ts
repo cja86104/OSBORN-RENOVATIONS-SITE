@@ -1,8 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { PROJECTS, type Project, checkProjects, workPaths } from "../../app/content/projects.ts";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { PROJECT_RELEASES } from "../../app/content/project-releases.ts";
+import {
+  PROJECTS,
+  type Project,
+  type ProjectRelease,
+  assertPublishable,
+  checkProjects,
+  workPaths,
+} from "../../app/content/projects.ts";
 import { SERVICES } from "../../app/content/services.ts";
 
 const SERVICE_SLUGS = SERVICES.map((service) => service.slug);
+const RELEASE: ProjectRelease = { owner: "REL-2027-001", homeowner: "REL-2027-002" };
+
+/** Release references for each fixture slug (test-only IDs). */
+function releasesFor(...slugs: string[]): Record<string, ProjectRelease> {
+  return Object.fromEntries(slugs.map((slug) => [slug, RELEASE]));
+}
 
 // Test-only data: describes no real job.
 function fixture(slug: string, changes: Partial<Project> = {}): Project {
@@ -15,72 +31,96 @@ function fixture(slug: string, changes: Partial<Project> = {}): Project {
     story: ["Test paragraph."],
     photos: [{ label: "After", photo: null, caption: "Test caption." }],
     comparison: null,
-    release: { owner: "Test owner release", homeowner: "Test homeowner consent" },
     ...changes,
   };
 }
 
 describe("project checks", () => {
   it("passes a complete project", () => {
-    expect(checkProjects([fixture("a")], SERVICE_SLUGS)).toEqual([]);
+    expect(checkProjects([fixture("a")], SERVICE_SLUGS, releasesFor("a"))).toEqual([]);
   });
 
   it("passes the real project list", () => {
-    expect(checkProjects(PROJECTS, SERVICE_SLUGS)).toEqual([]);
+    expect(checkProjects(PROJECTS, SERVICE_SLUGS, PROJECT_RELEASES)).toEqual([]);
   });
 
   it("rejects a duplicate slug", () => {
-    expect(checkProjects([fixture("a"), fixture("a")], SERVICE_SLUGS).join(" ")).toContain("a: duplicate slug");
+    expect(checkProjects([fixture("a"), fixture("a")], SERVICE_SLUGS, releasesFor("a")).join(" ")).toContain("a: duplicate slug");
   });
 
   it("rejects a slug that is not lower-case words joined by hyphens", () => {
     for (const slug of ["Kitchen", "kitchen remodel", "kitchen--remodel", "-kitchen", ""]) {
-      expect(checkProjects([fixture(slug)], SERVICE_SLUGS), slug).not.toEqual([]);
+      expect(checkProjects([fixture(slug)], SERVICE_SLUGS, releasesFor(slug)), slug).not.toEqual([]);
     }
   });
 
   it("rejects an unknown service", () => {
-    expect(checkProjects([fixture("a", { services: ["roofing-and-more"] })], SERVICE_SLUGS).join(" ")).toContain(
+    expect(checkProjects([fixture("a", { services: ["roofing-and-more"] })], SERVICE_SLUGS, releasesFor("a")).join(" ")).toContain(
       "a: unknown service roofing-and-more",
     );
   });
 
   it("rejects a project with no service", () => {
-    expect(checkProjects([fixture("a", { services: [] })], SERVICE_SLUGS)).not.toEqual([]);
+    expect(checkProjects([fixture("a", { services: [] })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
   });
 
   it("accepts only a town and PA, never a street address", () => {
     for (const town of ["Carlisle, PA", "Mechanicsburg, PA", "Camp Hill, PA", "New Cumberland, PA"]) {
-      expect(checkProjects([fixture("a", { town })], SERVICE_SLUGS), town).toEqual([]);
+      expect(checkProjects([fixture("a", { town })], SERVICE_SLUGS, releasesFor("a")), town).toEqual([]);
     }
     for (const town of ["12 Main St, Carlisle, PA", "Carlisle", "Carlisle, Pennsylvania", "Carlisle, PA 17013", ""]) {
-      expect(checkProjects([fixture("a", { town })], SERVICE_SLUGS), town).not.toEqual([]);
+      expect(checkProjects([fixture("a", { town })], SERVICE_SLUGS, releasesFor("a")), town).not.toEqual([]);
     }
   });
 
   it("rejects empty words", () => {
     for (const changes of [{ title: " " }, { summary: "" }, { story: [] }, { story: ["Fine.", " "] }]) {
-      expect(checkProjects([fixture("a", changes)], SERVICE_SLUGS), JSON.stringify(changes)).not.toEqual([]);
+      expect(checkProjects([fixture("a", changes)], SERVICE_SLUGS, releasesFor("a")), JSON.stringify(changes)).not.toEqual([]);
     }
   });
 
   it("rejects a photo without alt text or a caption", () => {
     const photo = { src: "/work/a/after-720.webp", width: 720, height: 480, alt: "" };
-    expect(checkProjects([fixture("a", { photos: [{ label: "After", photo, caption: "Caption." }] })], SERVICE_SLUGS)).not.toEqual([]);
-    expect(checkProjects([fixture("a", { photos: [{ label: "After", photo: null, caption: "" }] })], SERVICE_SLUGS)).not.toEqual([]);
+    expect(checkProjects([fixture("a", { photos: [{ label: "After", photo, caption: "Caption." }] })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
+    expect(checkProjects([fixture("a", { photos: [{ label: "After", photo: null, caption: "" }] })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
   });
 
   it("rejects a comparison photo without alt text, or a comparison without a caption", () => {
     const good = { src: "/work/a/before-720.webp", width: 720, height: 480, alt: "Before" };
     const noAlt = { ...good, alt: "" };
-    expect(checkProjects([fixture("a", { comparison: { before: good, after: good, caption: "Caption." } })], SERVICE_SLUGS)).toEqual([]);
-    expect(checkProjects([fixture("a", { comparison: { before: noAlt, after: good, caption: "Caption." } })], SERVICE_SLUGS)).not.toEqual([]);
-    expect(checkProjects([fixture("a", { comparison: { before: good, after: good, caption: "" } })], SERVICE_SLUGS)).not.toEqual([]);
+    expect(checkProjects([fixture("a", { comparison: { before: good, after: good, caption: "Caption." } })], SERVICE_SLUGS, releasesFor("a"))).toEqual([]);
+    expect(checkProjects([fixture("a", { comparison: { before: noAlt, after: good, caption: "Caption." } })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
+    expect(checkProjects([fixture("a", { comparison: { before: good, after: good, caption: "" } })], SERVICE_SLUGS, releasesFor("a"))).not.toEqual([]);
   });
 
-  it("rejects a project without John's release or the homeowner's consent recorded", () => {
-    expect(checkProjects([fixture("a", { release: { owner: "", homeowner: "Consent" } })], SERVICE_SLUGS)).not.toEqual([]);
-    expect(checkProjects([fixture("a", { release: { owner: "Release", homeowner: " " } })], SERVICE_SLUGS)).not.toEqual([]);
+  it("needs release references for each project, kept as opaque IDs, never names or dates", () => {
+    expect(checkProjects([fixture("a")], SERVICE_SLUGS, {}).join(" ")).toContain("a: no release record");
+    for (const owner of ["John Osborn, 2027-01-05", "", "REL-27-1", "rel-2027-001"]) {
+      expect(checkProjects([fixture("a")], SERVICE_SLUGS, { a: { ...RELEASE, owner } }), owner).not.toEqual([]);
+    }
+    expect(checkProjects([fixture("a")], SERVICE_SLUGS, { a: { ...RELEASE, homeowner: "Jane Smith" } })).not.toEqual([]);
+  });
+
+  it("stops a publish with every problem listed", () => {
+    expect(() => {
+      assertPublishable([fixture("a", { town: "12 Main St, Carlisle, PA" }), fixture("a")], SERVICE_SLUGS, releasesFor("a"));
+    }).toThrow(/Project list cannot be published:\n.*a: duplicate slug.*\n?/s);
+    expect(() => {
+      assertPublishable([fixture("a")], SERVICE_SLUGS, releasesFor("a"));
+    }).not.toThrow();
+  });
+});
+
+describe("release records", () => {
+  it("are imported by no page or component code, so they never reach the browser", () => {
+    const appDir = join(import.meta.dirname, "../../app");
+    const files = readdirSync(appDir, { recursive: true, encoding: "utf8" }).filter(
+      (file) => /\.(ts|tsx)$/.test(file) && !file.endsWith("project-releases.ts"),
+    );
+    expect(files.length).toBeGreaterThan(20);
+    for (const file of files) {
+      expect(readFileSync(join(appDir, file), "utf8"), file).not.toMatch(/(from|import)\s*\(?\s*["'][^"']*project-releases/);
+    }
   });
 });
 

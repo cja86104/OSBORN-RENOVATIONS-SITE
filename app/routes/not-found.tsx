@@ -1,10 +1,10 @@
+import type { MetaDescriptor } from "react-router";
 import { ButtonLink } from "../components/ui/ButtonLink.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
-import type { Route } from "./+types/not-found";
 import styles from "./not-found.module.css";
 
-export function meta(): Route.MetaDescriptors {
+export function meta(): MetaDescriptor[] {
   // The not-found page is never indexed, including after the site goes public in Phase 3.
   return [{ title: "Page not found" }, { name: "robots", content: "noindex" }];
 }

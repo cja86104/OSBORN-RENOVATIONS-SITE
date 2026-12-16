@@ -25,7 +25,6 @@ function fixture(slug: string, changes: Partial<Project> = {}): Project {
       { label: "Test detail", photo: null, caption: "Test caption two." },
     ],
     comparison: null,
-    release: { owner: "Test owner release", homeowner: "Test homeowner consent" },
     ...changes,
   };
 }
@@ -37,7 +36,7 @@ function render(element: React.ReactElement, path = "/"): string {
 
 describe("portfolio grid", () => {
   it("shows each project's title, town, summary and link", () => {
-    const html = render(<WorkGrid projects={[fixture("a"), fixture("b")]} />);
+    const html = render(<WorkGrid headingLevel={2} projects={[fixture("a"), fixture("b")]} />);
     for (const slug of ["a", "b"]) {
       expect(html).toContain(`Test project ${slug}`);
       expect(html).toContain(`Test summary ${slug}.`);
@@ -46,9 +45,16 @@ describe("portfolio grid", () => {
     expect(html).toContain("Mechanicsburg, PA");
   });
 
+  it("titles cards at the level it is given: h2 on the portfolio page, h3 under a chapter heading", () => {
+    expect(render(<WorkGrid projects={[fixture("a")]} headingLevel={2} />)).toMatch(/<h2[^>]*>.*Test project a.*<\/h2>/s);
+    const nested = render(<WorkGrid projects={[fixture("a")]} headingLevel={3} />);
+    expect(nested).toMatch(/<h3[^>]*>.*Test project a.*<\/h3>/s);
+    expect(nested).not.toContain("<h2");
+  });
+
   it("shows the first photo, or Image coming soon when the project has none yet", () => {
-    expect(render(<WorkGrid projects={[fixture("a")]} />)).toContain('src="/work/test/after-720.webp"');
-    const waiting = render(<WorkGrid projects={[fixture("a", { photos: [] })]} />);
+    expect(render(<WorkGrid headingLevel={2} projects={[fixture("a")]} />)).toContain('src="/work/test/after-720.webp"');
+    const waiting = render(<WorkGrid headingLevel={2} projects={[fixture("a", { photos: [] })]} />);
     expect(waiting).toContain(">Image coming soon<");
     expect(waiting).toContain('data-image-pending="Test project a"');
   });
@@ -103,6 +109,6 @@ describe("portfolio routes", () => {
   it("show the not-found page for an unknown project", () => {
     const Stub = createRoutesStub([{ path: "/work/:slug", Component: WorkProject }]);
     expect(renderToString(<Stub initialEntries={["/work/no-such-project"]} />)).toContain("Page not found");
-    expect(projectMeta({ params: { slug: "no-such-project" } })).toContainEqual({ title: "Page not found" });
+    expect(projectMeta({ location: { pathname: "/work/no-such-project" } })).toContainEqual({ title: "Page not found" });
   });
 });

@@ -16,7 +16,6 @@ function fixture(slug: string): Project {
     story: ["Test paragraph."],
     photos: [],
     comparison: null,
-    release: { owner: "Test owner release", homeowner: "Test homeowner consent" },
   };
 }
 
@@ -38,6 +37,9 @@ describe("In the Making on the home page", () => {
       expect(html).toContain(`href="/work/${slug}"`);
     }
     expect(html).not.toContain('href="/work/d"');
+    // The chapter heading is an h2, so the cards sit under it as h3s.
+    expect(html).toMatch(/<h3[^>]*>.*Test project a.*<\/h3>/s);
+    expect((html.match(/<h2/g) ?? []).length).toBe(1);
     expect(html).toMatch(new RegExp(`href="/work"[^>]*>${HOME.inTheMaking.linkLabel}<`));
   });
 

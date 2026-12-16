@@ -4,6 +4,9 @@ import { anchorRatio, progressFromChapters } from "../../anatomy/progress.ts";
 /** Chapters that drive the build carry this attribute (every stage after The plan). */
 export const STAGE_CHAPTER_ATTRIBUTE = "data-stage-chapter";
 
+/** How often the chapters' place on the page is checked for layout changes without a scroll. */
+const LAYOUT_CHECK_MS = 500;
+
 /** The anchor line in viewport pixels for the current viewport. */
 export function anchorLine(): number {
   const emPx = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
@@ -39,18 +42,29 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
     // The chapters can move without a scroll or resize: content above them changes height when the
-    // fonts arrive or text rewraps. The page body's size changes with any of that, and so do the chapters'.
+    // fonts arrive or text rewraps. Where they start on the page is checked twice a second (one cheap
+    // read) rather than by observing the page body, whose resize observer tripped WebKit's
+    // "ResizeObserver loop" error when one page replaced another.
     const layout = new ResizeObserver(schedule);
-    layout.observe(document.body);
     for (const chapter of stageChapters(root)) {
       layout.observe(chapter);
     }
+    const pageTop = (): number => root.getBoundingClientRect().top + scrollY;
+    let lastTop = pageTop();
+    const moved = setInterval(() => {
+      const top = pageTop();
+      if (top !== lastTop) {
+        lastTop = top;
+        schedule();
+      }
+    }, LAYOUT_CHECK_MS);
     void document.fonts.ready.then(schedule);
     return () => {
       stopped = true;
       removeEventListener("scroll", schedule);
       removeEventListener("resize", schedule);
       layout.disconnect();
+      clearInterval(moved);
       if (frame !== 0) {
         cancelAnimationFrame(frame);
       }

@@ -1,5 +1,15 @@
 import type { Photo } from "./photos.ts";
 
+/**
+ * A project's release references: opaque IDs ("REL-2027-001") pointing into Chris's private log of
+ * John's release and the homeowner's consent. The records live in project-releases.ts, which page
+ * code never imports.
+ */
+export interface ProjectRelease {
+  readonly owner: string;
+  readonly homeowner: string;
+}
+
 /** One photo place on a project page: the photo once supplied, otherwise "Image coming soon". */
 export interface ProjectPhoto {
   /** What the photo shows ("Finished kitchen"); named to screen readers while it waits. */
@@ -26,29 +36,31 @@ export interface Project {
   readonly photos: readonly ProjectPhoto[];
   /** A real matched before/after pair, only when both photos are supplied. */
   readonly comparison: { readonly before: Photo; readonly after: Photo; readonly caption: string } | null;
-  /**
-   * Who released the project for publication and when, as references only (for example
-   * "John Osborn, 2027-01-05"); the documents themselves stay private, outside this repository.
-   */
-  readonly release: { readonly owner: string; readonly homeowner: string };
 }
 
 /**
  * The published projects, newest first. Empty until John supplies a real project. Add an entry only
- * with John's real details, his release and the homeowner's consent recorded, and an asset-register
- * row for every supplied photo. To unpublish: delete the entry and its photos, then rebuild.
+ * with John's real details, its release IDs in project-releases.ts (John's release and the
+ * homeowner's consent, recorded privately), and an asset-register row for every supplied photo. The
+ * build refuses a list that fails checkProjects. To unpublish: delete the entry, its release record
+ * and its photos, then rebuild.
  */
 export const PROJECTS: readonly Project[] = [];
 
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const TOWN = /^[A-Z][A-Za-z .'-]*, PA$/;
+const RELEASE_ID = /^REL-\d{4}-\d{3}$/;
 
 function blank(text: string): boolean {
   return text.trim() === "";
 }
 
 /** Every problem with the project list, as "<slug>: <problem>"; empty when it can be published. */
-export function checkProjects(projects: readonly Project[], serviceSlugs: readonly string[]): string[] {
+export function checkProjects(
+  projects: readonly Project[],
+  serviceSlugs: readonly string[],
+  releases: Readonly<Record<string, ProjectRelease>>,
+): string[] {
   const problems: string[] = [];
   const known = new Set(serviceSlugs);
   const seen = new Set<string>();
@@ -98,11 +110,26 @@ export function checkProjects(projects: readonly Project[], serviceSlugs: readon
         problem("comparison needs alt text on both photos and a caption");
       }
     }
-    if (blank(project.release.owner) || blank(project.release.homeowner)) {
-      problem("John's release and the homeowner's consent must both be recorded");
+    const release = Object.hasOwn(releases, project.slug) ? releases[project.slug] : undefined;
+    if (release === undefined) {
+      problem("no release record (John's release and the homeowner's consent) in project-releases.ts");
+    } else if (!RELEASE_ID.test(release.owner) || !RELEASE_ID.test(release.homeowner)) {
+      problem('release references must be IDs like "REL-2027-001", never names or dates');
     }
   }
   return problems;
+}
+
+/** Stops a build whose project list cannot be published, listing every problem. */
+export function assertPublishable(
+  projects: readonly Project[],
+  serviceSlugs: readonly string[],
+  releases: Readonly<Record<string, ProjectRelease>>,
+): void {
+  const problems = checkProjects(projects, serviceSlugs, releases);
+  if (problems.length > 0) {
+    throw new Error(`Project list cannot be published:\n${problems.join("\n")}`);
+  }
 }
 
 /** The portfolio's paths: none while there are no projects, otherwise /work and one page per project. */

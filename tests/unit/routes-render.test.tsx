@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { ANATOMY } from "../../app/content/anatomy.ts";
 import { COMPANY } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
+import { PROJECTS } from "../../app/content/projects.ts";
 import { SERVICES } from "../../app/content/services.ts";
 import { businessJsonLd } from "../../app/content/structured-data.ts";
 import Home, { meta as homeMeta } from "../../app/routes/home.tsx";
@@ -40,9 +41,10 @@ describe("home route", () => {
     expect(promise).toBeGreaterThan(anatomy);
   });
 
-  it("has no In the Making chapter while there are no projects", () => {
-    expect(renderAt("/")).not.toContain(HOME.inTheMaking.kicker);
-    expect(renderAt("/")).not.toContain('href="/work"');
+  it("shows the In the Making chapter only once there are projects", () => {
+    const html = renderAt("/");
+    expect(html.includes(HOME.inTheMaking.kicker)).toBe(PROJECTS.length > 0);
+    expect(html.includes('href="/work"')).toBe(PROJECTS.length > 0);
   });
 
   it("shows John's promise, attributed to him", () => {
