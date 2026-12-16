@@ -1,6 +1,6 @@
 # Phase 6 — Estimate requests: design
 
-**Status:** approved by Chris, 16 December 2026, including the package `@supabase/supabase-js` (builder check done; Chris answered its four open questions the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (Phase 6, §07, §08.1–08.3, §10, D07) and CLAUDE.md. Builds on the accepted Phases 1–5.
+**Status:** approved by Chris, 16 December 2026, including the package `@supabase/supabase-js`, replaced the same day with Chris's approval by `@supabase/postgrest-js` and `@supabase/storage-js` 2.120.1 (supabase-js's sign-in types fail the strict typecheck) (builder check done; Chris answered its four open questions the same day). Authority: OSBORN-WEBSITE-BLUEPRINT.md (Phase 6, §07, §08.1–08.3, §10, D07) and CLAUDE.md. Builds on the accepted Phases 1–5.
 
 ## 1. Intent
 
@@ -61,7 +61,7 @@ Let a customer ask John for an estimate from the website at any hour, with photo
 - Two new Supabase projects for the website, separate from the app's: **production** (Pro, US East) and **test**. Each one's URL and server key as Vercel environment variables (server only; production values on the main deployment, test values on previews), and the SQL migrations applied to both.
 - The Vercel project on **Pro** (scheduled jobs every few minutes).
 - A Resend API key for the website (server only) allowed to send from chris@allencodeco.com.
-- Package approval: `@supabase/supabase-js` (server functions only). Resend is called over HTTPS with no package.
+- Package approval: `@supabase/postgrest-js` and `@supabase/storage-js` (server functions only; approved 16 December 2026 in place of `@supabase/supabase-js`). Resend is called over HTTPS with no package.
 - Until these exist, the form is built and tested but switched off: the page is not published and "Request an Estimate" does not appear (no fake form).
 
 ## 8. Left to the builder

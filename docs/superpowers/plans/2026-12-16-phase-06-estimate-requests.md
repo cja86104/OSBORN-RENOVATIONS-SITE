@@ -6,7 +6,7 @@
 
 **Architecture:** Shared pure rules (`app/intake/`) validate on both sides. Vercel functions in `api/` (Node runtime, Web `Request`/`Response` handlers) do the server work through small interfaces (`server/intake/`): a store (Supabase), a photo store (Supabase Storage, private bucket), a mailer (Resend over `fetch`). The database does the single-step save in one SQL function with a unique operation ID. Scheduled functions retry email and delete expired data. The page is published only when the build flag `OSBORN_INTAKE=on` is set (the review build always sets it).
 
-**Tech Stack:** React 19.3.1, React Router 8.5.4 (prerender), TypeScript 6.0.3 strict, Vercel Functions (Node 24) and Cron (Vercel Pro), Supabase Postgres + Storage via `@supabase/supabase-js` (server only, approved 2026-12-16), Resend HTTP API, Vitest 5, Playwright 1.66.
+**Tech Stack:** React 19.3.1, React Router 8.5.4 (prerender), TypeScript 6.0.3 strict, Vercel Functions (Node 24) and Cron (Vercel Pro), Supabase Postgres + Storage via `@supabase/postgrest-js` and `@supabase/storage-js` 2.120.1 (server only, approved 2026-12-16 in place of `@supabase/supabase-js`), Resend HTTP API, Vitest 5, Playwright 1.66.
 
 **Spec:** docs/superpowers/specs/2026-12-16-phase-06-estimate-requests-design.md
 
@@ -18,7 +18,7 @@
 - Photos: at most 4; the browser converts each to JPEG ≤ 2000 px on the long side; the server accepts only JPEG (magic bytes `FF D8 FF`) of at most 3 MB each, in the request's own upload folder.
 - Email from `chris@allencodeco.com` to John (production) or Chris (previews); alert to Chris and John after 24 h still failing; requests and photos deleted 2 years after arrival.
 - Downtown Harrisburg: accepted and flagged "Downtown Harrisburg (not served)" in John's email; the customer is not refused or warned.
-- No CAPTCHA, analytics or outside service beyond Vercel, Supabase and Resend; one new package only: `@supabase/supabase-js`, pinned exactly.
+- No CAPTCHA, analytics or outside service beyond Vercel, Supabase and Resend; new packages only `@supabase/postgrest-js` and `@supabase/storage-js`, pinned exactly (added in Task 3).
 - Every page `noindex, nofollow`; no type assertions, `eslint-disable`, `@ts-*`; hex colours only in `tokens.css`; never run Prettier.
 - Claude runs lint, typecheck, unit, build and build:review (fresh workspace copy); Chris runs `npm run test:e2e` and `npm run test:db` on Windows and does all Git.
 
@@ -62,7 +62,7 @@
 
 ### Task 3: Database
 
-**Files:** Create `supabase/migrations/20261216000001_estimate_requests.sql`, `supabase/README.md` (how Chris applies migrations to production and test), `vitest.config.ts` (project `db`), `package.json` (`"test:db": "vitest run --project db"`), `tests/db/intake.test.ts`.
+**Files:** Create `supabase/migrations/20261216000001_estimate_requests.sql`, `supabase/README.md` (how Chris applies migrations to production and test), `vitest.config.ts` (project `db`), `package.json` (`"test:db": "vitest run --project db"`; dependencies `@supabase/postgrest-js` and `@supabase/storage-js` 2.120.1, exact), `tests/db/intake.test.ts`.
 
 **Interfaces — Produces (SQL):**
 - Tables `estimate_requests` (id uuid pk, reference text unique, operation_id uuid unique, created_at, delete_after = created_at + 2 years, source_path, name, phone, email, location, service, description, timeline, budget, privacy_notice_version, downtown_harrisburg boolean), `estimate_request_photos` (id, request_id fk on delete cascade, storage_path unique, bytes, position 1–4), `estimate_deliveries` (id, request_id fk cascade, destination text check in ('email'), state text check in ('pending','sent','failed'), attempts int, next_attempt_at, last_attempt_at, last_error_category, provider_message_id, alerted_at, unique(request_id, destination)), `intake_attempts` (ip_hash text, at timestamptz).
@@ -77,7 +77,7 @@
 
 ### Task 4: Accepting a request on the server
 
-**Files:** Add dependency `@supabase/supabase-js` (exact, current release, recorded in README toolchain). Create `server/intake/config.ts`, `server/intake/store.ts` (Supabase implementation of `IntakeStore` and `PhotoStore`), `server/intake/accept.ts`, `api/estimate-uploads.ts`, `api/estimate-requests.ts`; modify `tsconfig.json` (include `api/**/*`, `server/**/*`), `eslint.config.js` if needed, `tests/build-output/static-output.test.ts` (no server module or key name in `build/client`); Test `tests/unit/intake-accept.test.ts`.
+**Files:** Create `server/intake/config.ts`, `server/intake/store.ts` (Supabase implementation of `IntakeStore` and `PhotoStore`), `server/intake/accept.ts`, `api/estimate-uploads.ts`, `api/estimate-requests.ts`; modify `tsconfig.json` (include `api/**/*`, `server/**/*`), `eslint.config.js` if needed, `tests/build-output/static-output.test.ts` (no server module or key name in `build/client`); Test `tests/unit/intake-accept.test.ts`.
 
 **Interfaces — Produces:**
 - `readIntakeConfig(env: Record<string, string | undefined>): IntakeConfig | null` (null when any of `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `INTAKE_EMAIL_TO`, `INTAKE_EMAIL_FROM`, `INTAKE_ALERT_TO`, `INTAKE_ALLOWED_ORIGINS`, `INTAKE_HASH_SECRET`, `CRON_SECRET` is missing).
@@ -86,7 +86,7 @@
 - `handleUploads(request: Request, deps): Promise<Response>` and `handleRequest(request: Request, deps): Promise<Response>` in `accept.ts`; the `api/` files only build deps from config and call them. JSON in and out; responses `{ reference }` (200/201), `{ errors }` (422), `{ error: "rate-limited" }` (429), `{ error: "unavailable" }` (503), `{ error: "forbidden" }` (403).
 - Rules: origin must be in `INTAKE_ALLOWED_ORIGINS`; body ≤ 64 KB; honeypot field `website` non-empty → 422 without saving; `startedAt` < 3 s before now → 422; ≤ 5 attempts per IP hash (HMAC-SHA256 with `INTAKE_HASH_SECRET`) per 10 minutes and 20 per day → 429; photo paths must be exactly `pending/<operationId>/<1..n>.jpg`, each present, ≤ 3 MB and starting `FF D8 FF`.
 
-- [ ] Step 1: Failing unit tests with in-memory fakes of both stores: valid → 201 with reference; same operation ID again → 200 same reference; each invalid field → 422 with its message (from Task 2); missing photo, 3 MB + 1 byte photo, PNG bytes, another operation's path → 422 "photos" and nothing accepted (Review Focus 2); store throws → 503 and nothing else attempted (Review Focus 3); wrong origin → 403; honeypot/too-fast → 422; sixth attempt in 10 min → 429; config missing → 503; response bodies never echo the submitted fields. Build output: `build/client` contains none of `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `server/intake`, `supabase-js`.
+- [ ] Step 1: Failing unit tests with in-memory fakes of both stores: valid → 201 with reference; same operation ID again → 200 same reference; each invalid field → 422 with its message (from Task 2); missing photo, 3 MB + 1 byte photo, PNG bytes, another operation's path → 422 "photos" and nothing accepted (Review Focus 2); store throws → 503 and nothing else attempted (Review Focus 3); wrong origin → 403; honeypot/too-fast → 422; sixth attempt in 10 min → 429; config missing → 503; response bodies never echo the submitted fields. Build output: `build/client` contains none of `SUPABASE_SECRET_KEY`, `RESEND_API_KEY`, `server/intake`, `postgrest-js`, `storage-js`.
 - [ ] Step 2: `npm run test` → FAIL.
 - [ ] Step 3: Implement; `api/*.ts` export `POST` handlers.
 - [ ] Step 4: `npm run verify` → exit 0.

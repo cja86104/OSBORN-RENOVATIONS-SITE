@@ -15,9 +15,9 @@ Independent public website by Allen Code Co., designed around The Anatomy of a B
 - [Asset register](docs/ASSET-REGISTER.md): reference and publication permissions.
 - [Security review checklist](docs/SECURITY-REVIEW-CHECKLIST.md): required verification.
 
-Phases 0 to 5 are accepted (Phase 3, verified public content and editorial home, on 15 December 2026). Phase 4 (Anatomy of a Build) was accepted on 16 December 2026. Phase 5 (In the Making and portfolio) was accepted on 16 December 2026. Phase 6 awaits Chris's go-ahead. The site has a home page (John's headline, promise, the Anatomy of a Build, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. The Anatomy of a Build is a live 3D house (three.js) that builds itself as the visitor scrolls, loaded only when its section comes near, with stills and a blueprint drawing whenever 3D is unavailable or declined. About has John's portrait slot, showing "Image coming soon" until his photo arrives (the only placeholder allowed). The portfolio (`/work`, a page per project, a before/after slider and a home-page chapter) is built and publishes itself with the first real project; until then none of it appears. There are no forms, analytics, cookies, server routes or environment variables.
+Phases 0 to 5 are accepted (Phase 3, verified public content and editorial home, on 15 December 2026). Phase 4 (Anatomy of a Build) was accepted on 16 December 2026. Phase 5 (In the Making and portfolio) was accepted on 16 December 2026. Phase 6 (estimate requests) is in progress (docs/superpowers/plans/2026-12-16-phase-06-estimate-requests.md); until it is switched on the site has no form. The site has a home page (John's headline, promise, the Anatomy of a Build, services, how a job runs, contact), Services, About, Privacy and Accessibility pages and a real 404 page, all kept out of search engines until the real domain is live in Phase 8. Every Osborn fact comes from `app/content/company.ts` (sources in docs/CONTENT-SOURCES.md). The header links to Services and About, with a Call or text button (a compact Call link beside Menu on phones); the footer shows the phone, Carlisle, PA and the PA Home Improvement Contractor Registration. The Anatomy of a Build is a live 3D house (three.js) that builds itself as the visitor scrolls, loaded only when its section comes near, with stills and a blueprint drawing whenever 3D is unavailable or declined. About has John's portrait slot, showing "Image coming soon" until his photo arrives (the only placeholder allowed). The portfolio (`/work`, a page per project, a before/after slider and a home-page chapter) is built and publishes itself with the first real project; until then none of it appears. There are no forms, analytics, cookies, server routes or environment variables.
 
-## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2, three.js in Phase 4)
+## Toolchain (Phase 1, verified 2026-12-11; fonts added in Phase 2, three.js in Phase 4, Supabase clients in Phase 6)
 
 | Layer | Version |
 | --- | --- |
@@ -33,6 +33,7 @@ Phases 0 to 5 are accepted (Phase 3, verified public content and editorial home,
 | @types/react / @types/react-dom / @types/node | 19.3.3 / 19.3.0 / 24.19.5 |
 | @fontsource/antonio / @fontsource-variable/hanken-grotesk | 5.3.1 / 5.3.1 (OFL-1.1, approved 2026-12-11) |
 | three / @types/three | 0.187.0 / 0.187.0 (MIT; approved by Chris 2026-12-15 for Phase 4; types are dev-only) |
+| @supabase/postgrest-js / @supabase/storage-js | 2.120.1 / 2.120.1 (MIT; approved by Chris 2026-12-16 for Phase 6; server functions and database tests only, never in the browser. Used instead of `@supabase/supabase-js`, whose sign-in types fail this project's strict typecheck under TypeScript 6) |
 
 All versions are exact (`save-exact`). Add or change a package only with Chris's approval.
 
@@ -60,6 +61,7 @@ npm ci
 | `npm run test:build` | Builds, then checks the static output (Vitest `build-output` project) |
 | `npm run test:e2e` | Builds and serves the production build (port 4173) and the review build (port 4174), then runs Playwright: routing tests on desktop Chromium and emulated iPhone 15 WebKit against production, menu tests on the same two engines against the review build. Every test also fails on page errors, console errors or failed asset requests. First run: `npx playwright install chromium webkit` |
 | `npm run verify` | lint, typecheck, unit tests and build-output tests in sequence |
+| `npm run test:db` | Database tests (Vitest `db` project) against the TEST Supabase project only: needs `TEST_SUPABASE_URL`, `TEST_SUPABASE_SECRET_KEY` and `TEST_SUPABASE_PUBLISHABLE_KEY` in `.env.local` and the migrations applied there (supabase/README.md). Fails, rather than skipping, when the keys are missing. Not part of `verify` |
 
 ## Folder layout
 
@@ -91,7 +93,7 @@ npm ci
 
 ## Environment contract
 
-Phase 1 has no environment variables. App code may not read `import.meta.env` or `process.env` (enforced by ESLint). The build-output test fails if `process.env`, `SUPABASE`, `service_role` or `sk_live` appear in browser files. Server-only values will never use the `VITE_` prefix.
+The browser code has no environment variables. Database tests read only the `TEST_SUPABASE_` variables from `.env.local` (git-ignored; never production keys). App code may not read `import.meta.env` or `process.env` (enforced by ESLint). The build-output test fails if `process.env`, `SUPABASE`, `service_role` or `sk_live` appear in browser files. Server-only values will never use the `VITE_` prefix.
 
 ## Build baseline
 
