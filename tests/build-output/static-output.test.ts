@@ -276,6 +276,15 @@ describe("static build output", () => {
     expect(pending).toEqual(["about/index.html: Photo of John Osborn"]);
   });
 
+  it("publishes no portfolio while there are no projects (also the state after the last one is removed)", async () => {
+    expect(await exists(join(CLIENT_DIR, "work"))).toBe(false);
+    for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
+      const html = await readClientFile(file);
+      expect(html.includes('href="/work'), `${file} links to /work`).toBe(false);
+      expect(html.includes("Our Work"), `${file} shows Our Work`).toBe(false);
+    }
+  });
+
   it("ships no source maps", async () => {
     const maps = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".map"));
     expect(maps).toEqual([]);
