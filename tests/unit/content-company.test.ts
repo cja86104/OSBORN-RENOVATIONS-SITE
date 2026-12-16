@@ -30,8 +30,8 @@ describe("COMPANY (John's confirmed facts, 15 December 2026)", () => {
     expect(COMPANY.phone).toEqual({ display: "717-701-5458", tel: "+17177015458", text: true });
   });
 
-  it("keeps the email unverified until the mailbox is confirmed", () => {
-    expect(COMPANY.email).toEqual({ address: "john@johnosbornrenovations.com", verified: false });
+  it("shows John's confirmed email", () => {
+    expect(COMPANY.email).toEqual({ address: "john@johnosbornrenovations.com", verified: true });
   });
 
   it("shows the location as city and state only, with confirmed hours and area", () => {

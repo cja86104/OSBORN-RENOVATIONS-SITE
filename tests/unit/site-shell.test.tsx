@@ -9,7 +9,7 @@ import { COMPANY, type CompanyFacts } from "../../app/content/company.ts";
 
 const PHONE = { display: "717-701-5458", tel: "+17177015458" };
 const CALL_ITEM: NavItem = { label: "Call or text", href: "tel:+17177015458", external: true, emphasis: "button", kind: "phone" };
-const VERIFIED: CompanyFacts = { ...COMPANY, email: { address: COMPANY.email.address, verified: true } };
+const UNVERIFIED: CompanyFacts = { ...COMPANY, email: { address: COMPANY.email.address, verified: false } };
 
 const TWO_ITEMS: readonly NavItem[] = [
   { label: "Services", href: "/services", external: false, emphasis: "link", kind: "page" },
@@ -74,11 +74,11 @@ describe("SiteFooter", () => {
     expect(html).toContain("© Osborn Renovations LLC");
   });
 
-  it("hides the email until the mailbox is confirmed, then shows it", () => {
-    expect(render(<SiteFooter items={[]} legal={[]} company={COMPANY} />)).not.toContain("johnosbornrenovations.com");
-    expect(render(<SiteFooter items={[]} legal={[]} company={VERIFIED} />)).toContain(
+  it("shows John's confirmed email, and hides it whenever the mailbox is unconfirmed", () => {
+    expect(render(<SiteFooter items={[]} legal={[]} company={COMPANY} />)).toContain(
       'href="mailto:john@johnosbornrenovations.com"',
     );
+    expect(render(<SiteFooter items={[]} legal={[]} company={UNVERIFIED} />)).not.toContain("johnosbornrenovations.com");
   });
 
   it("never lists the phone among the page links", () => {

@@ -118,17 +118,23 @@ describe("static build output", () => {
     expect(descriptions.size, "unique descriptions").toBe(pages.length);
   });
 
-  it("makes no claim John has not confirmed and shows no unverified email", async () => {
+  it("makes no claim John has not confirmed", async () => {
     // Whole words, so "decorating" or "upstairs" never trip it.
     const forbidden = /\b(licensed|licenced|fully insured|bbb|accredited|ratings?|stars?)\b/i;
     for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
       const html = await readClientFile(file);
       expect(html, `${file} claim`).not.toMatch(forbidden);
       expect(html, `${file} review link`).not.toMatch(/href="\/review/);
-      if (!COMPANY.email.verified) {
-        expect(html, `${file} email`).not.toContain(COMPANY.email.address);
-      }
     }
+  });
+
+  it("shows John's email in every contact block and in the home page's business details", async () => {
+    for (const file of ["index.html", "about/index.html", "services/index.html"]) {
+      expect(await readClientFile(file), file).toContain('href="mailto:john@johnosbornrenovations.com"');
+    }
+    const match = /<script type="application\/ld\+json">([^<]+)<\/script>/.exec(await readClientFile("index.html"));
+    const parsed: unknown = JSON.parse(match?.[1] ?? "null");
+    expect(parsed).toMatchObject({ email: "john@johnosbornrenovations.com" });
   });
 
   it("describes the business for search engines on the home page only", async () => {

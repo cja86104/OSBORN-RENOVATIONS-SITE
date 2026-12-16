@@ -82,11 +82,11 @@ describe("privacy and accessibility pages", () => {
     });
   }
 
-  it("lists the email for contact only once the mailbox is confirmed", () => {
-    const verified: CompanyFacts = { ...COMPANY, email: { address: COMPANY.email.address, verified: true } };
-    expect(render("/privacy", Privacy)).not.toContain("johnosbornrenovations.com");
-    expect(render("/privacy", () => <TextPage copy={PRIVACY} company={verified} />)).toContain(
-      `href="mailto:${COMPANY.email.address}"`,
+  it("lists the email for contact only while the mailbox is confirmed", () => {
+    const unverified: CompanyFacts = { ...COMPANY, email: { address: COMPANY.email.address, verified: false } };
+    expect(render("/privacy", Privacy)).toContain('href="mailto:john@johnosbornrenovations.com"');
+    expect(render("/privacy", () => <TextPage copy={PRIVACY} company={unverified} />)).not.toContain(
+      "johnosbornrenovations.com",
     );
   });
 

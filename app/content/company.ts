@@ -13,7 +13,7 @@ export interface CompanyFacts {
   readonly insured: boolean;
   readonly since: number;
   readonly phone: { readonly display: string; readonly tel: string; readonly text: boolean };
-  /** Shown on the site only once `verified` is true (Chris confirms the mailbox sends and receives). */
+  /** Shown on the site only while `verified` is true (Chris confirmed the mailbox, 16 December 2026). */
   readonly email: { readonly address: string; readonly verified: boolean };
   readonly locality: string;
   readonly region: string;
@@ -43,7 +43,7 @@ export const COMPANY: CompanyFacts = {
   insured: true,
   since: 2006,
   phone: { display: "717-701-5458", tel: "+17177015458", text: true },
-  email: { address: "john@johnosbornrenovations.com", verified: false },
+  email: { address: "john@johnosbornrenovations.com", verified: true },
   locality: "Carlisle",
   region: "PA",
   hours: { display: "8 a.m.–5 p.m., Monday to Sunday", opens: "08:00", closes: "17:00" },

@@ -6,6 +6,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 - **Q:** John Osborn's website questionnaire, returned 15 December 2026.
 - **P:** John Osborn's answers given in person to Chris Allen, 15 December 2026 (John present; he approved his answers the same day).
 - **C:** Confirmed by Chris Allen from John, 15 December 2026, answering the Phase 3 code review.
+- **E:** Chris Allen confirmed the mailbox as the address John uses for customers and estimate requests, 16 December 2026.
 
 ## Facts
 
@@ -19,7 +20,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 | In business since | 2006; may be published | Q 1.8, P | |
 | Home page headline | TEAMWORK MAKES THE DREAM WORK. | Q 1.10 | Replaces Chris's provisional "WE BUILD WHAT'S NEXT." |
 | Phone | 717-701-5458; customers may call or text | Q 2.1, 2.2 | |
-| Web email | john@johnosbornrenovations.com | Q 2.3, 9.8, P | Hidden until Chris confirms the mailbox sends and receives (`email.verified`). |
+| Web email | john@johnosbornrenovations.com | Q 2.3, 9.8, P, E | Shown on the site (`email.verified`); estimate requests are emailed here from Phase 6. |
 | Location shown | Carlisle, PA (city and state only) | Q 2.4 | Mailing address supplied (Q 2.5) but private: not published, not stored here. |
 | Hours | 8 a.m.–5 p.m., Monday to Sunday | Q 2.6, P | |
 | Service area | Within 30 miles of Carlisle | Q 2.9 | |

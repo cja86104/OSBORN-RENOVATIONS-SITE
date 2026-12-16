@@ -10,6 +10,7 @@ describe("business structured data", () => {
       name: "Osborn Renovations",
       legalName: "Osborn Renovations LLC",
       telephone: "+17177015458",
+      email: "john@johnosbornrenovations.com",
       address: {
         "@type": "PostalAddress",
         addressLocality: "Carlisle",
@@ -34,9 +35,8 @@ describe("business structured data", () => {
     }
   });
 
-  it("adds the email only once the mailbox is verified", () => {
-    expect(JSON.stringify(businessJsonLd(COMPANY))).not.toContain("@johnosbornrenovations.com");
-    const verified = { ...COMPANY, email: { ...COMPANY.email, verified: true } };
-    expect(businessJsonLd(verified)).toMatchObject({ email: COMPANY.email.address });
+  it("leaves the email out while the mailbox is unconfirmed", () => {
+    const unverified = { ...COMPANY, email: { ...COMPANY.email, verified: false } };
+    expect(JSON.stringify(businessJsonLd(unverified))).not.toContain("@johnosbornrenovations.com");
   });
 });
