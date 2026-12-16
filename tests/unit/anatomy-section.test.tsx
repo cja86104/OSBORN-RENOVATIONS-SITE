@@ -24,6 +24,10 @@ describe("anatomy section", () => {
       expect(html, beat.id).toContain(`>${beat.number}<`);
       expect(html, beat.id).toMatch(new RegExp(`<h3[^>]*>${escapeHtml(beat.title)}</h3>`));
       expect(html, beat.id).toContain(escapeHtml(beat.text));
+      for (const detail of beat.details) {
+        expect(html, beat.id).toContain(`<dt>${escapeHtml(detail.label)}</dt>`);
+        expect(html, beat.id).toContain(`<dd>${escapeHtml(detail.text)}</dd>`);
+      }
     }
   });
 

@@ -8,10 +8,8 @@ import { Kicker } from "../ui/Kicker.tsx";
 import { Surface } from "../ui/Surface.tsx";
 import styles from "./AnatomySection.module.css";
 import { AnatomyStage, type StageMode } from "./AnatomyStage.tsx";
-import { STAGE_CHAPTER_ATTRIBUTE, anchorLine, stageChapters, useAnatomyProgress } from "./useAnatomyProgress.ts";
+import { STAGE_CHAPTER_ATTRIBUTE, readingGeometry, stageChapters, useAnatomyProgress } from "./useAnatomyProgress.ts";
 
-/** Matches the stylesheet's desktop layout (chapters beside the stage). */
-const WIDE_LAYOUT = "(min-width: 56em)";
 const STAGE_BEATS = BEATS.filter((beat) => beat.chip !== null);
 const SERVICE_NAMES = new Map(SERVICES.map((service) => [service.slug, service.name]));
 
@@ -37,6 +35,14 @@ const Chapters = memo(function Chapters() {
       <p className={styles.number}>{beat.number}</p>
       <h3 className={styles.title}>{beat.title}</h3>
       <p className={styles.text}>{beat.text}</p>
+      <dl className={styles.details}>
+        {beat.details.map((detail) => (
+          <div key={detail.label}>
+            <dt>{detail.label}</dt>
+            <dd>{detail.text}</dd>
+          </div>
+        ))}
+      </dl>
       {beat.id === "systems" && (
         <ul className={styles.legend}>
           {TRADE_LEGEND.map((entry) => (
@@ -70,7 +76,7 @@ export function AnatomySection() {
   const chaptersRef = useRef<HTMLDivElement>(null);
   const stagesRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
-  const progress = useAnatomyProgress(chaptersRef);
+  const progress = useAnatomyProgress(chaptersRef, stageRef);
   const active = stageIndex(progress);
   // stills: the blueprint drawing or a still picture; loading: the 3D code is on its way; live: the 3D.
   const [mode, setMode] = useState<StageMode>("stills");
@@ -98,11 +104,10 @@ export function AnatomySection() {
       return;
     }
     const rect = chapter.getBoundingClientRect();
-    // Phones: the stage sits over the top of the screen, so land the chapter's heading just below it.
-    const stageBox = stageRef.current?.getBoundingClientRect();
-    const headingLine = matchMedia(WIDE_LAYOUT).matches || stageBox === undefined ? undefined : stageBox.bottom + 8;
+    // On phones the chapter must land in the reading pane above the model.
+    const { anchor, headingLine } = readingGeometry(stageRef.current);
     scrollTo({
-      top: scrollTargetForStage(index, rect.top, rect.height, anchorLine(), scrollY, headingLine),
+      top: scrollTargetForStage(index, rect.top, rect.height, anchor, scrollY, headingLine),
       behavior: reducedMotion() ? "auto" : "smooth",
     });
   };

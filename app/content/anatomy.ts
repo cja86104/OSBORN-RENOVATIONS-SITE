@@ -12,6 +12,8 @@ export interface Beat {
   /** Stage-button label; the plan has none (it is the drawing before anything is built). */
   readonly chip: string | null;
   readonly text: string;
+  /** Useful details of the illustrated stage or John's confirmed services and process. */
+  readonly details: readonly { readonly label: string; readonly text: string }[];
   /** Slugs of the services this stage involves (SERVICES). */
   readonly services: readonly string[];
 }
@@ -37,7 +39,12 @@ export const BEATS: readonly Beat[] = [
     number: "00",
     title: "The plan",
     chip: null,
-    text: "Before a shovel hits the ground, the whole house is drawn. This is where it's going.",
+    text: "Before a shovel hits the ground, the plan gives the whole project its direction. Room layouts, the footprint of the house and the location of openings establish how the spaces will fit together.",
+    details: [
+      { label: "Layout", text: "Consider how the rooms connect, where daylight comes in and how you want to use each space." },
+      { label: "Design decisions", text: "Osborn helps you choose materials, fixtures and designs, working with your architect or designer or providing drawings." },
+      { label: "Before work begins", text: "Osborn handles the permits and inspections for the job." },
+    ],
     services: [],
   },
   {
@@ -45,7 +52,12 @@ export const BEATS: readonly Beat[] = [
     number: "01",
     title: "Foundation",
     chip: "Foundation",
-    text: "Footings, poured concrete walls and the steel inside them. Everything that comes after sits on this.",
+    text: "The work below ground sets the footprint for everything above it. In this model, the footings and reinforced concrete foundation establish the base on which the floors and walls will sit.",
+    details: [
+      { label: "Footings", text: "The broad concrete base distributes the weight of the structure beneath the foundation walls." },
+      { label: "Foundation walls", text: "Concrete and reinforcing steel form the perimeter and support the structure above." },
+      { label: "New space", text: "A home addition also begins with its foundation and the relationship between the new and existing house." },
+    ],
     services: ["new-homes", "additions"],
   },
   {
@@ -53,7 +65,12 @@ export const BEATS: readonly Beat[] = [
     number: "02",
     title: "Framing",
     chip: "Framing",
-    text: "Floor systems, walls and the roof structure go up. The house takes its shape in timber.",
+    text: "The drawing becomes a three-dimensional space. Timber framing establishes the floors, outlines the rooms, and gives windows, doors and the roof their shape before those surfaces are covered.",
+    details: [
+      { label: "Floor structure", text: "Joists and subfloor form the platform for the rooms above." },
+      { label: "Wall framing", text: "Studs define the exterior and interior walls, including openings for doors and windows." },
+      { label: "Roof structure", text: "The pitched timber roof creates the recognizable silhouette of the house." },
+    ],
     services: ["new-homes", "additions", "carpentry-and-trim"],
   },
   {
@@ -61,7 +78,12 @@ export const BEATS: readonly Beat[] = [
     number: "03",
     title: "Roof and walls",
     chip: "Roof & walls",
-    text: "Roofing, siding, windows and doors close the house in against Pennsylvania weather.",
+    text: "A framed house becomes an enclosed building as its roof, exterior walls, windows and doors take their place. These layers form the boundary between the living space and Pennsylvania weather.",
+    details: [
+      { label: "Roofing", text: "The roof covering protects the structure beneath from the elements." },
+      { label: "Exterior walls", text: "Siding provides the visible exterior finish and helps protect the walls." },
+      { label: "Openings and entry", text: "Windows bring in daylight, while doors and the porch establish the entrance to the home." },
+    ],
     services: ["roofing", "siding", "windows-and-doors", "decks-and-porches"],
   },
   {
@@ -69,7 +91,12 @@ export const BEATS: readonly Beat[] = [
     number: "04",
     title: "Systems",
     chip: "Systems",
-    text: "The part you never see once the walls close: plumbing for hot and cold water, electrical, and heating and air.",
+    text: "The cutaway reveals the work that will be concealed by the finished walls: plumbing for hot and cold water, electrical, and heating and air. These separate trades make the spaces above and below them usable.",
+    details: [
+      { label: "Plumbing", text: "Water lines supply the fixtures, and drains carry used water away." },
+      { label: "Electrical", text: "Wiring connects panels, outlets, switches and lighting throughout the home." },
+      { label: "Heating and air", text: "Ductwork carries conditioned air to the rooms it serves." },
+    ],
     services: ["plumbing", "electrical", "heating-and-air"],
   },
   {
@@ -77,7 +104,12 @@ export const BEATS: readonly Beat[] = [
     number: "05",
     title: "Finishes",
     chip: "Finishes",
-    text: "Drywall and paint, hardwood floors, the kitchen, the bath and the trim. The house becomes a home.",
+    text: "With the structure and essential systems in place, the interior takes on its own character. Drywall, paint, flooring, fixtures and trim turn the rooms into the spaces you will live in every day.",
+    details: [
+      { label: "Surfaces", text: "Drywall and paint finish the walls; flooring and its preparation complete the surfaces underfoot." },
+      { label: "Kitchen and bath", text: "Cabinets, countertops, tile, fixtures and lighting shape how these rooms look and function." },
+      { label: "Finish carpentry", text: "Baseboards and door and window casing bring the edges and transitions together." },
+    ],
     services: ["kitchens", "bathrooms", "flooring", "drywall-and-painting", "carpentry-and-trim"],
   },
   {
@@ -85,7 +117,12 @@ export const BEATS: readonly Beat[] = [
     number: "06",
     title: "Complete",
     chip: "Complete",
-    text: "From the ground to the finished house, with one company to call the whole way. The lights come on.",
+    text: "The lights come on, the exterior and interior are complete, and all the individual trades come together as one home. Osborn Renovations offers the full range of work from the ground up, with one company to call throughout the project.",
+    details: [
+      { label: "Walkthrough", text: "Review the finished work together and identify any remaining items." },
+      { label: "Punch list", text: "The final punch list records the details that still need attention before sign-off." },
+      { label: "Sign-off", text: "The walkthrough, punch list and your sign-off close the job. Your contract states the exact workmanship terms." },
+    ],
     services: ["new-homes"],
   },
 ];

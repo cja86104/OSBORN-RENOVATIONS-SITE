@@ -1,6 +1,6 @@
 .view {
   position: absolute;
-  inset: var(--space-6) 0 4rem;
+  inset: var(--anatomy-view-inset, var(--space-6) 0 4rem);
   display: grid;
   place-items: center;
   padding-inline: var(--gutter);
@@ -20,7 +20,7 @@
 
 .host {
   position: absolute;
-  inset: 0;
+  inset: var(--anatomy-host-inset, 0);
 }
 
 .host canvas {
@@ -34,24 +34,30 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
+  display: var(--anatomy-label-layout, block);
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-1);
 }
 
 .label {
-  position: absolute;
+  position: var(--anatomy-label-position, absolute);
   top: 0;
   left: 0;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
+  gap: var(--anatomy-label-gap, var(--space-2));
+  padding: var(--anatomy-label-padding, var(--space-1) var(--space-2));
   border: 1px solid var(--surface-rule);
   color: var(--on-surface);
-  font-size: var(--text-label);
+  font-size: var(--anatomy-label-size, var(--text-label));
   font-weight: 700;
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
+  transform: var(--anatomy-label-transform, var(--label-position, none));
 }
 
 .dot {
@@ -60,11 +66,13 @@
   height: 0.6rem;
 }
 
-/* Bottom right, just above the stage buttons, clear of the caption at every width. */
+/* Desktop: above stage buttons. Narrow-screen composition provides its own control space. */
 .toggle {
   position: absolute;
-  right: var(--gutter);
-  bottom: calc(var(--tap-target) + var(--space-4));
+  top: var(--anatomy-toggle-top, auto);
+  right: var(--anatomy-toggle-right, var(--gutter));
+  bottom: var(--anatomy-toggle-bottom, calc(var(--tap-target) + var(--space-4)));
+  left: var(--anatomy-toggle-left, auto);
   z-index: 2;
   min-height: var(--tap-target);
   padding: 0 var(--space-3);

@@ -8,6 +8,8 @@
 
 ## Decisions locked by Chris
 
+The subsequent homepage-only reading refinement, authorized on 16 December 2026, supersedes this phase's original chapter pacing and mobile top-mounted presentation. See [Anatomy reading refinement](ANATOMY-READING-REFINEMENT.md) and canonical blueprint v1.0.19. This historical phase acceptance and its renderer/model decisions remain unchanged.
+
 | Date | Decision |
 | --- | --- |
 | 15 Dec 2026 | A new house built from the ground up: Osborn does full builds, ground to finished house, and every trade along the way (John). |

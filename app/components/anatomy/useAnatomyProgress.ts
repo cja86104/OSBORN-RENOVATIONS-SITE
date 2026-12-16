@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useState } from "react";
-import { anchorRatio, progressFromChapters } from "../../anatomy/progress.ts";
+import { readingWindow, progressFromChapters } from "../../anatomy/progress.ts";
 
 /** Chapters that drive the build carry this attribute (every stage after The plan). */
 export const STAGE_CHAPTER_ATTRIBUTE = "data-stage-chapter";
@@ -7,10 +7,9 @@ export const STAGE_CHAPTER_ATTRIBUTE = "data-stage-chapter";
 /** How often the chapters' place on the page is checked for layout changes without a scroll. */
 const LAYOUT_CHECK_MS = 500;
 
-/** The anchor line in viewport pixels for the current viewport. */
-export function anchorLine(): number {
-  const emPx = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
-  return innerHeight * anchorRatio(innerWidth, emPx);
+/** Matches the CSS breakpoint and measures the actual stage, including its borders. */
+export function readingGeometry(stage: HTMLElement | null): ReturnType<typeof readingWindow> {
+  return readingWindow(innerHeight, stage?.getBoundingClientRect().height ?? 0, !matchMedia("(min-width: 56em)").matches);
 }
 
 /** The stage chapters inside `root`, in page order. */
@@ -19,7 +18,7 @@ export function stageChapters(root: HTMLElement): HTMLElement[] {
 }
 
 /** Build progress (0–6) from where the stage chapters sit, updated on scroll and resize, once a frame. */
-export function useAnatomyProgress(container: RefObject<HTMLElement | null>): number {
+export function useAnatomyProgress(container: RefObject<HTMLElement | null>, stage: RefObject<HTMLElement | null>): number {
   const [progress, setProgress] = useState(0);
   useEffect(() => {
     const root = container.current;
@@ -31,7 +30,8 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
     const measure = (): void => {
       frame = 0;
       const rects = stageChapters(root).map((chapter) => chapter.getBoundingClientRect());
-      setProgress(progressFromChapters(rects.map((r) => r.top), rects.map((r) => r.height), anchorLine()));
+      const { anchor, headingLine } = readingGeometry(stage.current);
+      setProgress(progressFromChapters(rects.map((r) => r.top), rects.map((r) => r.height), anchor, headingLine));
     };
     const schedule = (): void => {
       if (frame === 0 && !stopped) {
@@ -48,6 +48,9 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
     const layout = new ResizeObserver(schedule);
     for (const chapter of stageChapters(root)) {
       layout.observe(chapter);
+    }
+    if (stage.current !== null) {
+      layout.observe(stage.current);
     }
     const pageTop = (): number => root.getBoundingClientRect().top + scrollY;
     let lastTop = pageTop();
@@ -69,6 +72,6 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
         cancelAnimationFrame(frame);
       }
     };
-  }, [container]);
+  }, [container, stage]);
   return progress;
 }

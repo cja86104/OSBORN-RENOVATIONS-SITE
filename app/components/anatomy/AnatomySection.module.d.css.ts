@@ -2,6 +2,7 @@ declare const styles: {
   readonly caption: string;
   readonly chapter: string;
   readonly chapters: string;
+  readonly details: string;
   readonly header: string;
   readonly intro: string;
   readonly layout: string;

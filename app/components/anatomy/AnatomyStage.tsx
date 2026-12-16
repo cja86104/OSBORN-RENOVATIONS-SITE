@@ -129,7 +129,7 @@ export function AnatomyStage({ progress, onMode }: AnatomyStageProps) {
         const element = labelRefs.current.get(label.id);
         if (element !== undefined) {
           element.style.opacity = label.opacity.toFixed(2);
-          element.style.transform = `translate(${label.x.toFixed(1)}px, ${label.y.toFixed(1)}px) translate(-50%, -140%)`;
+          element.style.setProperty("--label-position", `translate(${label.x.toFixed(1)}px, ${label.y.toFixed(1)}px) translate(-50%, -140%)`);
         }
       }
     };

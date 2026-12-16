@@ -43,9 +43,19 @@ describe("anatomy of a build: beats", () => {
   });
 
   it("makes no claim John has not confirmed", () => {
-    const words = [ANATOMY.kicker, ANATOMY.heading, ANATOMY.intro, ANATOMY.caption, ...BEATS.flatMap((beat) => [beat.title, beat.text])];
+    const words = [ANATOMY.kicker, ANATOMY.heading, ANATOMY.intro, ANATOMY.caption, ...BEATS.flatMap((beat) => [beat.title, beat.text, ...beat.details.flatMap((detail) => [detail.label, detail.text])])];
     for (const text of words) {
       expect(text, text).not.toMatch(FORBIDDEN);
+    }
+  });
+
+  it("gives every chapter three distinct, substantive details", () => {
+    for (const beat of BEATS) {
+      expect(beat.details).toHaveLength(3);
+      expect(new Set(beat.details.map((detail) => detail.label)).size).toBe(3);
+      for (const detail of beat.details) {
+        expect(detail.text.split(/\s+/).length).toBeGreaterThan(5);
+      }
     }
   });
 

@@ -44,3 +44,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 ## Wording approval
 
 John Osborn gave standing approval to every change Chris Allen makes (15 December 2026). Chris approves the wording of each page when he accepts the build task that adds it. The headline and the promise are John's own words.
+
+## Anatomy reading refinement (16 December 2026)
+
+The expanded stage descriptions and detail lists in `app/content/anatomy.ts` describe the existing illustrative model (foundation, framing, envelope, systems, finishes and complete geometry in `app/anatomy/house/`) and the already verified service descriptions in `app/content/services.ts`. Specific company statements about design/drawings, permits and inspections, additions, full builds, and final walkthrough/punch list/sign-off come from the corresponding Q/C/P entries above. The copy does not prescribe construction specifications, supply a project-specific guarantee or identify the illustrated house as real Osborn work. Wording acceptance is requested from Chris with this refinement.

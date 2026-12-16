@@ -49,6 +49,101 @@ for (const width of [320, 390, 768, 1280]) {
   });
 }
 
+for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 768, height: 1024 }, { width: 844, height: 390 }]) {
+  test(`the model stays below the reading pane through stage jumps at ${String(size.width)}x${String(size.height)}`, async ({ page }) => {
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const anatomy = page.locator("#anatomy-of-a-build");
+    const stage = anatomy.locator("[data-anatomy]");
+    const chapters = anatomy.locator("[data-stage-chapter]");
+    const stages = anatomy.getByRole("navigation", { name: "Build stages" });
+    const jumps: readonly (readonly [number, string])[] = [[0, "Foundation"], [3, "Systems"], [5, "Complete"], [1, "Framing"]];
+    for (const [index, name] of jumps) {
+      const button = stages.getByRole("button", { name, exact: true });
+      await button.click();
+      await expect(button).toHaveAttribute("aria-current", "step");
+      await expect.poll(async () => {
+        const box = await stage.boundingBox();
+        const heading = await chapters.nth(index).locator("h3").boundingBox();
+        if (box === null || heading === null) return false;
+        return Math.abs(box.y + box.height - size.height) < 3 && heading.y >= 0 && heading.y + heading.height < box.y;
+      }).toBe(true);
+    }
+    // Natural scrolling must reveal the rest of a long chapter above the stage.
+    const detail = chapters.nth(1).locator("dd").last();
+    await detail.evaluate((element) => { scrollBy(0, element.getBoundingClientRect().top - 20); });
+    const detailBox = await detail.boundingBox();
+    const stageBox = await stage.boundingBox();
+    expect(detailBox?.y).toBeGreaterThanOrEqual(0);
+    expect((detailBox?.y ?? Infinity) + (detailBox?.height ?? Infinity)).toBeLessThan(stageBox?.y ?? 0);
+    const link = chapters.nth(1).getByRole("link").last();
+    await link.focus();
+    await expect(link).toBeFocused();
+    await expect.poll(async () => {
+      const focused = await link.boundingBox();
+      const visual = await stage.boundingBox();
+      return focused !== null && visual !== null && focused.y >= 0 && focused.y + focused.height < visual.y;
+    }).toBe(true);
+    await anatomy.evaluate((element) => { scrollBy(0, element.getBoundingClientRect().bottom); });
+    await expect.poll(async () => (await stage.boundingBox())?.y ?? Infinity).toBeLessThan(0);
+    await expectNoHorizontalOverflow(page);
+  });
+}
+
+test("phone systems labels and the graphic controls have their own space", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const size of [{ width: 320, height: 568 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(size);
+    await page.goto("/");
+    const stage = page.locator("[data-anatomy]");
+    const stages = stage.getByRole("navigation", { name: "Build stages" });
+    await stages.getByRole("button", { name: "Systems", exact: true }).click();
+    await expect(stage).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
+    await expect.poll(async () => modelProgress(page), { timeout: 10000 }).toBeGreaterThan(3.45);
+    const graphic = await stage.locator("canvas").boundingBox();
+    const toggle = await stage.getByRole("button", { name: "Show stills" }).boundingBox();
+    const navigation = await stages.boundingBox();
+    const caption = await stage.getByText("Illustration, not an Osborn project", { exact: true }).boundingBox();
+    const overlaps = (a: typeof graphic, b: typeof graphic): boolean => a !== null && b !== null &&
+      a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
+    expect(graphic).not.toBeNull();
+    expect(toggle).not.toBeNull();
+    expect(navigation).not.toBeNull();
+    expect(caption).not.toBeNull();
+    expect(overlaps(graphic, toggle)).toBe(false);
+    expect(overlaps(graphic, navigation)).toBe(false);
+    expect(overlaps(graphic, caption)).toBe(false);
+    expect(overlaps(caption, toggle)).toBe(false);
+    const labelBoxes = await stage.locator("[aria-hidden='true'] > span").evaluateAll((labels) => labels.map((label) => {
+      const { x, y, width, height } = label.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
+    expect(labelBoxes).toHaveLength(3);
+    for (let index = 0; index < labelBoxes.length; index++) {
+      for (const other of labelBoxes.slice(index + 1)) {
+        expect(overlaps(labelBoxes[index] ?? null, other)).toBe(false);
+      }
+    }
+  }
+});
+
+test("desktop chapters follow their content rather than each occupying an entire screen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const anatomy = page.locator("#anatomy-of-a-build");
+  const chapters = anatomy.locator("article");
+  await expect(chapters).toHaveCount(7);
+  for (const chapter of await chapters.all()) {
+    await expect(chapter.locator("dt")).toHaveCount(3);
+    const box = await chapter.boundingBox();
+    expect(box?.height).toBeLessThan(800);
+  }
+  await anatomy.getByRole("navigation", { name: "Build stages" }).getByRole("button", { name: "Systems", exact: true }).click();
+  await expect.poll(async () => (await anatomy.locator("[data-anatomy]").boundingBox())?.y ?? Infinity).toBeCloseTo(0, 0);
+});
+
 /** The lazily loaded 3D code (three.js and the scene) is one chunk named after its entry module. */
 const ENGINE_CHUNK = "**/assets/engine-*.js";
 
