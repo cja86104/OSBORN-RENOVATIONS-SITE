@@ -196,10 +196,27 @@ test("a layout change without scrolling still updates the build progress (Review
   await stages.getByRole("button", { name: "Systems", exact: true }).click();
   await expect(page.locator("[data-anatomy]")).toHaveAttribute("data-anatomy", "live", { timeout: 15000 });
   await expect.poll(async () => Math.floor(await modelProgress(page)), { timeout: 10000 }).toBe(3);
-  const before = await modelProgress(page);
-  // Taller chapters, as after a late font swap; scroll anchoring off so the browser sends no scroll event.
-  await page.addStyleTag({ content: "html { overflow-anchor: none; } [data-stage-chapter] { padding-top: 30vh; }" });
-  await expect.poll(async () => modelProgress(page), { timeout: 10000 }).not.toBe(before);
+  // Wait until the model has settled, so only the layout change can move it.
+  let settled = Number.NaN;
+  await expect
+    .poll(
+      async () => {
+        const previous = settled;
+        await page.waitForTimeout(400);
+        settled = await modelProgress(page);
+        return settled === previous;
+      },
+      { timeout: 15000 },
+    )
+    .toBe(true);
+  const scrollBefore = await page.evaluate(() => scrollY);
+  // Content above the section grows, as when the opening's text rewraps after the fonts load.
+  // Scroll anchoring off, so the browser sends no scroll event and the page does not move.
+  await page.addStyleTag({
+    content: 'html, body { overflow-anchor: none; } main::before { content: ""; display: block; height: 30vh; }',
+  });
+  expect(await page.evaluate(() => scrollY)).toBe(scrollBefore);
+  await expect.poll(async () => modelProgress(page), { timeout: 10000 }).not.toBe(settled);
 });
 
 test("a stage button tells screen readers which stage is showing", async ({ page }) => {

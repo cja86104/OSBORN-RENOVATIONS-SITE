@@ -73,6 +73,13 @@ describe("project page", () => {
     expect(html).toContain('data-image-pending="Test detail"');
   });
 
+  it("shows the before/after slider when the project has a real pair", () => {
+    const html = render(<ProjectPage project={fixture("a", { comparison: { before: BEFORE, after: PHOTO, caption: "Test pair." } })} />);
+    expect(html).toContain('role="slider"');
+    expect(html).toContain('alt="Test before photo"');
+    expect(html).toContain("Test pair.");
+  });
+
   it("shows no comparison without a real pair (Review Focus 2)", () => {
     const html = render(<ProjectPage project={fixture("a")} />);
     expect(html).not.toContain('role="slider"');

@@ -38,8 +38,10 @@ export function useAnatomyProgress(container: RefObject<HTMLElement | null>): nu
     measure();
     addEventListener("scroll", schedule, { passive: true });
     addEventListener("resize", schedule);
-    // The chapters can change height without a scroll or resize (fonts arriving, text wrapping).
+    // The chapters can move without a scroll or resize: content above them changes height when the
+    // fonts arrive or text rewraps. The page body's size changes with any of that, and so do the chapters'.
     const layout = new ResizeObserver(schedule);
+    layout.observe(document.body);
     for (const chapter of stageChapters(root)) {
       layout.observe(chapter);
     }

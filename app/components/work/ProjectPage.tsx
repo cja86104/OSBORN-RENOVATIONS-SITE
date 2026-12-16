@@ -5,6 +5,7 @@ import { ImageSlot } from "../content/ImageSlot.tsx";
 import { DisplayHeading } from "../ui/DisplayHeading.tsx";
 import { Kicker } from "../ui/Kicker.tsx";
 import { Surface } from "../ui/Surface.tsx";
+import { BeforeAfter } from "./BeforeAfter.tsx";
 import styles from "./ProjectPage.module.css";
 
 const SERVICE_NAMES = new Map(SERVICES.map((service) => [service.slug, service.name]));
@@ -35,6 +36,13 @@ export function ProjectPage({ project }: { project: Project }) {
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
+          {project.comparison !== null && (
+            <BeforeAfter
+              before={project.comparison.before}
+              after={project.comparison.after}
+              caption={project.comparison.caption}
+            />
+          )}
           {project.photos.length > 0 && (
             <div className={styles.gallery}>
               {project.photos.map((entry) => (
