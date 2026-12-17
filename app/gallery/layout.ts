@@ -43,24 +43,37 @@ export const REEL_HEIGHT = 3.1;
 export const REEL_GAP = 0.35;
 export const REEL_COLLECTION_GAP = 1.2;
 
-/** The wall's camera: distance, a slight drop (so the label strip below the photos stays clear),
- * vertical field of view in degrees, and the margin kept at the window's edges. */
-export const VIEW: { readonly cameraZ: number; readonly cameraY: number; readonly fov: number; readonly edgeMargin: number } = {
-  cameraZ: 10,
-  cameraY: -0.6,
-  fov: 35,
-  edgeMargin: 0.75,
-};
+/** The camera's vertical field of view in degrees, and the margin kept at the window's edges. */
+export const VIEW: { readonly fov: number; readonly edgeMargin: number } = { fov: 35, edgeMargin: 0.75 };
+
+/** Pixels kept clear at the top of the wall (the hint and the view switch) and at the bottom (the label). */
+export const FRAME_SPACE: { readonly topPx: number; readonly bottomPx: number } = { topPx: 76, bottomPx: 124 };
+
+/** Pixels each photo's frame adds around it (rule, inset and padding), kept inside that space. */
+const FRAME_PX = 14;
+
+/**
+ * Where the camera sits for a wall of this size: far enough that the three rows exactly fill the
+ * space between the controls and the label, and dropped so that space is what it centres on.
+ * A taller wall gets bigger photos; a shorter one never runs them under the label.
+ */
+export function wallCamera(viewport: Viewport): { readonly z: number; readonly y: number } {
+  const span = (WALL_ROWS - 1) * CELL + FIT;
+  const available = Math.max(120, viewport.height - FRAME_SPACE.topPx - FRAME_SPACE.bottomPx - 2 * FRAME_PX);
+  const visible = (span * viewport.height) / available;
+  const z = visible / (2 * Math.tan((VIEW.fov * Math.PI) / 360));
+  const y = (((FRAME_SPACE.topPx - FRAME_SPACE.bottomPx) / 2) * visible) / viewport.height;
+  return { z, y };
+}
+
 
 /** World units visible across, at `distance` in front of the camera. */
 export function visibleWidth(distance: number, viewport: Viewport): number {
   return 2 * distance * Math.tan((VIEW.fov * Math.PI) / 360) * (viewport.width / Math.max(1, viewport.height));
 }
 
-/** Four rows, or three on a very wide, short window so the photos stay a readable size. */
-export function wallRows(viewport: Viewport): number {
-  return viewport.width / Math.max(1, viewport.height) > 2.1 ? 3 : 4;
-}
+/** Three rows on any window, big enough to see the work; a wider window shows more columns. */
+export const WALL_ROWS = 3;
 
 function fitted(width: number, height: number, longest: number): { w: number; h: number } {
   const aspect = width / height;
@@ -71,8 +84,8 @@ function fitted(width: number, height: number, longest: number): { w: number; h:
  * Every photo once, collection by collection; within a collection the curated order runs down
  * each column, then across. Each photo keeps its shape inside its cell, so no two overlap.
  */
-export function wallLayout(collections: readonly LayoutCollection[], viewport: Viewport): TilePlacement[] {
-  const rows = wallRows(viewport);
+export function wallLayout(collections: readonly LayoutCollection[]): TilePlacement[] {
+  const rows = WALL_ROWS;
   const top = ((rows - 1) / 2) * CELL;
   const tiles: TilePlacement[] = [];
   let x = 0;
@@ -134,7 +147,7 @@ export function nearestBand(bands: readonly Band[], offset: number): Band {
 
 /** Half the usable width of the wall on screen, less the edge margin. */
 function halfView(viewport: Viewport): number {
-  return visibleWidth(VIEW.cameraZ, viewport) / 2 - VIEW.edgeMargin;
+  return visibleWidth(wallCamera(viewport).z, viewport) / 2 - VIEW.edgeMargin;
 }
 
 /** Where the view rests for a collection: its centre, or its left edge if it is wider than the window. */

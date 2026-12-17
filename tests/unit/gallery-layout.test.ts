@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { EXHIBITION } from "../../app/content/exhibition.ts";
 import {
   CELL,
+  FRAME_SPACE,
   VIEW,
   type LayoutCollection,
   type TilePlacement,
@@ -16,11 +17,11 @@ import {
   restingOffset,
   visibleWidth,
   wallLayout,
+  wallCamera,
   wallOffsetRange,
-  wallRows,
+  WALL_ROWS,
 } from "../../app/gallery/layout.ts";
 
-const DESKTOP = { width: 1440, height: 900 };
 
 function overlaps(a: TilePlacement, b: TilePlacement): boolean {
   return Math.abs(a.x - b.x) < (a.w + b.w) / 2 && Math.abs(a.y - b.y) < (a.h + b.h) / 2;
@@ -45,7 +46,7 @@ const mixed: readonly LayoutCollection[] = [
 
 describe("gallery wall layout", () => {
   it("places every photo exactly once, grouped by collection in order, with no overlaps", () => {
-    const tiles = wallLayout(EXHIBITION, DESKTOP);
+    const tiles = wallLayout(EXHIBITION);
     expect(tiles.map((tile) => tile.photoId).sort()).toEqual([...curated].sort());
     const byX = [...tiles].sort((a, b) => a.x - b.x || b.y - a.y);
     const order = byX.map((tile) => tile.collection).filter((slug, index, all) => all[index - 1] !== slug);
@@ -59,24 +60,42 @@ describe("gallery wall layout", () => {
   });
 
   it("keeps each photo's shape inside its cell", () => {
-    for (const tile of wallLayout(mixed, DESKTOP)) {
+    for (const tile of wallLayout(mixed)) {
       expect(tile.w).toBeLessThan(CELL);
       expect(tile.h).toBeLessThan(CELL);
     }
-    const [wide, tall, square] = wallLayout(mixed, DESKTOP);
+    const [wide, tall, square] = wallLayout(mixed);
     expect(wide && wide.w / wide.h).toBeCloseTo(2);
     expect(tall && tall.w / tall.h).toBeCloseTo(0.5);
     expect(square && square.w / square.h).toBeCloseTo(1);
   });
 
-  it("uses fewer rows on a very wide, short window", () => {
-    expect(wallRows({ width: 1440, height: 900 })).toBe(4);
-    expect(wallRows({ width: 2400, height: 900 })).toBe(3);
-    expect(new Set(wallLayout(EXHIBITION, { width: 2400, height: 900 }).map((tile) => tile.y)).size).toBe(3);
+  it("uses three rows: a wider window shows more columns, not more rows", () => {
+    expect(WALL_ROWS).toBe(3);
+    expect(new Set(wallLayout(EXHIBITION).map((tile) => tile.y)).size).toBe(3);
+  });
+
+  it("frames the photos between the controls at the top and the label below, on any wall size", () => {
+    for (const viewport of [{ width: 1288, height: 578 }, { width: 1440, height: 800 }, { width: 1024, height: 700 }, { width: 2400, height: 896 }]) {
+      const camera = wallCamera(viewport);
+      const scale = viewport.height / (2 * camera.z * Math.tan((VIEW.fov * Math.PI) / 360));
+      // Pixels from the top of the wall.
+      const screen = (y: number): number => viewport.height / 2 - (y - camera.y) * scale;
+      for (const tiles of [wallLayout(EXHIBITION), reelLayout(EXHIBITION)]) {
+        const top = Math.min(...tiles.map((tile) => screen(tile.y + tile.h / 2)));
+        const bottom = Math.max(...tiles.map((tile) => screen(tile.y - tile.h / 2)));
+        expect(top, JSON.stringify(viewport)).toBeGreaterThanOrEqual(FRAME_SPACE.topPx);
+        expect(bottom, JSON.stringify(viewport)).toBeLessThanOrEqual(viewport.height - FRAME_SPACE.bottomPx);
+      }
+      // The wall's three rows fill the space between them.
+      const wall = wallLayout(EXHIBITION);
+      const used = Math.max(...wall.map((tile) => screen(tile.y - tile.h / 2))) - Math.min(...wall.map((tile) => screen(tile.y + tile.h / 2)));
+      expect(used).toBeGreaterThan(0.9 * (viewport.height - FRAME_SPACE.topPx - FRAME_SPACE.bottomPx));
+    }
   });
 
   it("gives each collection a band whose centres increase", () => {
-    const tiles = wallLayout(EXHIBITION, DESKTOP);
+    const tiles = wallLayout(EXHIBITION);
     const bands = collectionBands(tiles, EXHIBITION.map((category) => category.slug));
     expect(bands.map((band) => band.collection)).toEqual(EXHIBITION.map((category) => category.slug));
     for (const [index, band] of bands.entries()) {
@@ -106,7 +125,7 @@ describe("gallery reel layout", () => {
 });
 
 describe("gallery selection", () => {
-  const tiles = wallLayout(EXHIBITION, DESKTOP);
+  const tiles = wallLayout(EXHIBITION);
   const bands = collectionBands(tiles, EXHIBITION.map((category) => category.slug));
 
   it("names the collection the offset falls in, or the nearest edge between collections", () => {
@@ -120,12 +139,10 @@ describe("gallery selection", () => {
     expect(nearestBand(bands, 1000).collection).toBe(bands.at(-1)?.collection);
   });
 
-  it("maps every photo to its own collection, at three and four rows", () => {
-    for (const viewport of [DESKTOP, { width: 2400, height: 900 }]) {
-      const placed = wallLayout(EXHIBITION, viewport);
-      const placedBands = collectionBands(placed, EXHIBITION.map((category) => category.slug));
-      for (const tile of placed) expect(nearestBand(placedBands, tile.x).collection, tile.photoId).toBe(tile.collection);
-    }
+  it("maps every photo to its own collection", () => {
+    const placed = wallLayout(EXHIBITION);
+    const placedBands = collectionBands(placed, EXHIBITION.map((category) => category.slug));
+    for (const tile of placed) expect(nearestBand(placedBands, tile.x).collection, tile.photoId).toBe(tile.collection);
   });
 
   it("picks the tile nearest the offset, preferring the middle row", () => {
@@ -147,8 +164,8 @@ describe("gallery selection", () => {
 
   it("rests on a collection narrower than the window at its centre, a wider one at its left edge", () => {
     const viewport = { width: 1440, height: 800 };
-    const half = visibleWidth(VIEW.cameraZ, viewport) / 2;
-    const placed = wallLayout(EXHIBITION, viewport);
+    const half = visibleWidth(wallCamera(viewport).z, viewport) / 2;
+    const placed = wallLayout(EXHIBITION);
     const placedBands = collectionBands(placed, EXHIBITION.map((category) => category.slug));
     const wide = placedBands.find((band) => band.end - band.start > 2 * (half - VIEW.edgeMargin));
     const narrow = placedBands.find((band) => band.end - band.start < 2 * (half - VIEW.edgeMargin));

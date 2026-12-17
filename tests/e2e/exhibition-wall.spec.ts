@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { EXHIBITION, exhibitionCategory, type ExhibitionCategory, type ExhibitionPhoto } from "../../app/content/exhibition.ts";
 import { WALL, wallPosition } from "../../app/content/work.ts";
-import { VIEW, collectionBands, restingOffset, wallLayout } from "../../app/gallery/layout.ts";
+import { VIEW, collectionBands, restingOffset, wallCamera, wallLayout } from "../../app/gallery/layout.ts";
 import { expect, test } from "./fixtures.ts";
 
 // The 3D wall on /work and /work/gallery/<collection> (desktop), and the viewer wherever the wall
@@ -74,20 +74,21 @@ async function openWall(page: Page, path = "/work"): Promise<void> {
 
 /**
  * Where the first kitchen photo sits on screen when the wall has just started on /work: the same
- * layout and camera the wall uses, with the pointer not yet tilting it.
+ * layout and camera the wall uses.
  */
 async function firstPhotoOnScreen(page: Page): Promise<{ x: number; y: number; id: string }> {
   const box = await stage(page).boundingBox();
   if (box === null) throw new Error("wall not laid out");
   const viewport = { width: box.width, height: box.height };
-  const tiles = wallLayout(EXHIBITION, viewport);
+  const tiles = wallLayout(EXHIBITION);
   const [band] = collectionBands(tiles, EXHIBITION.map((item) => item.slug));
   const [first] = tiles;
   if (band === undefined || first === undefined) throw new Error("no photos");
-  const scale = box.height / (2 * VIEW.cameraZ * Math.tan((VIEW.fov * Math.PI) / 360));
+  const camera = wallCamera(viewport);
+  const scale = box.height / (2 * camera.z * Math.tan((VIEW.fov * Math.PI) / 360));
   return {
     x: box.x + box.width / 2 + (first.x - restingOffset(band, viewport)) * scale,
-    y: box.y + box.height / 2 - (first.y - VIEW.cameraY) * scale,
+    y: box.y + box.height / 2 - (first.y - camera.y) * scale,
     id: first.photoId,
   };
 }

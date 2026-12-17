@@ -30,6 +30,7 @@ import {
   offsetRange,
   reelLayout,
   restingOffset,
+  wallCamera,
   wallLayout,
   wallOffsetRange,
 } from "./layout.ts";
@@ -162,8 +163,6 @@ void main() {
   gl_FragColor = vec4(c, uAlpha);
 }`;
 
-const CAMERA_Z = VIEW.cameraZ;
-const CAMERA_Y = VIEW.cameraY;
 const FOV = VIEW.fov;
 /** World units the hero flies forward to. */
 const HERO_Z = 2.2;
@@ -334,7 +333,9 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.1, 100);
-  camera.position.set(0, CAMERA_Y, CAMERA_Z);
+  // Placed for the wall's size in resize(), and on every resize after.
+  let cameraZ = 10;
+  let cameraY = 0;
   const group = new Group();
   scene.add(group);
   const geometry = new PlaneGeometry(1, 1);
@@ -361,9 +362,8 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     return { w: h * (width / height), h };
   };
 
-  // The row count is chosen once, from the window the wall starts in; a later resize keeps it and
-  // only re-clamps the sweep to the new window width.
-  const wall = wallLayout(options.categories, { width, height });
+  // The layouts do not depend on the window; a resize only re-clamps the sweep to the new width.
+  const wall = wallLayout(options.categories);
   const reel = reelLayout(options.categories);
   const wallBands: readonly Band[] = collectionBands(wall, order);
   const reelRange = offsetRange(reel.map((tile) => tile.x));
@@ -442,7 +442,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
   const bestTexture = (photo: WallPhoto, sharp: boolean): Texture | undefined =>
     (sharp ? stream.get(photo.display) : undefined) ?? stream.get(photo.thumb) ?? stream.get(photo.display);
 
-  /** Wish list: the open photo's large file, then the front collection, then outwards. */
+  /**
+   * Wish list: the open photo's large file, then the front collection's thumbnails, then (on the wall)
+   * its sharper 720 files, as the wall shows photos larger than a thumbnail; then outwards.
+   */
   const requestTextures = (): void => {
     const front = frontCollection();
     const frontIndex = order.indexOf(front);
@@ -456,15 +459,18 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
         if (tile !== undefined) urls.push(tile.photo.display);
       }
     }
-    for (const slug of byDistance) {
+    for (const [index, slug] of byDistance.entries()) {
       for (const tile of tiles) if (tile.photo.collection === slug) urls.push(tile.photo.thumb);
+      if (index === 0 && mode === "wall") {
+        for (const tile of tiles) if (tile.photo.collection === slug) urls.push(tile.photo.display);
+      }
     }
     stream.want(urls);
   };
 
   /** Size a framed mesh so its rule, inset and padding keep their pixel widths at depth `z`. */
   const frameIt = (mesh: Mesh, uniforms: FrameUniforms, w: number, h: number, z: number, maxPad: number): void => {
-    const px = height / viewAt(CAMERA_Z - z).h;
+    const px = height / viewAt(cameraZ - z).h;
     const padPx = Math.max(5, Math.min(maxPad, 0.035 * Math.min(w, h) * px));
     const edge = (2 * (4 + padPx)) / px;
     mesh.scale.set(w + edge, h + edge, 1);
@@ -517,6 +523,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     const front = frontCollection();
     const frontReel = mode === "reel" ? frontTile() : null;
     const sharpIds = new Set<string>();
+    // On the wall the collection in front shows its 720 files; in the reel, the photos nearest the front.
+    if (mode === "wall") {
+      for (const tile of tiles) if (tile.photo.collection === front) sharpIds.add(tile.photo.id);
+    }
     if (frontReel !== null) {
       const index = reel.findIndex((tile) => tile.photoId === frontReel.photo.id);
       for (const place of reel.slice(Math.max(0, index - REEL_SHARP), index + REEL_SHARP + 1)) sharpIds.add(place.photoId);
@@ -568,7 +578,7 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     heroProgress = ease(heroProgress, openTile !== null ? 1 : 0);
     const shown = openTile ?? (heroProgress > 0 ? lastHero : null);
     if (shown !== null && heroFrom !== null) {
-      const view = viewAt(CAMERA_Z - HERO_Z);
+      const view = viewAt(cameraZ - HERO_Z);
       let w = view.w * 0.62;
       let h = w / shown.photo.aspect;
       if (h > view.h * 0.74) {
@@ -577,7 +587,7 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
       }
       const e = heroProgress * heroProgress * (3 - 2 * heroProgress);
       const mix = (a: number, b: number): number => a + (b - a) * e;
-      hero.mesh.position.set(mix(heroFrom.x, view.w * 0.1), mix(heroFrom.y, CAMERA_Y + 0.25), mix(heroFrom.z, HERO_Z));
+      hero.mesh.position.set(mix(heroFrom.x, view.w * 0.1), mix(heroFrom.y, cameraY + 0.25), mix(heroFrom.z, HERO_Z));
       frameIt(hero.mesh, hero.uniforms, mix(heroFrom.w, w), mix(heroFrom.h, h), hero.mesh.position.z, 26);
       const texture = stream.get(shown.photo.large) ?? bestTexture(shown.photo, true);
       hero.uniforms.map.value = texture ?? null;
@@ -692,7 +702,7 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
       drag.distance += Math.abs(dx);
       // A real drag, not a click: nothing stays lifted while the wall slides.
       if (drag.distance >= 8) hovered = null;
-      nudge((-dx * viewAt(CAMERA_Z).w * 1.2) / width);
+      nudge((-dx * viewAt(cameraZ).w * 1.2) / width);
     }
     redraw();
   };
@@ -752,6 +762,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     height = Math.max(1, host.clientHeight);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    const placed = wallCamera({ width, height });
+    cameraZ = placed.z;
+    cameraY = placed.y;
+    camera.position.set(0, cameraY, cameraZ);
     camera.updateProjectionMatrix();
     // The sweep's ends depend on the window width: keep the view inside them.
     target = clampOffset(target, range());

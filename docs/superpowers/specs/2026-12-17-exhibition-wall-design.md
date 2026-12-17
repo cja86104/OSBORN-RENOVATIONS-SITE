@@ -16,7 +16,7 @@ The gallery must read as current, award-level work (Chris: "modern" means 3D, la
 - **Look (approved prototype):**
   - Ground: dark graphite with a fine granite grain, as on the site.
   - Every photo framed as the site frames it: 1px pewter rule, 3px steel inset, graphite padding, then the photo; line widths fixed in pixels at any size.
-  - **Wall:** all photos on one 3D wall, grouped Kitchens, Bathrooms, Basements. Scrolling or dragging sweeps across it; the collection in front shows in full colour, the others fade darker toward graphite. A large Antonio label names it with its count ("KITCHENS 43 / of 102 photos").
+  - **Wall:** all photos on one 3D wall, grouped Kitchens, Bathrooms, Basements. Scrolling or dragging sweeps across it; the collection in front shows in full colour, the others fade darker toward graphite. A large Antonio label names it with its count ("KITCHENS 43 / of 102 photos"), directly under the photos; the Wall/Filmstrip switch and a one-line hint sit at the top. Three rows of photos fill the wall between them at any window size (Chris, 17 December 2026).
   - Depth: a hovered photo lifts slightly forward and shows in colour; nothing else moves (Chris, 17 December 2026: the tilt toward the pointer and the lift around it read as zooming on touch screens and pushed the filmstrip away, so both were removed). A finger or pen only slides the wall.
   - **Open:** clicking a photo flies it forward to fill the screen in its frame, with a framed caption card (title, caption, "Collection · n of N"); ←/→, swipe, Esc/Close.
   - **Filmstrip mode:** a toggle turns the wall into a darker cinematic reel of large framed photos swept sideways; the photo in front is in colour.
