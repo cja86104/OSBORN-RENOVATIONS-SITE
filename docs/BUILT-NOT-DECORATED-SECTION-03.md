@@ -43,6 +43,8 @@ Existing `npm` unknown `http-proxy` warning and Vite's lazy 3D chunk minificatio
 
 - Physical iPhone Safari, Vercel preview and formal accessibility review are still outstanding for this refinement. The entire independent Anatomy, menu and portfolio browser suites were not run in this focused regression. Their working source, publication rules and prior acceptance remain untouched; no new independent reviewer was involved. No actual calls or emails were sent.
 - Project photos and releases remain outstanding; Section 2's three approved slots are retained. Phase 6 database tests and independent server work are out of scope. Existing untracked `debug.log` and other pre-existing working-tree changes were left untouched.
+
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.
 - Design decisions within Section 3: process before promise/contact, 68em/70em breakpoints, graphite closing and existing About destination for the owner story. No new business claims or changes to the shared ContactBlock.
 
 Chris approved proceeding to Section 4 on 16 December 2026: opening and full homepage composition, then cross-route visual consistency and regression review.

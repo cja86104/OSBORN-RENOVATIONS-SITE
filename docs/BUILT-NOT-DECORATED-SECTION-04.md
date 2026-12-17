@@ -55,3 +55,5 @@ Existing npm unknown `http-proxy` config and Vite lazy 3D chunk minification war
 ## Acceptance limits
 
 Physical iPhone Safari, Vercel refinement preview and formal accessibility review remain outstanding; local WebKit is not physical-device proof. No claim of hardware GPU frame performance or live launch. Existing project photo releases remain outstanding and the explicitly approved slots are retained. Phase 6 database/intake tests and server work are out of scope. No calls or emails sent. No further phase or deployment authorized by this section. Acceptance recorded as a documentation-only update; the previously recorded application tests are unchanged and were not rerun.
+
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.

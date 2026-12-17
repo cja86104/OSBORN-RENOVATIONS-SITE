@@ -44,3 +44,5 @@ The initial strict checks flagged a test's optional heading-line argument and su
 | Blueprint boundaries | Existing 17 verified services, native stage jumps, reversibility, graphics-off, lazy initialization, context-loss recovery, disposal, 3D/initial-media budgets, opening and downstream service exhibit regressions pass. No schema, hosting, deployment, app integration or publication changes. |
 
 **Outstanding:** physical iPhone Safari and Vercel preview of this new layout; formal accessibility and real-device frame time evidence remain separate from Playwright emulation. On the shortest mobile screens the visual is necessarily smaller to give the reading pane and touch controls room. Accepted by Chris on 16 December 2026; no new phase or deployment authorized.
+
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.

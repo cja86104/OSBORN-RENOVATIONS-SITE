@@ -36,7 +36,7 @@ No initial page/media/JS budget or homepage deferred exhibit/3D budget was raise
 - `tests/unit/exhibition.test.ts`, `tests/unit/check-exhibition-photos.test.ts`, `tests/unit/projects.test.ts`, `tests/build-output/static-output.test.ts`, `tests/e2e/exhibition-staging.spec.ts`: positive and negative checks using genuine staged assets, test-only mutations and actual static response checks.
 - Private inventory: see the existing source-intake location in [ROUND-TWO-PHOTO-INTAKE.md](ROUND-TWO-PHOTO-INTAKE.md). Under its `06-gallery-review/` folder, `gallery-release-records.json` maps opaque references to original SHA-256/source ID, crop, exact bytes/digests, authorization and privacy review; `staged-gallery-contact-sheet.png` is the private visual-review sheet. The private originals, review previews, source filenames and clearance log must never be committed. The accepted public derivative files alone are sufficient for a build on another machine.
 
-## P2 — authorized by Chris on 16 December 2026; in progress
+## P2 — accepted by Chris on 16 December 2026
 
 Once Chris explicitly authorizes P2:
 

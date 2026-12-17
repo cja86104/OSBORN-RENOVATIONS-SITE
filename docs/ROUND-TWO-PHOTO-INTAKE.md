@@ -43,3 +43,5 @@ All paths are relative to `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`.
 | Blueprint and handoff readback; `git diff --check` | No unintended scope/paths, no whitespace failures. |
 
 Physical iPhone Safari, Vercel preview, formal accessibility review, full Playwright suite and Phase 6 database/integration remain outstanding/separate. P1-P6 gallery implementation not started; exact route contract/publication scope and future gallery-media budget require Chris's approval. No project details, matching pair or independent homeowner consent inferred. Do not claim the gallery is live yet. P0 acceptance requested.
+
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.

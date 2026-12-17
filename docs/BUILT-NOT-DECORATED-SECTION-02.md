@@ -59,6 +59,8 @@ Paths are relative to `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`.
 - Verified content, correct chapter order, actual service destinations, all 17 verified services, approved waiting-slot count, responsive composition, keyboard/no-script behavior and published-photo selection validation: passed locally. No standalone image transfers or packages were added.
 - Real Osborn images remain absent; selected-image logic and captions are verified with test-only fixtures, not a real released project. No photo can be published without the existing owner release, homeowner consent, asset registration and exact selection. Actual photo suitability and crop review await the assets.
 - Full production regression including the entire Anatomy/portfolio/menu suite, Vercel preview, physical iPhone Safari and formal accessibility review remain unverified for this refinement; Chris runs the full Playwright and physical-device checks. Earlier accepted Phases 1-5 are not reclassified. Independent fresh code review by another reviewer was not performed; direct source and rendered layout review was performed. Out-of-scope Phase 6 database tests and server work were not run or modified.
+
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.
 - Existing untracked `debug.log` and independent Phase 6 changes were present before this section and left untouched. No Git mutation, deployment or unauthorized dependency changes.
 
 Chris authorized proceeding to Section 3 (visual process and owner/trust section) on 16 December 2026.

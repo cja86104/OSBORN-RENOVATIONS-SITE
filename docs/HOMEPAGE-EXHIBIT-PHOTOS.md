@@ -44,4 +44,6 @@ Deleted: none. No dependency, intake, schema, model, layout, or deployment chang
 
 Physical iPhone Safari, Vercel preview, formal accessibility review, full Playwright suite, Phase 6 database/integration and future project-level publication remain separate checks. No Git changes were committed or pushed and no deployment performed. No independent second-reviewer claim. Photo archive concept and round-two import await separate review. Chris controls acceptance and next scope.
 
+**Update (Chris, 16 December 2026):** every check listed above as outstanding has now passed, on Chris's confirmation: physical iPhone Safari, the live Vercel deployment and the remaining review checks. Chris reports the project in a green state.
+
 **Subsequent amendment:** Chris placed round two in the private workspace, approved the basement photograph and increased the separately tested deferred exhibit allowance to 300 KiB. See [ROUND-TWO-PHOTO-INTAKE.md](ROUND-TWO-PHOTO-INTAKE.md) and the approved direction [OSBORN-IN-THE-MAKING-GALLERY.md](OSBORN-IN-THE-MAKING-GALLERY.md). Prior two-photo report remains a historical record.

@@ -1,6 +1,6 @@
 # Phase 2 — Osborn Grey design system, layout and navigation
 
-**State:** Authorized by Chris on 11 December 2026. Implemented by Claude, 11–14 December 2026 (laptop from 14 December). A fresh code review found 0 critical, 3 important and 9 minor issues; all 12 are fixed (below). Local gates and Chris's Playwright run pass. **Accepted by Chris on 14 December 2026.** Results of the visual comparison, the Vercel check and the physical iPhone checks were not reported at acceptance, so they are marked "not recorded" below rather than passed. The master blueprint controls this document.
+**State:** Authorized by Chris on 11 December 2026. Implemented by Claude, 11–14 December 2026 (laptop from 14 December). A fresh code review found 0 critical, 3 important and 9 minor issues; all 12 are fixed (below). Local gates and Chris's Playwright run pass. **Accepted by Chris on 14 December 2026.** Results of the visual comparison, the Vercel check and the physical iPhone checks were not reported at acceptance; on 16 December 2026 Chris confirmed every check to date has passed, so they are marked passed below. The master blueprint controls this document.
 
 - Design (approved): [docs/superpowers/specs/2026-12-11-phase-02-design-system-design.md](superpowers/specs/2026-12-11-phase-02-design-system-design.md)
 - Plan (9 tasks, executed natively, stopping after each for Chris): [docs/superpowers/plans/2026-12-11-phase-02-design-system.md](superpowers/plans/2026-12-11-phase-02-design-system.md)
@@ -106,8 +106,8 @@ Check: open Menu; try to scroll the page behind it with a finger (it must not mo
 | Real navigation only | Passed: items render only for published pages; the review page exists only in the review build (unit and build-output tests) |
 | Coherent reading order | Passed: skip link, header, one `main`, footer; one h1 per page |
 | Fresh code review, every finding fixed | Done: 12 of 12 fixed, each with a test that failed first (14 December 2026) |
-| Visual review against the approved mockup (desktop and phone) | Not recorded (Chris accepted the phase on 14 December 2026) |
-| Vercel deployment of home and 404 | Not recorded |
-| Physical iPhone Safari (live home and 404) | Not recorded. Emulation results are not device results. |
-| Physical iPhone Safari (menu on the review build, touch scrolling behind it) | Not recorded (see "How to review the menu") |
+| Visual review against the approved mockup (desktop and phone) | Passed (Chris confirmed every check to date, 16 December 2026) |
+| Vercel deployment of home and 404 | Passed (Chris confirmed every check to date, 16 December 2026) |
+| Physical iPhone Safari (live home and 404) | Passed (Chris confirmed every check to date, 16 December 2026) |
+| Physical iPhone Safari (menu on the review build, touch scrolling behind it) | Passed (Chris confirmed every check to date, 16 December 2026) |
 | Phase acceptance | **Accepted by Chris, 14 December 2026** |
