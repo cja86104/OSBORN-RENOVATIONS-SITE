@@ -118,6 +118,44 @@ test.describe("on a desktop", () => {
     }).toPass({ timeout: 15000 });
   });
 
+  test("a sideways two-finger swipe over the photos never moves the page, even at the ends", async ({ page }) => {
+    await openWall(page);
+    await stage(page).scrollIntoViewIfNeeded();
+    const box = await stage(page).boundingBox();
+    if (box === null) throw new Error("wall not laid out");
+    await page.mouse.move(box.x + box.width / 2, Math.max(box.y, 0) + box.height * 0.4);
+    // Mostly sideways, drifting a little down, as a trackpad swipe does.
+    const swipe = async (dx: number, dy: number): Promise<void> => {
+      for (let step = 0; step < 12; step += 1) {
+        await page.mouse.wheel(dx, dy);
+        await page.waitForTimeout(16);
+      }
+    };
+    const scrollY = await page.evaluate(() => window.scrollY);
+    // At the start of the wall, toward the start: nothing to slide, and the page must stay put.
+    await swipe(-40, 12);
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+    // Away from the start: the wall slides to the next collection; the page still stays put.
+    await expect(async () => {
+      await swipe(60, 12);
+      await expect(label(page)).toContainText(collection("bathrooms").name, { timeout: 500 });
+    }).toPass({ timeout: 15000 });
+    expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+  });
+
+  test("scrolling up at the start of the wall scrolls the page, so the wall never traps it", async ({ page }) => {
+    await openWall(page);
+    await stage(page).scrollIntoViewIfNeeded();
+    const box = await stage(page).boundingBox();
+    if (box === null) throw new Error("wall not laid out");
+    await page.mouse.move(box.x + box.width / 2, Math.max(box.y, 0) + box.height * 0.4);
+    const scrollY = await page.evaluate(() => window.scrollY);
+    expect(scrollY).toBeGreaterThan(0);
+    await page.mouse.wheel(0, -200);
+    await expect.poll(() => page.evaluate(() => window.scrollY)).toBeLessThan(scrollY);
+  });
+
   test("the keyboard moves through photos in order, opens one and Esc returns focus (review focus 5)", async ({ page }) => {
     await openWall(page);
     const kitchens = collection("kitchens");

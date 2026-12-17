@@ -173,6 +173,8 @@ const MAX_STEP_MS = 100;
 const PARALLEL = 4;
 /** In the reel, this many photos either side of the front one load at the 720 size. */
 const REEL_SHARP = 3;
+/** Wheel events closer together than this belong to one swipe (trackpad momentum included). */
+const WHEEL_GESTURE_GAP_MS = 200;
 /** A failed download is tried again after this long. */
 const RETRY_MS = 5000;
 
@@ -653,9 +655,24 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     options.onOpen(next.photo.id);
   };
 
+  /** Which way the current swipe or wheel turn runs, decided by its first event. */
+  let wheelAxis: "x" | "y" = "y";
+  let lastWheel = -Infinity;
   const onWheel = (event: WheelEvent): void => {
-    // At either end of the sweep the wheel scrolls the page, so the wall never traps it.
-    if (nudge((event.deltaY + event.deltaX) * 0.006)) event.preventDefault();
+    // Lines (some mice in Firefox) to pixels.
+    const unit = event.deltaMode === 1 ? 16 : 1;
+    const dx = event.deltaX * unit;
+    const dy = event.deltaY * unit;
+    if (event.timeStamp - lastWheel > WHEEL_GESTURE_GAP_MS) wheelAxis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+    lastWheel = event.timeStamp;
+    if (wheelAxis === "x") {
+      // A sideways swipe belongs to the wall, even at its ends: it never moves the page.
+      event.preventDefault();
+      nudge(dx * 0.006);
+    } else if (nudge(dy * 0.006)) {
+      // An up-and-down scroll slides the wall; at either end it scrolls the page instead.
+      event.preventDefault();
+    }
   };
   /** The one pointer (mouse button, finger or pen) driving a sweep or a tap; others are ignored. */
   let activePointer: number | null = null;
