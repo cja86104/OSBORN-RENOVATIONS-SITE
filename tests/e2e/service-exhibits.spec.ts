@@ -82,5 +82,8 @@ test("homepage photography is deferred until the exhibits approach the viewport"
     await image.scrollIntoViewIfNeeded();
     await expect.poll(() => image.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
   }
-  expect(requests.length).toBeGreaterThanOrEqual(2);
+  expect(requests.length).toBeGreaterThanOrEqual(3);
+  for (const room of ["kitchen", "bathroom", "basement"]) {
+    expect(requests.some((url) => new URL(url).pathname.startsWith(`/services/exhibits/${room}-`))).toBe(true);
+  }
 });

@@ -16,6 +16,7 @@ describe("homepage exhibit publication", () => {
   it("refuses missing, unregistered or altered derivatives and missing authorization", () => {
     const problems = exhibitPhotoProblems(SERVICE_EXHIBITS, {}, "public", "");
     expect(problems).toContain("kitchens: missing or invalid homepage photo authorization");
+    expect(problems).toContain("basements: missing or invalid homepage photo authorization");
     expect(problems).toContain("bathrooms: photo file /services/exhibits/bathroom-1440.webp has no row in docs/ASSET-REGISTER.md");
     const temp = mkdtempSync(join(tmpdir(), "osborn-exhibit-"));
     mkdirSync(join(temp, "services/exhibits"), { recursive: true });
@@ -32,5 +33,6 @@ describe("homepage exhibit publication", () => {
     const problems = exhibitPhotoProblems(exhibits, EXHIBIT_RELEASES, "public", register);
     expect(problems).toContain("kitchens: authorization exists without a homepage photo selection");
     expect(problems).toContain("Unexpected public service exhibit asset: kitchen-720.webp");
+    expect(problems).toContain("Unexpected public service exhibit asset: basement-720.webp");
   });
 });

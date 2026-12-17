@@ -6,7 +6,7 @@
 
 **Authority:** This file is the source of truth for every human or AI working in the Osborn Renovations website repository. The approved Contractor OS blueprint remains authoritative for the licensed application's internal behavior. An approved change to either product must not silently alter the other.
 
-**Current narrow amendment (16 December 2026):** Chris confirmed the owner-cleared photographs and authorized filling the homepage kitchen and bathroom slots directly; exact approved derivatives only, no case study or new project facts. The basement slot remains awaiting a reviewed photo. The prior Anatomy reading refinement remains in place.
+**Current narrow amendment (16 December 2026):** Chris approved the Osborn in the Making photographic exhibition concept, supplied the second ZIP locally, and separately approved adding the basement homepage image and increasing only the deferred exhibit allowance to 300 KiB. Section P0 (private intake, reviewed third homepage photograph, gallery design and handoff) is implemented. The detailed next-builder authority supplement is [docs/OSBORN-IN-THE-MAKING-GALLERY.md](docs/OSBORN-IN-THE-MAKING-GALLERY.md). Exhibition implementation starts with P1 only after Chris authorizes its standalone photo scope and exact route contract. Existing portfolio case-study gate, 560 KiB homepage initial media, 3D, 17 services and independent intake are unchanged.
 
 **Prior narrow amendment (16 December 2026):** Chris authorized richer homepage Anatomy chapters with much less empty vertical space, and reversal of the mobile presentation so the text scrolls above the bottom-pinned visual. This is a refinement of accepted Phase 4, not a new phase or intake or release authorization.
 
@@ -32,7 +32,7 @@ This is not a glossy brochure with interchangeable stock photography and generic
 **Creative north star:** The Anatomy of a Build meets Osborn in the Making.
 
 - The Anatomy of a Build supplies the signature, navigable, real-time architectural experience.
-- Osborn in the Making supplies the editorial craft, documentary photography, human detail and genuine project transformations.
+- Osborn in the Making supplies the editorial craft, documentary photography, human detail and genuine project transformations. Chris approved a photographic exhibition on 16 December 2026: real full-color room and detail photography on architectural mounts, visitor-selected categories and filmstrip, no autoplay; genuine matched transformations only when verified. The Anatomy shows how Osborn builds; the photography shows the actual workmanship.
 - The Project Table concept is retired; do not turn the site into a conventional dossier/dashboard interface.
 - Design for award-level originality and craft; there is no promise of winning an award.
 - Make the website valuable to customers even if they never touch a 3D control.
@@ -90,7 +90,9 @@ flowchart TD
     A --> S
     S --> D["Service details"]
     W --> P["Our Work"]
-    P --> C["Project stories"]
+    P --> C["Released project stories"]
+    P -.-> G["Proposed photo exhibition categories (P1/P2 gated)"]
+    G -.-> D
     D --> E["Request an Estimate"]
     C --> E
     H --> B["About / How We Work"]
@@ -113,7 +115,8 @@ Portal entry is conditional on confirmed availability. No login modal, iframe, p
 | / | Signature experience and conversion | Brand, verified service promise, architectural exploration, workmanship narrative, service links, actual published work where available, estimate CTA |
 | /services | Service index | Verified trades grouped clearly, descriptive imagery and links |
 | /services/:slug | Specific service | Scope, work process, relevant verified visual evidence, FAQs if verified, contextual estimate CTA |
-| /work | Portfolio | Consent-approved real projects, accessible filters only when sufficient data; honest state when none approved |
+| /work | Portfolio / proposed exhibition | Current: consent-approved real projects only. Proposed P1/P2 amendment: independently released standalone photo exhibition categories OR valid published projects; actual route eligibility change requires Chris approval, see gallery supplement |
+| /work/gallery/<service-slug> | Proposed photographic exhibition category | Real released images for a verified service, one large focal photo, optional filmstrip, accessible native navigation, no false project story; route contract pending P1 approval |
 | /work/:slug | Project case study | Approved public story, scope, images, before/after where actual matching media exists, relevant service links; no address or private detail by default |
 | /about | Company and approach | Verified company identity, approved team/context, how projects progress, appropriate contact CTA |
 | /request-estimate | Public intake | Real validated inquiry workflow; contact details, service, project context and optional authorized attachments |
@@ -132,7 +135,7 @@ Do not publish routes for unapproved or nonexistent content. Unknown service/pro
 | 02 - Anatomy of a Build | The real-time model exposes build stages and highlights the active system. Seven content-sized editorial chapters explain the illustrated construction and verified services, with three substantive details per chapter; the text is above the bottom-pinned model on narrow screens and beside it on desktop. | Translate construction complexity into understandable expertise. |
 | 02a - Service explorer | The completed model transitions into an architectural schematic; six accessible area selections reveal the corresponding verified services. | Translate the build into a practical project inquiry path, without additional WebGL or external assets. |
 | 03 — Every Detail. Every Trade. | Architectural exhibits for the three verified lead services: kitchen, bathroom and basement. Each has a real service link and either an explicitly selected, released project photo, a separately authorized homepage-only photograph, or the approved "Image coming soon" image slot. | Bridge the schematic to actual workmanship when photographs arrive; no fabricated project or premature portfolio publication. |
-| 04 — In the Making / Complete | Real before/after comparisons, project stories, and relevant service links where content is approved. | Show transformation with evidence. |
+| 04 — In the Making / Complete | Approved concept: restrained editorial photographic exhibition preview, large genuine photo and small selectable contact sheet, link to the real published exhibition; verified case studies or before/after comparisons only where approved. Currently conditional omission while no published projects; P4 activates the new preview only after approved gallery routing. | Show workmanship and transformation with evidence. |
 | 05 — From first conversation to final detail | The five verified milestones form an ordered architectural timeline across paper on desktop and vertically on smaller screens. Use the approved process copy; do not promise timelines or commitments beyond supplied terms. | Reduce uncertainty and guide the visitor toward inquiry. |
 | 06 — Let's build something | Graphite editorial closing with John's exact promise, attribution, verified credentials and About link alongside the existing verified contact block; stack in reading order on smaller screens. Footer/legal navigation remains. | Make it simple to act without forcing exploration. |
 
@@ -214,6 +217,8 @@ Define actual semantic tokens for background, foreground, muted text, border, fo
 - The Built, Not Decorated refinement (Chris, 16 December 2026) makes architectural materials, depth and linework part of the interface. Section 1 is the service explorer directly after Anatomy; Section 2 is the lead-service exhibits, with Chris's approved image waiting slots until released photos are available. Section 3 is the five-stage construction timeline and graphite owner/contact composition, authorized by Chris. Section 4 is the model-derived opening specimen, full narrative composition and cross-route graphite contact closings, accepted by Chris on 16 December 2026, completing the visual refinement (physical device, Vercel preview and formal accessibility evidence outstanding). Chris subsequently approved replacing only the monochrome opening with the house-only full-dusk color render and the homepage-only media budget amendment. See docs/superpowers/specs/2026-12-16-built-not-decorated-design.md. The eagle is an identity mark, not visual clutter. Use a verified vector if available; do not invent an altered legal logo.
 - Motion is meaningful: layer selection, spatial transition, comparison reveal, focus/hover feedback. No continuous marquee, unnecessary particles, autoplay spectacle, artificial scrolling, distracting cursor or motion on every element.
 - Before/after control, when real matching assets exist: keyboard accessible slider plus labelled two-image comparison that doesn't rely exclusively on dragging. Preserve original aspect/meaning and identify before versus after. If no suitable pair exists, show an approved individual photo/story.
+
+- **Photographic exhibition direction (v1.0.21, Chris, 16 December 2026):** Real full-color photographs take priority over ornamental motion. Large architectural mount, deliberate category selection, contact-sheet filmstrip, meaningful source-specific captions, keyboard/touch/native fallback, no autoplay or scroll interception. Retain Osborn Grey materials and existing typography. See the gallery supplement; the visual concept is approved, its proposed P1/P2 route implementation is not yet commissioned.
 
 ### 06.3 · Accessibility and responsive requirements
 
@@ -318,6 +323,8 @@ Use approved original job photography and public summaries independently of priv
 Proposed public projection: public slug, approved title, service categories, permitted generalized location, approved story, allowed date granularity, licensed public derivatives, alt/caption, comparison grouping, publication revision and consent/revocation provenance retained privately. No personal contact, exact property address, estimate, finance, private job links or source storage tokens in the projection. Maintain a website-owned content source for independently licensed assets. Integrate optional app-provided published projection only after consent and actual implementation are verified. Define source authority, freshness and unpublish SLA before commissioning. Fail closed for uncertain app publication authorization; no indefinite uncontrolled cache. Public downloads cannot be recalled once copied by others, but controlled website copies must be removed when authority is withdrawn.
 
 **Amendment (v1.0.20, Chris, 16 December 2026):** Owner-cleared kitchen and bathroom photography may fill homepage exhibit slots independently of portfolio case studies. Record Chris's actual authorization and provenance privately, inspect identifying details, strip metadata, and publish only the exact registered responsive derivatives. The build verifies the authorization, derivative hashes, asset register and public directory contents. Do not invent a project title, town, story, project-specific release or portfolio route. Existing Phase 5 project publication requirements remain unchanged. Withdrawal clears the homepage selection, corresponding authorization and both public variants before rebuilding. Lazy-load these deeply below-fold photographs; the 500/560 KiB initial-media budgets remain unchanged and the separate exhibit budget is 60 KiB per small image, 120 KiB per large image and 200 KiB combined largest candidates, with browser checks of actual deferral.
+
+**Amendment (v1.0.21, Chris, 16 December 2026):** Round-two photo intake and F51 basement exhibit are authorized. Three exact responsive homepage derivative pairs; Chris approved 300 KiB combined largest deferred exhibit transfer budget (per-small 60 KiB and per-large 120 KiB unchanged), no change to 500/560 KiB initial media or initial JS/lazy 3D. Photograph sources, aliases and clearance records remain private. The separate approved exhibition concept is specified in docs/OSBORN-IN-THE-MAKING-GALLERY.md. Before P1, Chris approves the exact standalone gallery publication scope and route eligibility; keep case-study homeowner/owner releases and project story gates independent. No project or case-study routes are created by this amendment.
 
 ### 08.5 · Portal navigation
 
@@ -468,6 +475,8 @@ flowchart TD
 
 **Acceptance:** every published project/media has explicit release authority, accurate captions and provenance; no private data; truthful empty state if appropriate; comparison is keyboard/touch usable; actual removal/purge behavior verified in controlled environment. No app publication claimed until Phase 7.
 
+**Photographic exhibition extension (preferred build sequence, v1.0.21):** P0 round-two intake and homepage basement, P1 public-safe catalog and release validation, P2 real exhibition routes and native category navigation, P3 intentional filmstrip, P4 homepage preview, P5 verified transformations where real pairs/releases exist, P6 hardening. See the gallery supplement for exact proposed paths, data/route contracts, mobile interaction and acceptance gates. P0 authorized; P1 starts only with Chris's go-ahead and approval of standalone gallery route/content scope. Stop between each P section. Phase 6 independent intake remains separate.
+
 ### Phase 6 · Independent inquiry intake
 
 **Scope:** approve real website-operated durable storage, server runtime, validated schema, retention/consent, allowed attachment policy, idempotency, rate limits, receipt, recoverable delivery and real office ownership path. If Supabase is used, approved table-by-table schema, migrations and policy tests before integration. Build production intake without licensed app dependency.
@@ -518,6 +527,7 @@ For Phase 0 no executable project exists, so lint/typecheck/test/build are not a
 | D04 | Company legal/marketing name, service list, actual service area, phone/email, identity facts, approved copy and any credentials/disclosures | Chris / client | Phase 3 |
 | D05 | Renderer/geometry pipeline and actual architectural model scope, performance budget and asset licenses | Chris | Phase 4 |
 | D06 | Actual project photos, stories, compare pairs, publication consent, provenance and withdrawal/release procedures | Chris / client | Phase 5 |
+| D06a | Osborn in the Making photographic exhibition concept approved; P0 intake and homepage selection authorized. P1 standalone gallery publication/route eligibility and individual derivative curation pending Chris; never bypass case-study release requirements. | Chris | P1 |
 | D07 | Independent intake backend/store/delivery, designated office recipient, security/retention, privacy notice, contact expectations and permitted attachment policy | Chris / client | Phase 6 |
 | D08 | Verified app repository/installation, actual versioned API/auth/idempotency contracts and portal origin; public publication/revocation contract; availability and licensing policy | Chris | Phase 7 |
 | D09 | Domain, canonical host, analytics/consent choice, monitoring/alert recipient, SEO and release exception review | Chris / client | Phase 8 |
@@ -539,6 +549,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | Opening color amendment | Authorized and implemented; local verification passed; acceptance requested (16 December 2026) | Chris approved isolated full-dusk model render and 560 KiB homepage initial-media budget. 299 unit, 21 build-output, 90 browser passes/4 existing skips, no failures. 526.94 KiB worst-case initial media. See docs/BUILT-NOT-DECORATED-OPENING-COLOR.md. No live 3D, deployment, or intake change. |
 | Anatomy reading amendment | Authorized, implemented; local verification passed; acceptance requested (16 December 2026) | Seven expanded chapters, content-sized desktop chapters and bottom-pinned narrow stage. 302 unit, 21 build-output, 102 browser passes/4 existing skips; see docs/ANATOMY-READING-REFINEMENT.md. No alteration to model geometry, lighting, assets, portfolio releases, independent intake or deployment. Physical iPhone and Vercel verification outstanding. |
 | Homepage photo amendment | Authorized by Chris, 16 December 2026; acceptance requested | Two approved homepage-only responsive photographs; basement waiting. Local gates pass (306 unit, 22 build-output, 46 targeted Chromium/WebKit browser tests). Existing project release checks, renderer, Phase 6 and deployment unchanged. Physical iPhone/Vercel outstanding. See docs/HOMEPAGE-EXHIBIT-PHOTOS.md. |
+| Photographic exhibition P0 | Authorized (Chris, 16 December 2026); implementation / acceptance requested | Second archive verified; 115 distinct private originals from 119 entries; three genuine homepage exhibits, approved 300 KiB deferred allowance. Local gates passed: 306 unit, 22 build-output, 46 targeted browser tests. Physical iPhone/Vercel outstanding. Approved exhibition concept and proposed P1-P6 contract: docs/OSBORN-IN-THE-MAKING-GALLERY.md. Gallery routes and code not implemented; P1 requires Chris approval. See docs/ROUND-TWO-PHOTO-INTAKE.md. |
 | 6 - Website intake | Authorized (Chris, 16 December 2026); independent workstream | Approved Phase 6 design and plan in docs/superpowers. No intake acceptance claimed by the visual refinement. |
 | 7 · Contractor OS integration | Planned | None |
 | 8 · Hardening | Planned | None |
@@ -570,6 +581,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-16 | v1.0.18 Opening color amendment | Chris approved replacing only the grey opening specimen with the actual completed Anatomy model in full dusk color, isolated without landscaping, lit windows and porch light. Homepage media limit 560 KiB including the largest image variant; original 500 KiB base and JS/3D limits unchanged. Local gates passed: 299 unit, 21 build-output, 90 browser passes/4 existing skips; actual conservative initial media 526.94 KiB. See docs/BUILT-NOT-DECORATED-OPENING-COLOR.md. No live renderer change or deployment authorized. Acceptance requested. |
 | 2026-12-16 | v1.0.19 Anatomy reading amendment | Chris authorized richer homepage Anatomy copy, removal of full-viewport chapter spacing, and reading above a bottom-pinned mobile model. Measured reading-pane progress and stage jumps; compact label layout and separate controls at small widths. See docs/ANATOMY-READING-REFINEMENT.md. No new services, assets, packages, renderer changes or deployment authorized. Acceptance requested. |
 | 2026-12-16 | v1.0.20 Homepage photography amendment | Chris confirmed the supplied images were cleared by their owner for public and private use and authorized the kitchen and bathroom homepage exhibits. Separate release-checked derivatives, truthful captions, privacy review, lazy loading, unchanged initial-media budgets and project release gates. Basement awaiting reviewed image. No new dependencies or deployment authorized. |
+| 2026-12-16 | v1.0.21 Photographic exhibition P0 | Chris approved the Osborn in the Making photographic exhibition direction, the locally supplied round-two archive, basement selection and 300 KiB deferred exhibit budget. Three homepage exhibits now use actual authorized derivatives. Canonical detailed design and proposed implementation gates in docs/OSBORN-IN-THE-MAKING-GALLERY.md; P1 begins only with Chris approval of gallery-specific scope/routing. No case-study publication, new dependency, intake, 3D, initial-budget or deployment change. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 

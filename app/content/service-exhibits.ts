@@ -42,7 +42,19 @@ export const SERVICE_EXHIBITS: readonly ServiceExhibit[] = [
       caption: "Freestanding tub, dual vanities and tiled floor.",
     },
   },
-  { service: "basements", selection: null },
+  {
+    service: "basements",
+    selection: {
+      homepagePhoto: {
+        src: "/services/exhibits/basement-720.webp",
+        srcSet: "/services/exhibits/basement-720.webp 720w, /services/exhibits/basement-1440.webp 1440w",
+        width: 720, height: 480,
+        alt: "Finished basement with grey walls, wood-look flooring, recessed lighting, staircase and daylight through glass doors.",
+      },
+      label: "Basement finishing",
+      caption: "Finished walls, flooring, recessed lighting and stair railing.",
+    },
+  },
 ];
 
 interface ExhibitPhoto {

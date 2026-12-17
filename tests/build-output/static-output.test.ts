@@ -32,6 +32,7 @@ const FORBIDDEN_IN_BROWSER_OUTPUT = [
   "StorageClient",
   "REL-2026-001",
   "REL-2026-002",
+  "REL-2026-003",
 ];
 
 async function exists(path: string): Promise<boolean> {
@@ -324,15 +325,16 @@ describe("static build output", () => {
     }
   });
 
-  it("publishes only the two responsive homepage photos, with a bounded deferred media budget", async () => {
+  it("publishes only the three responsive homepage photos, with a bounded deferred media budget", async () => {
     const html = await readClientFile("index.html");
     const exhibitFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.startsWith("services/exhibits/"));
     expect(exhibitFiles.sort()).toEqual([
+      "services/exhibits/basement-1440.webp", "services/exhibits/basement-720.webp",
       "services/exhibits/bathroom-1440.webp", "services/exhibits/bathroom-720.webp",
       "services/exhibits/kitchen-1440.webp", "services/exhibits/kitchen-720.webp",
     ]);
     let largest = 0;
-    for (const name of ["bathroom", "kitchen"]) {
+    for (const name of ["basement", "bathroom", "kitchen"]) {
       const small = `services/exhibits/${name}-720.webp`;
       const large = `services/exhibits/${name}-1440.webp`;
       const smallBytes = (await stat(join(CLIENT_DIR, small))).size;
@@ -343,7 +345,7 @@ describe("static build output", () => {
       expect(html).toContain(`src="/${small}"`);
       expect(html.toLowerCase()).toContain(`srcset="/${small} 720w, /${large} 1440w"`);
     }
-    expect(largest).toBeLessThanOrEqual(200 * KIB);
+    expect(largest).toBeLessThanOrEqual(300 * KIB);
   });
 
   it("lists every image slot still waiting for its photo, and shows Image coming soon nowhere else", async () => {
@@ -360,7 +362,6 @@ describe("static build output", () => {
     // Waiting for John's photos (Chris, 2026-12-16). Remove a line here when its photo is added.
     expect(pending.sort()).toEqual([
       "about/index.html: Photo of John Osborn",
-      "index.html: Basement finishing",
     ].sort());
   });
 

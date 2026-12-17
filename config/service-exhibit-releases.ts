@@ -22,4 +22,11 @@ export const EXHIBIT_RELEASES: Readonly<Partial<Record<ExhibitService, ExhibitRe
       "/services/exhibits/bathroom-1440.webp": "f006b6fa549d35fa098309316deffd5dc2e1041fdb2b9017043cf4234d80cf34",
     },
   },
+  basements: {
+    authorization: "REL-2026-003",
+    files: {
+      "/services/exhibits/basement-720.webp": "3a65c03fd2ca85e90c231c2a0ca5fdf2226324053efd8997953cec911ce0df01",
+      "/services/exhibits/basement-1440.webp": "a4ab1eaf51a6c43d7f5630e3b7ee58c89bdb78a0d4915a0d135e74a6a2bb82a3",
+    },
+  },
 };
