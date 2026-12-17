@@ -17,6 +17,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Authorized Anatomy reading refinement (16 December 2026):** Chris requested expanded homepage Anatomy information, compact desktop chapter spacing and the mobile stage below the reading pane. Keep the existing model/scene, assets, service destinations, stills, fallback and native navigation; the section alone changes. See docs/ANATOMY-READING-REFINEMENT.md and blueprint v1.0.19. Acceptance requested; no additional phase or deployment authorized.
 
+**Authorized homepage photography (16 December 2026):** Chris confirmed owner-cleared photography and authorized the kitchen and bathroom images in existing homepage exhibits. Use only exact responsive derivatives authorized via `config/service-exhibit-releases.ts` and checked by `config/check-exhibit-photos.ts`; see blueprint v1.0.20 and docs/HOMEPAGE-EXHIBIT-PHOTOS.md. Keep the independent project release gate; basement waiting. No additional phase or deployment authorized.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.
@@ -85,7 +87,7 @@ Project layout:
 - `app/anatomy/`: the 3D. `progress.ts` (scroll → progress 0–6), `house/` (the house as data, 2,848 pieces), `palette.ts` (every model colour), `timeline.ts` and `placement.ts` (pure functions of progress), `scene.ts`, `engine.ts` (renderer lifecycle), `frame-policy.ts`, `load.ts` (the only dynamic import), `stills.ts`
 - `app/components/anatomy/`: AnatomySection (chapters, sticky stage, stage buttons), AnatomyStage (blueprint drawing, live 3D or still; Show stills / Show in 3D / Try 3D again), BlueprintSketch, useAnatomyProgress
 - `app/content/photos.ts` (Photo, IMAGE_COMING_SOON, PHOTO_SIZES) and `app/components/content/ImageSlot.tsx`: every image slot, a photo or "Image coming soon"
-- `app/content/service-exhibits.ts` and `app/components/services/ServiceExhibits.tsx`: the three lead-service exhibits, using existing service copy and explicitly selected published project gallery photos only; the build validates each selection. Waiting slots are approved until photography is released.
+- `app/content/service-exhibits.ts` and `app/components/services/ServiceExhibits.tsx`: the three lead-service exhibits, using existing service copy and explicitly selected published project gallery photos or separately authorized homepage-only photos; the build validates each selection. Waiting slots are approved until photography is released.
 - `app/content/projects.ts` (PROJECTS, checkProjects, assertPublishable, cardPhoto, workPaths) and `app/content/project-releases.ts` (release IDs, read only by the build); `config/check-photos.ts` (photo files and asset-register rows, checked at build time)
 - `app/components/work/`: WorkGrid, ProjectPage, BeforeAfter (+ comparison.ts), InTheMaking; routes `work.tsx`, `work-project.tsx` (published only once projects exist), `review-work.tsx` (review build only)
 - `public/anatomy/`: the 14 generated stills (asset register), inserted only by script when shown

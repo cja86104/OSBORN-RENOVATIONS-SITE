@@ -50,6 +50,25 @@ describe("architectural service exhibits", () => {
     expect(html).not.toContain("data-image-pending");
   });
 
+  it("renders exactly two separately authorized homepage photos without inventing a project", () => {
+    const html = render([], SERVICE_EXHIBITS);
+    expect(html.match(/<img /g)).toHaveLength(2);
+    expect(html.match(/data-image-pending=/g)).toHaveLength(1);
+    expect(html).toContain('src="/services/exhibits/kitchen-720.webp"');
+    expect(html).toContain('src="/services/exhibits/bathroom-720.webp"');
+    expect(html.match(/loading="lazy"/g)).toHaveLength(2);
+    expect(html).not.toContain('href="/work');
+    for (const exhibit of SERVICE_EXHIBITS) {
+      const selected = exhibitPhoto(exhibit, []);
+      if (exhibit.service === "basements") {
+        expect(selected).toBeNull();
+      } else {
+        expect(selected?.project).toBeNull();
+        expect(selected?.photo.srcSet).toContain("1440w");
+      }
+    }
+  });
+
   it("fails closed if the selected project or photo is absent, unfilled or for another service", () => {
     expect(() => exhibitPhoto(KITCHEN, [])).toThrow(/project/);
     expect(() => exhibitPhoto(KITCHEN, [{ ...PROJECT, services: ["bathrooms"] }])).toThrow(/service/);

@@ -22,8 +22,16 @@ for (const width of [320, 390, 768, 1280]) {
         await expect(article.getByRole("img", { name: /Image coming soon:/ })).toBeVisible();
         await expect(article.locator('a[href^="/work/"]')).toHaveCount(0);
       } else {
-        await expect(article.getByRole("img", { name: photo.photo.alt, exact: true })).toBeVisible();
-        await expect(article.locator(`a[href="/work/${photo.project.slug}"]`)).toBeVisible();
+        const image = article.getByRole("img", { name: photo.photo.alt, exact: true });
+        await image.scrollIntoViewIfNeeded();
+        await expect(image).toBeVisible();
+        await expect(image).toHaveAttribute("loading", "lazy");
+        await expect.poll(() => image.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
+        if (photo.project === null) {
+          await expect(article.locator('a[href^="/work/"]')).toHaveCount(0);
+        } else {
+          await expect(article.locator(`a[href="/work/${photo.project.slug}"]`)).toBeVisible();
+        }
       }
       await expectNoHorizontalOverflow(page);
     }
@@ -55,4 +63,24 @@ test("service exhibits are fully available without scripts and with reduced moti
   } finally {
     await context.close();
   }
+});
+
+test("homepage photography is deferred until the exhibits approach the viewport", async ({ page }) => {
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    if (new URL(request.url()).pathname.startsWith("/services/exhibits/")) {
+      requests.push(request.url());
+    }
+  });
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const exhibit = page.locator("#service-exhibits");
+  const top = await exhibit.evaluate((element) => element.getBoundingClientRect().top);
+  expect(top).toBeGreaterThan(2000);
+  expect(requests).toEqual([]);
+  for (const image of await exhibit.locator("img").all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(() => image.evaluate((element) => element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0)).toBe(true);
+  }
+  expect(requests.length).toBeGreaterThanOrEqual(2);
 });

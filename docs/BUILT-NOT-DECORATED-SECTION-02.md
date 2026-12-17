@@ -62,3 +62,4 @@ Paths are relative to `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`.
 - Existing untracked `debug.log` and independent Phase 6 changes were present before this section and left untouched. No Git mutation, deployment or unauthorized dependency changes.
 
 Chris authorized proceeding to Section 3 (visual process and owner/trust section) on 16 December 2026.
+This historical section was subsequently amended by Chris on 16 December 2026: see [Homepage exhibit photographs](HOMEPAGE-EXHIBIT-PHOTOS.md) for the two standalone authorized homepage images, release-checked derivatives and updated checks. Existing project publication requirements remain unchanged.

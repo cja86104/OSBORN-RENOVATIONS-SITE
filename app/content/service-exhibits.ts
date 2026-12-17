@@ -3,16 +3,45 @@ import type { Project } from "./projects.ts";
 
 export type ExhibitService = "kitchens" | "bathrooms" | "basements";
 
-export interface ServiceExhibit {
-  readonly service: ExhibitService;
-  /** Chris selects a specific gallery photo from an already released project. Never infer its subject. */
-  readonly selection: { readonly projectSlug: string; readonly photoLabel: string } | null;
+export interface HomepageExhibitPhoto {
+  readonly homepagePhoto: Photo;
+  readonly label: string;
+  readonly caption: string;
 }
 
-/** Until approved project photos arrive, the existing ImageSlot shows the permitted waiting state. */
+export interface ServiceExhibit {
+  readonly service: ExhibitService;
+  /** Explicit published gallery selection or separately released homepage photograph. */
+  readonly selection: { readonly projectSlug: string; readonly photoLabel: string } | HomepageExhibitPhoto | null;
+}
+
 export const SERVICE_EXHIBITS: readonly ServiceExhibit[] = [
-  { service: "kitchens", selection: null },
-  { service: "bathrooms", selection: null },
+  {
+    service: "kitchens",
+    selection: {
+      homepagePhoto: {
+        src: "/services/exhibits/kitchen-720.webp",
+        srcSet: "/services/exhibits/kitchen-720.webp 720w, /services/exhibits/kitchen-1440.webp 1440w",
+        width: 720, height: 480,
+        alt: "Kitchen with light cabinetry, a dark island, patterned tile backsplash and stainless steel appliances.",
+      },
+      label: "Kitchen renovation",
+      caption: "Cabinetry, island, patterned backsplash and pendant lighting.",
+    },
+  },
+  {
+    service: "bathrooms",
+    selection: {
+      homepagePhoto: {
+        src: "/services/exhibits/bathroom-720.webp",
+        srcSet: "/services/exhibits/bathroom-720.webp 720w, /services/exhibits/bathroom-1440.webp 1440w",
+        width: 720, height: 480,
+        alt: "Bathroom with a freestanding white tub, two grey vanities and large-format floor tile.",
+      },
+      label: "Bathroom renovation",
+      caption: "Freestanding tub, dual vanities and tiled floor.",
+    },
+  },
   { service: "basements", selection: null },
 ];
 
@@ -20,15 +49,18 @@ interface ExhibitPhoto {
   readonly photo: Photo;
   readonly label: string;
   readonly caption: string;
-  readonly project: Project;
+  readonly project: Project | null;
 }
 
-/** Resolve only the actual, explicitly selected project gallery entry. The portfolio publication
- * checks independently enforce consent, releases, file existence and asset registration. */
+/** Resolve only an explicit selection. The build independently checks each photo's publication
+ * authorization, registered derivatives and files. Homepage photos do not create portfolio entries. */
 export function exhibitPhoto(exhibit: ServiceExhibit, projects: readonly Project[]): ExhibitPhoto | null {
   const selection = exhibit.selection;
   if (selection === null) {
     return null;
+  }
+  if ("homepagePhoto" in selection) {
+    return { photo: selection.homepagePhoto, label: selection.label, caption: selection.caption, project: null };
   }
   const project = projects.find((entry) => entry.slug === selection.projectSlug);
   if (project === undefined) {

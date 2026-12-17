@@ -20,7 +20,7 @@ interface ServiceExhibitsProps {
 }
 
 /** Editorial service exhibits, not a portfolio of jobs. Only a deliberately chosen, published
- * project photo may fill a slot; the service descriptions are John's existing verified copy. */
+ * project photo or separately released homepage image may fill a slot; the service descriptions are John's existing verified copy. */
 export function ServiceExhibits({ projects, exhibits = SERVICE_EXHIBITS }: ServiceExhibitsProps) {
   return (
     <Surface material="concrete" id="service-exhibits" className={styles.section}>
@@ -44,7 +44,7 @@ export function ServiceExhibits({ projects, exhibits = SERVICE_EXHIBITS }: Servi
                 </div>
                 <div className={styles.actions}>
                   {SERVICES_PUBLISHED && <ButtonLink to={`/services#${service.slug}`} tone="on-light">Explore {service.name.toLowerCase()}</ButtonLink>}
-                  {selected !== null && <Link className={styles.projectLink} to={`/work/${selected.project.slug}`}>View project: {selected.project.title}</Link>}
+                  {selected?.project != null && <Link className={styles.projectLink} to={`/work/${selected.project.slug}`}>View project: {selected.project.title}</Link>}
                 </div>
               </article>
             );

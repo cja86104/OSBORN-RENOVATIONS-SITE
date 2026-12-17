@@ -7,6 +7,8 @@ import { SERVICE_EXHIBITS, exhibitPhoto } from "./app/content/service-exhibits.t
 import { SERVICES } from "./app/content/services.ts";
 import { PRERENDERED_PATHS } from "./app/site-routes.ts";
 import { IS_REVIEW_BUILD } from "./config/build-mode.ts";
+import { exhibitPhotoProblems } from "./config/check-exhibit-photos.ts";
+import { EXHIBIT_RELEASES } from "./config/service-exhibit-releases.ts";
 import { photoFileProblems } from "./config/check-photos.ts";
 import { finalizeStaticOutput } from "./config/finalize-static-output.ts";
 
@@ -18,11 +20,16 @@ assertPublishable(
   PROJECT_RELEASES,
 );
 // Every supplied photo must exist under public/ and have its asset-register row before it ships.
-const photoProblems = photoFileProblems(PROJECTS, "public", readFileSync("docs/ASSET-REGISTER.md", "utf8"));
+const assetRegister = readFileSync("docs/ASSET-REGISTER.md", "utf8");
+const photoProblems = photoFileProblems(PROJECTS, "public", assetRegister);
 if (photoProblems.length > 0) {
   throw new Error(`Project photos cannot be published:\n${photoProblems.join("\n")}`);
 }
-// Service exhibits may reference only explicitly selected, validated published project photos.
+// Service exhibits require explicit published-project selections or authorized homepage derivatives.
+const exhibitProblems = exhibitPhotoProblems(SERVICE_EXHIBITS, EXHIBIT_RELEASES, "public", assetRegister);
+if (exhibitProblems.length > 0) {
+  throw new Error(`Service exhibit photos cannot be published:\n${exhibitProblems.join("\n")}`);
+}
 for (const exhibit of SERVICE_EXHIBITS) {
   exhibitPhoto(exhibit, PROJECTS);
 }
