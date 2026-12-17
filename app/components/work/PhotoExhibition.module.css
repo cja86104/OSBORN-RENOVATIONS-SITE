@@ -17,6 +17,13 @@
   text-underline-offset: 0.2em;
 }
 
+/* The way back to /work from a collection: a full touch target inside the small label. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
 .intro {
   max-width: 64ch;
   color: var(--on-surface-muted);
@@ -46,16 +53,16 @@
   text-decoration: none;
 }
 
+/* The same current marker as the Anatomy stage buttons: no inverted text colour. */
 .categoryLink[aria-current] {
-  border-color: var(--color-chalk);
-  background-color: var(--color-chalk);
-  color: var(--color-graphite);
+  border-color: var(--on-surface);
+  box-shadow: inset 0 -4px 0 var(--on-surface);
   text-decoration: underline;
   text-underline-offset: 0.22em;
 }
 
 .categoryLink:hover:not([aria-current]) {
-  border-color: var(--color-chalk);
+  border-color: var(--on-surface);
 }
 
 .feature {
@@ -72,10 +79,10 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background-color: var(--color-graphite);
+  background-color: var(--surface-recess);
   padding: clamp(0.5rem, 1vw, 0.875rem);
   border: 1px solid var(--surface-control);
-  box-shadow: inset 0 0 0 3px var(--color-steel);
+  box-shadow: inset 0 0 0 3px var(--surface-raised);
 }
 
 .mount[data-orientation="portrait"] {
@@ -160,7 +167,7 @@
   padding: var(--space-2) var(--space-2) var(--space-4);
   list-style: none;
   overflow-x: auto;
-  scrollbar-color: var(--color-pewter) var(--color-graphite);
+  scrollbar-color: var(--surface-control) var(--surface-recess);
 }
 
 .thumbnailLink {
@@ -169,7 +176,7 @@
   gap: var(--space-2);
   height: 100%;
   padding: var(--space-2);
-  background-color: var(--color-graphite);
+  background-color: var(--surface-recess);
   border: 1px solid var(--surface-rule);
   text-decoration: none;
   min-height: var(--tap-target);
@@ -183,7 +190,7 @@
   aspect-ratio: 4 / 3;
   display: grid;
   place-items: center;
-  background-color: var(--color-graphite);
+  background-color: var(--surface-recess);
   min-width: 0;
   overflow: hidden;
 }

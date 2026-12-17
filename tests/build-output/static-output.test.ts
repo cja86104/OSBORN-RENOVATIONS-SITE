@@ -99,6 +99,10 @@ describe("static build output", () => {
           }
         }
         for (const other of EXHIBITION) expect(html).toContain('href="/work/gallery/' + other.service + '"');
+        // A category page's own link is the current page; on the /work index the shown collection is
+        // only the current item of the set, because the link leads to another page.
+        const current = [...html.matchAll(/<a [^>]*aria-current="([^"]+)"[^>]*href="([^"]+)"/g)].map((match) => [match[1], match[2]]);
+        expect(current).toEqual([[path === "work/index.html" ? "true" : "page", "/work/gallery/" + category.service]]);
         expect(html).not.toContain('role="slider"');
       }
     }

@@ -64,8 +64,29 @@ describe("build mode", () => {
       b: { owner: "REL-2027-003", homeowner: "REL-2027-004" },
     });
     const { routePaths, config } = await loadBuildSetup(undefined);
-    expect(routePaths.filter((path) => path?.startsWith("work") === true)).toEqual(["work", "work/a", "work/b"]);
-    expect(config.prerender).toEqual(["/", "/services", "/about", "/privacy", "/accessibility", "/work", "/work/a", "/work/b", "/404"]);
+    // The released gallery collections keep their own exact routes beside the project pages.
+    expect(routePaths.filter((path) => path?.startsWith("work") === true)).toEqual([
+      "work",
+      "work/gallery/kitchens",
+      "work/gallery/bathrooms",
+      "work/gallery/basements",
+      "work/a",
+      "work/b",
+    ]);
+    expect(config.prerender).toEqual([
+      "/",
+      "/services",
+      "/about",
+      "/privacy",
+      "/accessibility",
+      "/work",
+      "/work/a",
+      "/work/b",
+      "/work/gallery/kitchens",
+      "/work/gallery/bathrooms",
+      "/work/gallery/basements",
+      "/404",
+    ]);
   });
 
   it("only the exact value 1 turns the review build on", async () => {

@@ -70,11 +70,11 @@ Chris provided round two locally and approved the basement image and a 300 KiB c
 | Basement exhibit large | Same source | 1440 x 960 WebP | Same | `public/services/exhibits/basement-1440.webp` | Same | Same | Same |
 
 The third image is separately authorized for the homepage only. 40,814 bytes (720px) and 92,560 bytes (1440px); all three largest variants total 270,018 bytes (263.69 KiB). The individually tested 60/120 KiB caps are unchanged. No project story or case-study release is inferred.
-## Photographic exhibition P1 — staged, not public (16 December 2026)
+## Photographic exhibition — public gallery (P1 catalog, 16 December 2026; activated in P2)
 
-Chris approved standalone gallery publication scope and the /work route contract; **P1 only stages** reviewed derivatives outside public/. The paths below are reserved for P2 activation. Every variant is covered by its build-only opaque authorization and exact SHA-256; source provenance and review records stay outside the repository. No case study is authorized by these records.
+Chris approved standalone gallery publication scope and the /work route contract. P1 catalogued the reviewed derivatives; Chris authorized P2 on 16 December 2026, and the files below are published under public/work/gallery/ on /work and /work/gallery/<service>. Every variant is covered by its build-only opaque authorization and exact SHA-256; source provenance and review records stay outside the repository. No case study is authorized by these records.
 
-| Asset identifier | Source and owner | Approved revision / licence | Approval | Planned public file (P1 staged) | Accessibility | Identifying-data review | Removal |
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Blue island and white cabinetry | Osborn-supplied photo | 320 x 240 WebP | Chris, standalone gallery scope | `public/work/gallery/kitchens/blue-island-thumb.webp` | Descriptive alt and caption | No visible identifying details; no EXIF or XMP | Remove selection, exact authorization and all three variants; rebuild |
 | Blue island and white cabinetry | Osborn-supplied photo | 720 x 541 WebP | Chris, standalone gallery scope | `public/work/gallery/kitchens/blue-island-720.webp` | Descriptive alt and caption | No visible identifying details; no EXIF or XMP | Remove selection, exact authorization and all three variants; rebuild |

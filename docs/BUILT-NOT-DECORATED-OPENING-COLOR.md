@@ -1,6 +1,6 @@
 # Built, Not Decorated - approved opening color amendment
 
-**Authorized by Chris, 16 December 2026; implemented and verified locally, acceptance requested.** After accepting the four-section refinement, Chris asked to replace only the grey house at the opening with the completed Anatomy house itself, in color, with illuminated windows and porch light. He expressly approved isolating the house and the 560 KiB homepage initial-media limit.
+**Authorized by Chris, 16 December 2026; implemented and verified locally; accepted by Chris on 16 December 2026.** After accepting the four-section refinement, Chris asked to replace only the grey house at the opening with the completed Anatomy house itself, in color, with illuminated windows and porch light. He expressly approved isolating the house and the 560 KiB homepage initial-media limit.
 
 ## Delivered
 
@@ -41,4 +41,4 @@ All paths relative to `C:\Users\cjall\Desktop\OSBORN-RENOVATIONS-SITE`.
 - Final `npm run verify`: exit 0. ESLint, strict TypeScript, 299/299 unit tests, optimized production build and 21/21 build-output checks passed. Production still contains one lazy 3D chunk (563.63 kB minified, 143.21 kB gzip); original 500 KiB base media budget and 560 KiB amended total pass. Existing npm proxy and lazy-chunk minification warnings remain unmodified.
 - Final `npm run build:review`: exit 0. `$env:PLAYWRIGHT_BROWSERS_PATH='C:\Users\cjall\AppData\Local\ms-playwright'; node .superpowers/opening-color-browser.mjs`: exit 0, 90 passed, 4 existing browser-specific skips, 0 failures (1.3 minutes). Focused production Chromium and emulated iPhone WebKit suites: opening-composition, anatomy, service-explorer and service-exhibits. Screenshots: `test-results/osborn-opening-color-desktop.png` and `test-results/osborn-opening-color-iphone.png` (ignored local evidence). Other routes and review menu/portfolio were not rerun in this focused regression; their previous accepted evidence remains unchanged.
 
-Physical iPhone Safari, Vercel preview, formal accessibility review and released project photography remain outstanding; no deployment or further section authorized. The previous four-section acceptance remains intact.
+Accepted by Chris on 16 December 2026. Physical iPhone Safari, Vercel preview, formal accessibility review and released project photography remain outstanding; no deployment or further section authorized. The previous four-section acceptance remains intact.

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { EXHIBITION, exhibitionCategory } from "../../app/content/exhibition.ts";
 import { PROJECTS } from "../../app/content/projects.ts";
+import { WORK_PAGE } from "../../app/content/work.ts";
 import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 describe("P2 exhibition catalog", () => {
@@ -13,6 +14,10 @@ describe("P2 exhibition catalog", () => {
     expect(exhibitionCategory("bathrooms")?.photos[0]?.id).toBe("freestanding-tub");
     expect(exhibitionCategory("unknown-service")).toBeUndefined();
     expect(exhibitionCategory("Kitchens")).toBeUndefined();
+    // The /work description names the published collections: withdrawing or adding one means updating both.
+    expect(WORK_PAGE.galleryDescription).toBe(
+      "Explore real kitchen, bathroom and basement renovation photography from Osborn Renovations.",
+    );
   });
 
   it("activates only the approved gallery paths, without inventing projects", () => {

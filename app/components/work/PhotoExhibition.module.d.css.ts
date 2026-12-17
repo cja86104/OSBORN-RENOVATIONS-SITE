@@ -1,4 +1,5 @@
 declare const styles: {
+  readonly backLink: string;
   readonly caption: string;
   readonly categoryLink: string;
   readonly collections: string;

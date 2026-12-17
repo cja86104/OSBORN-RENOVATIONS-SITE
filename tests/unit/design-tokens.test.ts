@@ -211,6 +211,9 @@ describe("materials", () => {
   it("graphite explorer recesses and raised steel keep foreground, control and focus readable", async () => {
     const surface = materialDeclarations(await readStyles("materials.css"), "graphite");
     const foreground = paletteColour(surface.get("--on-surface"));
+    // Gallery thumbnail captions are muted text on a recess.
+    const muted = paletteColour(surface.get("--on-surface-muted"));
+    expect(contrast(muted, paletteColour(surface.get("--surface-recess"))), "muted text on --surface-recess").toBeGreaterThanOrEqual(4.5);
     const border = paletteColour(surface.get("--surface-control"));
     const focus = paletteColour(surface.get("--surface-focus"));
     for (const token of ["--surface-recess", "--surface-raised"]) {

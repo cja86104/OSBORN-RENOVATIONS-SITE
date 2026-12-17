@@ -7,7 +7,7 @@ import { test as base, expect, type Page } from "@playwright/test";
  */
 export const test = base.extend<{ pageProblems: string[] }>({
   pageProblems: [
-    async ({ page }, use) => {
+    async ({ page, javaScriptEnabled }, use) => {
       const problems: string[] = [];
       page.on("pageerror", (error) => {
         problems.push(`page error: ${error.message}`);
@@ -20,7 +20,13 @@ export const test = base.extend<{ pageProblems: string[] }>({
         }
       });
       page.on("requestfailed", (request) => {
-        problems.push(`request failed: ${request.url()} (${request.failure()?.errorText ?? "unknown"})`);
+        const reason = request.failure()?.errorText ?? "unknown";
+        // A test that turns scripts off on purpose: Chromium refuses the page's script files and reports
+        // them as blocked ("csp"). Only that expected refusal is ignored; every other failure still counts.
+        if (!javaScriptEnabled && request.resourceType() === "script" && reason === "csp") {
+          return;
+        }
+        problems.push(`request failed: ${request.url()} (${reason})`);
       });
       page.on("response", (response) => {
         // Only files the page loads count here; the status of the page itself is asserted by each test

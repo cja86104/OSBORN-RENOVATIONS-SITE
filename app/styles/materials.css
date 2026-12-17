@@ -19,7 +19,8 @@
 
 .material-graphite {
   --surface-control: var(--color-pewter);
-  /* Recesses and raised steel pieces for the architectural explorer. Only --on-surface text sits on them. */
+  /* Recesses and raised steel pieces (explorer, gallery mounts). --on-surface text may sit on both;
+     --on-surface-muted only on recesses (both test-checked). */
   --surface-recess: var(--color-graphite);
   --surface-raised: var(--color-steel);
   --on-surface: var(--color-chalk);

@@ -1,6 +1,6 @@
 # Osborn in the Making — P1 catalog handoff
 
-**Status:** Implemented, awaiting Chris's acceptance. **Date:** 16 December 2026.
+**Status:** Implemented; carried into P2 by Chris's go-ahead on 16 December 2026. The staged derivatives now live in public/work/gallery/ and assets/exhibition-ready/ no longer exists, so the staging details below are historical. **Date:** 16 December 2026.
 **Authority:** master blueprint v1.0.22 and [OSBORN-IN-THE-MAKING-GALLERY.md](OSBORN-IN-THE-MAKING-GALLERY.md). Chris accepted/committed P0, directed P1 to proceed, and explicitly approved the standalone-gallery publication scope and the route contract. Owner-supplied photo clearance was confirmed by Chris for public/private use. This is not a homeowner case-study release, a project story, a route activation or a deployment authorization.
 
 ## What exists
@@ -36,7 +36,7 @@ No initial page/media/JS budget or homepage deferred exhibit/3D budget was raise
 - `tests/unit/exhibition.test.ts`, `tests/unit/check-exhibition-photos.test.ts`, `tests/unit/projects.test.ts`, `tests/build-output/static-output.test.ts`, `tests/e2e/exhibition-staging.spec.ts`: positive and negative checks using genuine staged assets, test-only mutations and actual static response checks.
 - Private inventory: see the existing source-intake location in [ROUND-TWO-PHOTO-INTAKE.md](ROUND-TWO-PHOTO-INTAKE.md). Under its `06-gallery-review/` folder, `gallery-release-records.json` maps opaque references to original SHA-256/source ID, crop, exact bytes/digests, authorization and privacy review; `staged-gallery-contact-sheet.png` is the private visual-review sheet. The private originals, review previews, source filenames and clearance log must never be committed. The accepted public derivative files alone are sufficient for a build on another machine.
 
-## P2 — next section, not started
+## P2 — authorized by Chris on 16 December 2026; in progress
 
 Once Chris explicitly authorizes P2:
 
@@ -44,7 +44,7 @@ Once Chris explicitly authorizes P2:
 2. Implement the real `/work` index and exact `/work/gallery/<service>` category pages, only for nonempty valid categories, with native links and correct direct loads/no-JS/404 fallback. The `/work/<project-slug>` case-study path keeps its independent releases. Preserve project cards/pages, existing homepage, service links, Anatomy and independent intake. No fabricated cases.
 3. Atomically move the exact staged derivatives to `public/work/gallery/`, verify their SHA-256, change the checker root to public and replace the P1 prohibition with an exact public-gallery tree allowlist. Remove the obsolete staging directory and update asset-register status. Do not retain two copies or put an unreferenced original in public. Replace the P1-only route/build/asset visibility assertions with real route/asset allowlist, no-leak and withdrawal assertions, rather than deleting the gates.
 4. Expose `Our Work` only when at least one separately released collection or existing valid project exists. Keep actual route registry, navigation, sitemap, canonical/noindex behavior and 404 response correct. Use one dominant photo with orientation-aware sizing, genuine captions and existing design tokens. Follow mobile/keyboard/no-JS requirements and measured transfer limits from the gallery design. P3 filmstrip enhancement, P4 homepage preview and P5 actual matched transformations are separate.
-5. For withdrawal remove the photograph entry (or the category if empty), choose a real new featured photo when necessary, remove its release, three exact files and register rows, then rebuild. Preserve separately authorized homepage assets. Never infer independent case-study releases from gallery clearance.
+5. For withdrawal remove the photograph entry (or the category if empty), choose a real new featured photo when necessary, remove its release, three exact files and register rows, then rebuild. When a whole category goes, also remove its slug from `EXHIBITION_SERVICE_SLUGS` (`app/content/exhibition-routes.ts`; the build refuses a mismatch), reword `WORK_PAGE.galleryDescription` in `app/content/work.ts` so it names only the remaining collections, and update the pins in `tests/unit/exhibition.test.ts`. Preserve separately authorized homepage assets. Never infer independent case-study releases from gallery clearance.
 
 ## Acceptance checks
 
@@ -54,4 +54,4 @@ Once Chris explicitly authorizes P2:
 - Browser emulation does not substitute for physical iPhone Safari or Vercel preview. No deployment, Git mutation, new dependency, user-facing page or intake change in P1.
 - Existing nonfatal Vite warning: lazy engine chunk exceeds 500 kB uncompressed/minified, remains 143.21 kB gzip (approved 250 KiB cap); npm emits pre-existing http-proxy config deprecation warning. No thresholds were disabled.
 
-Await Chris's acceptance before P2.
+Chris authorized P2 on 16 December 2026. The P1-only spec tests/e2e/exhibition-staging.spec.ts was replaced by tests/e2e/exhibition.spec.ts in P2.

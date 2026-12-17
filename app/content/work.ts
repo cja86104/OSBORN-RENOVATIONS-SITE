@@ -4,6 +4,7 @@ export interface WorkPageCopy {
   readonly heading: string;
   readonly intro: string;
   readonly description: string;
+  /** Names the published collections: update it with any collection added or withdrawn (unit test). */
   readonly galleryDescription: string;
 }
 
@@ -14,3 +15,32 @@ export const WORK_PAGE: WorkPageCopy = {
   description: "Real Osborn Renovations projects, with photos and the story of each job.",
   galleryDescription: "Explore real kitchen, bathroom and basement renovation photography from Osborn Renovations.",
 };
+
+/** Wording of the photographic exhibition on /work and /work/gallery/<service>. */
+export interface GalleryCopy {
+  readonly kicker: string;
+  readonly intro: string;
+  readonly collectionsLabel: string;
+  readonly moreViews: string;
+  readonly openFullPhoto: string;
+  readonly exploreService: string;
+}
+
+export const GALLERY: GalleryCopy = {
+  kicker: "Osborn in the Making",
+  intro: "Explore real Osborn Renovations photography, organized by service.",
+  collectionsLabel: "Photo collections",
+  moreViews: "More views",
+  openFullPhoto: "Open full photograph",
+  exploreService: "Explore this service",
+};
+
+/** Page title of one collection, named after its verified service. */
+export function galleryCategoryTitle(serviceName: string): string {
+  return `${serviceName} | ${WORK_PAGE.heading} | Osborn Renovations`;
+}
+
+/** Search description of one collection, named after its verified service. */
+export function galleryCategoryDescription(serviceName: string): string {
+  return `Explore real Osborn Renovations photographs of ${serviceName.toLowerCase()}.`;
+}

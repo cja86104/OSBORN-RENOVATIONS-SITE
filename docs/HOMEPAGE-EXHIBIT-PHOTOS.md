@@ -1,6 +1,6 @@
 # Homepage exhibit photographs - handoff
 
-**Status (16 December 2026): implemented, local verification passed, acceptance requested.** This is a narrow amendment to Built, Not Decorated Section 2. Chris confirmed the photographs were owner-cleared for public and private use and instructed use of the two homepage images. No portfolio project or homeowner-specific project details were created.
+**Status (16 December 2026): implemented, local verification passed, accepted by Chris on 16 December 2026.** This is a narrow amendment to Built, Not Decorated Section 2. Chris confirmed the photographs were owner-cleared for public and private use and instructed use of the two homepage images. No portfolio project or homeowner-specific project details were created.
 
 ## Implementation
 
