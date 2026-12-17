@@ -43,15 +43,27 @@ export function stripFocusTarget(key: string, index: number, total: number): num
   }
 }
 
-/** True only for an unmodified primary click: every other click keeps the link's native behaviour. */
-export function isPlainPrimaryClick(event: {
-  readonly button: number;
+/** The modifier keys of a key press or click. */
+interface Modifiers {
   readonly metaKey: boolean;
   readonly ctrlKey: boolean;
   readonly shiftKey: boolean;
   readonly altKey: boolean;
-}): boolean {
-  return event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+}
+
+/** True when any modifier is held: the strip then leaves the browser's own shortcut alone. */
+export function hasModifierKey(event: Modifiers): boolean {
+  return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+}
+
+/** True only for an unmodified primary click: every other click keeps the link's native behaviour. */
+export function isPlainPrimaryClick(event: Modifiers & { readonly button: number }): boolean {
+  return event.button === 0 && !hasModifierKey(event);
+}
+
+/** One frame shape for a whole collection, so switching photos never resizes it: portrait if any photo is. */
+export function collectionFrame(category: ExhibitionCategory): "portrait" | "landscape" {
+  return category.photos.some((entry) => entry.photo.height > entry.photo.width) ? "portrait" : "landscape";
 }
 
 /** A copy of the address parameters naming the chosen photo; the featured photo needs no parameter. */

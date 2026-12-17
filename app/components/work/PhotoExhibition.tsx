@@ -9,6 +9,8 @@ import { Kicker } from "../ui/Kicker.tsx";
 import { Surface } from "../ui/Surface.tsx";
 import {
   PHOTO_PARAM,
+  collectionFrame,
+  hasModifierKey,
   isPlainPrimaryClick,
   neighbourId,
   photoPosition,
@@ -26,6 +28,8 @@ interface PhotoExhibitionProps {
 
 /** The large photo's responsive sizes, shared by the shown image and the next one being loaded. */
 const PHOTO_SIZES = "(min-width: 86rem) 54rem, (min-width: 56em) 66vw, 92vw";
+/** A choice waits this long before its photo downloads, so photos passed over in quick succession never do. */
+const LOAD_DELAY_MS = 120;
 
 /** Nothing to subscribe to: whether the page's script runs never changes after hydration. */
 function subscribeNever(): () => void {
@@ -57,44 +61,68 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
   // The photo on show changes only once the requested one has decoded, so the mount never blanks.
   const [shown, setShown] = useState<Shown>({ id: featured.id, failed: false });
   const [attempt, setAttempt] = useState(0);
+  const [retrying, setRetrying] = useState(false);
   const [announcement, setAnnouncement] = useState("");
   const latestLoad = useRef(0);
   const shownId = useRef(featured.id);
   const shownFailed = useRef(false);
   const mountRef = useRef<HTMLDivElement>(null);
+  const retryRef = useRef<HTMLButtonElement>(null);
+  const fullPhotoRef = useRef<HTMLAnchorElement>(null);
+  // Set when Try again had focus as its photo came back: focus then moves to the photo's own link.
+  const restoreFocus = useRef(false);
 
   useEffect(() => {
-    // Each load takes a ticket; only the newest may change what is shown.
+    // Each choice takes a ticket; only the newest may change what is shown.
     latestLoad.current += 1;
     const ticket = latestLoad.current;
-    const image = new Image();
-    image.sizes = PHOTO_SIZES;
-    if (requested.photo.srcSet !== undefined) image.srcset = requested.photo.srcSet;
-    image.src = requested.photo.src;
+    // Already on show and loaded (the first render, or a quick return to the shown photo): nothing to load.
+    if (requested.id === shownId.current && !shownFailed.current) return;
     const finish = (failed: boolean): void => {
       if (ticket !== latestLoad.current) return;
+      if (!failed && retryRef.current !== null && retryRef.current === document.activeElement) {
+        restoreFocus.current = true;
+      }
       // Announce a different photo, a failure, and a photo recovered by Try again.
       const changed = failed || shownFailed.current || requested.id !== shownId.current;
       shownId.current = requested.id;
       shownFailed.current = failed;
+      setRetrying(false);
       setShown({ id: requested.id, failed });
       if (changed) {
         const { index, total } = photoPosition(category, requested.id);
         setAnnouncement(failed ? `${requested.label}: ${GALLERY.photoFailed}` : `${galleryPosition(index, total)}: ${requested.label}`);
       }
     };
-    image.decode().then(
-      () => {
-        finish(false);
-      },
-      () => {
-        finish(true);
-      },
-    );
+    const timer = window.setTimeout(() => {
+      const image = new Image();
+      image.sizes = PHOTO_SIZES;
+      if (requested.photo.srcSet !== undefined) image.srcset = requested.photo.srcSet;
+      image.src = requested.photo.src;
+      image.decode().then(
+        () => {
+          finish(false);
+        },
+        () => {
+          finish(true);
+        },
+      );
+    }, LOAD_DELAY_MS);
+    return () => {
+      window.clearTimeout(timer);
+    };
   }, [category, requested, attempt]);
 
+  useEffect(() => {
+    if (restoreFocus.current) {
+      restoreFocus.current = false;
+      fullPhotoRef.current?.focus();
+    }
+  }, [shown]);
+
   const displayed = resolvePhoto(category, shown.id);
-  const busy = requested.id !== shown.id;
+  const busy = requested.id !== shown.id || retrying;
+  const frame = collectionFrame(category);
   const { index, total } = photoPosition(category, displayed.id);
   const previousId = neighbourId(category, requested.id, -1);
   const nextId = neighbourId(category, requested.id, 1);
@@ -118,6 +146,7 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
   };
 
   const moveWithinStrip = (event: KeyboardEvent<HTMLUListElement>): void => {
+    if (hasModifierKey(event)) return;
     const links = [...event.currentTarget.querySelectorAll<HTMLAnchorElement>("a[data-photo-id]")];
     const from = links.findIndex((link) => link === event.target);
     if (from === -1) return;
@@ -156,16 +185,22 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
           <div
             ref={mountRef}
             className={styles.mount}
-            data-orientation={displayed.photo.height > displayed.photo.width ? "portrait" : "landscape"}
+            data-orientation={frame}
             aria-busy={busy ? "true" : undefined}
           >
             {shown.failed ? (
               <div className={styles.failure}>
                 <p>{GALLERY.photoFailed}</p>
                 <button
+                  ref={retryRef}
                   type="button"
                   className={styles.control}
+                  aria-disabled={retrying ? "true" : undefined}
                   onClick={() => {
+                    if (retrying) return;
+                    setRetrying(true);
+                    // Cleared first, so a repeat failure is announced again.
+                    setAnnouncement("");
                     setAttempt((count) => count + 1);
                   }}
                 >
@@ -191,7 +226,7 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
             {indexPage && <p className={styles.serviceName}>{service.name}</p>}
             <h2>{displayed.label}</h2>
             <p>{displayed.caption}</p>
-            <a href={displayed.large.src} className={styles.textLink}>{GALLERY.openFullPhoto} <span aria-hidden="true">↗</span></a>
+            <a ref={fullPhotoRef} href={displayed.large.src} className={styles.textLink}>{GALLERY.openFullPhoto} <span aria-hidden="true">↗</span></a>
             <Link to={`/services#${service.slug}`} className={styles.serviceLink}>{GALLERY.exploreService} <span aria-hidden="true">→</span></Link>
           </figcaption>
         </figure>
@@ -222,7 +257,7 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
           </div>
         )}
         {/* Announces a newly shown photo without moving focus; empty on the prerendered page. */}
-        <p role="status" className={styles.status}>{announcement}</p>
+        <p role="status" className={styles.visuallyHidden}>{announcement}</p>
         {category.photos.length > 1 && <section aria-labelledby="collection-photos-heading" className={styles.contactSheet}>
           <h2 id="collection-photos-heading" className={styles.sheetHeading}>{GALLERY.moreViews}</h2>
           <ul className={styles.thumbnails} onKeyDown={scripted ? moveWithinStrip : undefined}>
@@ -232,6 +267,7 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
                   entry={entry}
                   category={category}
                   current={entry.id === displayed.id}
+                  scripted={scripted}
                   onChoose={(event) => {
                     chooseFromStrip(event, entry.id);
                   }}
@@ -249,11 +285,12 @@ interface PhotoLinkProps {
   readonly entry: ExhibitionPhoto;
   readonly category: ExhibitionCategory;
   readonly current: boolean;
+  readonly scripted: boolean;
   readonly onChoose: (event: MouseEvent<HTMLAnchorElement>) => void;
 }
 
 /** A native link to the full photograph; with the page's script, a plain click chooses it instead. */
-function PhotoLink({ entry, category, current, onChoose }: PhotoLinkProps) {
+function PhotoLink({ entry, category, current, scripted, onChoose }: PhotoLinkProps) {
   const { index, total } = photoPosition(category, entry.id);
   return (
     <a
@@ -261,13 +298,17 @@ function PhotoLink({ entry, category, current, onChoose }: PhotoLinkProps) {
       className={styles.thumbnailLink}
       data-photo-id={entry.id}
       aria-current={current ? "true" : undefined}
-      aria-label={`${entry.label}, ${galleryPosition(index, total)}`}
       onClick={onChoose}
     >
       <div className={styles.thumbnailMount}>
         <img src={entry.thumbnail.src} width={entry.thumbnail.width} height={entry.thumbnail.height} alt={entry.thumbnail.alt} loading="lazy" decoding="async" />
       </div>
-      <span className={styles.thumbnailTitle}>{entry.label} <span aria-hidden="true">↗</span></span>
+      <span className={styles.thumbnailTitle}>
+        {entry.label}
+        <span className={styles.visuallyHidden}>{`, ${galleryPosition(index, total)}`}</span>
+        {/* Without the script the link opens the photograph; with it, a click shows the photo here. */}
+        {!scripted && <> <span aria-hidden="true">↗</span></>}
+      </span>
       <span className={styles.thumbnailCaption}>{entry.caption}</span>
     </a>
   );

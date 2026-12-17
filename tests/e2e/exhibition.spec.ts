@@ -147,6 +147,8 @@ test.describe("without scripts", () => {
 test("every gallery link and button, including the way back to /work, meets the 44px touch target", async ({ page }) => {
   const category = firstCategory();
   await page.goto("/work/gallery/" + category.service);
+  // Previous and Next appear once the page's script runs; count only after that.
+  await expect(page.locator("[data-viewer-controls]")).toBeVisible();
   const links = page.locator("main a, main button");
   const count = await links.count();
   expect(count).toBeGreaterThan(0);

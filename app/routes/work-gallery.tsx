@@ -23,5 +23,6 @@ export function meta({ location }: { location: { readonly pathname: string } }):
 
 export default function WorkGallery() {
   const category = collectionFor(useLocation().pathname);
-  return category === undefined ? <NotFound /> : <PhotoExhibition category={category} categories={EXHIBITION} indexPage={false} />;
+  // Keyed by collection: the collection routes share this module, so a new collection must start fresh.
+  return category === undefined ? <NotFound /> : <PhotoExhibition key={category.service} category={category} categories={EXHIBITION} indexPage={false} />;
 }

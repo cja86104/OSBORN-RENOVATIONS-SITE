@@ -188,6 +188,153 @@ test("the change is announced politely and focus stays on Next", async ({ page }
   await expect(next).toBeFocused();
 });
 
+test("on a phone the frame keeps its shape between portrait and landscape photos", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "Below 56em the frame follows the collection's shape");
+  await openViewer(page);
+  const mount = page.locator("[data-displayed-photo] > div").first();
+  const before = await mount.boundingBox();
+  // Bathrooms: photo 1 is portrait, photo 2 landscape.
+  await viewer(page).next.click();
+  await expectShowing(page, photoAt(1));
+  const after = await mount.boundingBox();
+  expect(after?.height).toBe(before?.height);
+  expect(after?.width).toBe(before?.width);
+});
+
+test("after a keyboard Try again succeeds, focus moves to the photo's full-photograph link", async ({ page }) => {
+  await openViewer(page);
+  const failing = photoAt(1);
+  const block = async (route: Route): Promise<void> => {
+    await route.fulfill({ status: 404 });
+  };
+  await page.route(failing.photo.src, block);
+  await page.route(failing.large.src, block);
+  await viewer(page).next.click();
+  const { figure } = viewer(page);
+  const retry = figure.getByRole("button", { name: GALLERY.tryAgain });
+  await expect(retry).toBeVisible();
+  await page.unroute(failing.photo.src);
+  await page.unroute(failing.large.src);
+  await retry.focus();
+  await page.keyboard.press("Enter");
+  await expectShowing(page, failing);
+  await expect(figure.getByRole("link", { name: GALLERY.openFullPhoto })).toBeFocused();
+});
+
+test("Try again shows it is working, and a repeat failure is announced again", async ({ page }) => {
+  await openViewer(page);
+  const failing = photoAt(1);
+  let release: () => void = () => undefined;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  const block = async (route: Route): Promise<void> => {
+    await gate;
+    await route.fulfill({ status: 404 });
+  };
+  await page.route(failing.photo.src, async (route) => {
+    await route.fulfill({ status: 404 });
+  });
+  await page.route(failing.large.src, async (route) => {
+    await route.fulfill({ status: 404 });
+  });
+  await viewer(page).next.click();
+  const { figure } = viewer(page);
+  const status = page.getByRole("status");
+  await expect(status).toHaveText(failing.label + ": " + GALLERY.photoFailed);
+  await page.unroute(failing.photo.src);
+  await page.unroute(failing.large.src);
+  await page.route(failing.photo.src, block);
+  await page.route(failing.large.src, block);
+  // Count text changes of the status on the element itself (attribute writes are not observed).
+  await status.evaluate((element) => {
+    let count = 0;
+    element.setAttribute("data-e2e-changes", "0");
+    new MutationObserver(() => {
+      count += 1;
+      element.setAttribute("data-e2e-changes", String(count));
+    }).observe(element, { childList: true, characterData: true, subtree: true });
+  });
+  await figure.getByRole("button", { name: GALLERY.tryAgain }).click();
+  await expect(figure.locator('[aria-busy="true"]')).toHaveCount(1);
+  await expect(figure.getByRole("button", { name: GALLERY.tryAgain })).toHaveAttribute("aria-disabled", "true");
+  release();
+  await expect(figure.getByRole("button", { name: GALLERY.tryAgain })).not.toHaveAttribute("aria-disabled", "true");
+  await expect(status).toHaveText(failing.label + ": " + GALLERY.photoFailed);
+  // Cleared when Try again starts and written again on the repeat failure, so it is announced again.
+  expect(Number(await status.getAttribute("data-e2e-changes"))).toBeGreaterThanOrEqual(2);
+});
+
+test("switching collections starts the new one fresh", async ({ page }) => {
+  await openViewer(page, PAGE + "?photo=" + photoAt(2).id);
+  await expectShowing(page, photoAt(2));
+  await page.getByRole("navigation", { name: GALLERY.collectionsLabel }).getByRole("link", { name: "Basement finishing", exact: true }).click();
+  await expect(page).toHaveURL("/work/gallery/basements");
+  const basements = exhibitionCategory("basements");
+  if (basements === undefined) throw new Error("basements collection missing");
+  await expect(page.locator("[data-displayed-photo]")).toHaveAttribute("data-displayed-photo", basements.featuredPhotoId);
+  await expect(page.locator("[data-viewer-controls]")).toContainText(galleryPosition(1, basements.photos.length));
+  await expect(page.getByRole("status")).toHaveText("");
+  await expect(page.locator("[data-displayed-photo] [aria-busy]")).toHaveCount(0);
+  await expect(page.getByText(GALLERY.photoFailed)).toHaveCount(0);
+});
+
+test("strip keys leave modified shortcuts to the browser", async ({ page }) => {
+  await openViewer(page);
+  const first = viewer(page).strip.first();
+  await first.scrollIntoViewIfNeeded();
+  await first.focus();
+  await page.keyboard.press("Shift+End");
+  await expect(first).toBeFocused();
+  await page.keyboard.press("Control+ArrowRight");
+  await expect(first).toBeFocused();
+});
+
+test("quick successive choices download only the photo finally chosen", async ({ page }) => {
+  await openViewer(page);
+  await expectShowing(page, photoAt(0));
+  const requests: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (path.startsWith("/work/gallery/") && !path.endsWith("-thumb.webp")) requests.push(path);
+  });
+  const { next } = viewer(page);
+  await next.click();
+  await next.click();
+  await next.click();
+  await expectShowing(page, photoAt(3));
+  const passedOver = [photoAt(1), photoAt(2)].flatMap((photo) => [photo.photo.src, photo.large.src]);
+  expect(requests.filter((path) => passedOver.includes(path))).toEqual([]);
+});
+
+test("a strip choice leaves the page where it is while the photo is partly in view", async ({ page, isMobile }) => {
+  test.skip(isMobile, "On a phone the strip sits below the photo; the scroll case is covered above");
+  await openViewer(page);
+  const item = page.locator(`a[data-photo-id="${photoAt(2).id}"]`);
+  await item.scrollIntoViewIfNeeded();
+  const mount = page.locator("[data-displayed-photo] > div").first();
+  await expect(mount).toBeInViewport();
+  const scrollY = await page.evaluate(() => window.scrollY);
+  await item.click();
+  await expectShowing(page, photoAt(2));
+  expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
+});
+
+test("the index page opens a shared photo of its collection", async ({ page }) => {
+  const kitchens = exhibitionCategory("kitchens");
+  const chosen = kitchens?.photos[1];
+  if (kitchens === undefined || chosen === undefined) throw new Error("kitchens collection missing");
+  await openViewer(page, "/work?photo=" + chosen.id);
+  await expect(page.locator("[data-displayed-photo]")).toHaveAttribute("data-displayed-photo", chosen.id);
+  await expect(page.locator("[data-viewer-controls]")).toContainText(galleryPosition(2, kitchens.photos.length));
+  await expect(page.locator("[data-displayed-photo] figcaption").getByText(chosen.caption, { exact: true })).toBeVisible();
+});
+
+test("once the script runs, strip titles drop the open arrow, as a click now shows the photo here", async ({ page }) => {
+  await openViewer(page);
+  await expect(page.locator("a[data-photo-id]").first().locator('[aria-hidden="true"]')).toHaveCount(0);
+});
+
 test.describe("at 320px with reduced motion", () => {
   test.use({ viewport: { width: 320, height: 640 }, reducedMotion: "reduce" });
 

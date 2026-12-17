@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  collectionFrame,
+  hasModifierKey,
   isPlainPrimaryClick,
   neighbourId,
   photoPosition,
@@ -59,6 +61,26 @@ describe("filmstrip selection", () => {
     expect(isPlainPrimaryClick({ ...plain, ctrlKey: true })).toBe(false);
     expect(isPlainPrimaryClick({ ...plain, shiftKey: true })).toBe(false);
     expect(isPlainPrimaryClick({ ...plain, altKey: true })).toBe(false);
+  });
+
+  it("frames a whole collection the same way, portrait if any of its photos is", () => {
+    const frame = (service: string): string => {
+      const category = exhibitionCategory(service);
+      if (category === undefined) throw new Error(service + " missing");
+      return collectionFrame(category);
+    };
+    expect(frame("kitchens")).toBe("landscape");
+    expect(frame("bathrooms")).toBe("portrait");
+    expect(frame("basements")).toBe("portrait");
+  });
+
+  it("recognises any modifier key, so the strip leaves browser shortcuts alone", () => {
+    const none = { altKey: false, ctrlKey: false, metaKey: false, shiftKey: false };
+    expect(hasModifierKey(none)).toBe(false);
+    expect(hasModifierKey({ ...none, altKey: true })).toBe(true);
+    expect(hasModifierKey({ ...none, ctrlKey: true })).toBe(true);
+    expect(hasModifierKey({ ...none, metaKey: true })).toBe(true);
+    expect(hasModifierKey({ ...none, shiftKey: true })).toBe(true);
   });
 
   it("writes the chosen photo to the address, keeping other parameters and leaving the featured photo bare", () => {

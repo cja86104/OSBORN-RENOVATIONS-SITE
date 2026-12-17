@@ -170,7 +170,10 @@
   scrollbar-color: var(--surface-control) var(--surface-recess);
 }
 
+/* Positioned, so each link's visually hidden position text stays inside the scrolling strip
+   instead of being placed against the page, where off-screen items widened it on phones. */
 .thumbnailLink {
+  position: relative;
   display: grid;
   align-content: start;
   gap: var(--space-2);
@@ -273,7 +276,8 @@
   border-color: var(--on-surface);
 }
 
-.control:disabled {
+.control:disabled,
+.control[aria-disabled="true"] {
   border-color: var(--surface-rule);
   color: var(--on-surface-muted);
   cursor: not-allowed;
@@ -292,8 +296,8 @@
   text-align: center;
 }
 
-/* Read by screen readers only: which photo is now shown. */
-.status {
+/* Read by screen readers only: the status of the shown photo and each strip photo's position. */
+.visuallyHidden {
   position: absolute;
   width: 1px;
   height: 1px;

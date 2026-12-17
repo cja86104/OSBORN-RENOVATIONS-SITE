@@ -18,12 +18,12 @@ declare const styles: {
   readonly serviceLink: string;
   readonly serviceName: string;
   readonly sheetHeading: string;
-  readonly status: string;
   readonly textLink: string;
   readonly thumbnailCaption: string;
   readonly thumbnailLink: string;
   readonly thumbnailMount: string;
   readonly thumbnailTitle: string;
   readonly thumbnails: string;
+  readonly visuallyHidden: string;
 };
 export default styles;

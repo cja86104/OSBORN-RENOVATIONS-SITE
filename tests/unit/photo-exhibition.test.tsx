@@ -28,7 +28,12 @@ describe("prerendered photo strip", () => {
       const link = links[index] ?? "";
       expect(link).toContain('data-photo-id="' + photo.id + '"');
       expect(link).toContain('href="' + photo.large.src + '"');
-      expect(link).toContain('aria-label="' + photo.label + ", " + galleryPosition(index + 1, category.photos.length) + '"');
+      // No aria-label: the link's name keeps its photo description, title and caption, plus its position.
+      expect(link).not.toContain("aria-label=");
+    });
+    const html = renderCollection("bathrooms");
+    category.photos.forEach((photo, index) => {
+      expect(html).toContain(">, " + galleryPosition(index + 1, category.photos.length) + "</span>");
     });
   });
 
@@ -40,12 +45,23 @@ describe("prerendered photo strip", () => {
     expect(html).toContain('data-displayed-photo="freestanding-tub"');
   });
 
+  it("frames every photo of a mixed collection in the same shape, from the first render", () => {
+    // Basements leads with a landscape photo but also holds a portrait one.
+    expect(renderCollection("basements")).toMatch(/data-orientation="portrait"/);
+    expect(renderCollection("kitchens")).toMatch(/data-orientation="landscape"/);
+  });
+
+  it("shows the open-in-place arrow on strip titles before the script runs, as they open the photograph", () => {
+    expect(renderCollection("bathrooms")).toMatch(/<span aria-hidden="true">↗<\/span><\/span>/);
+  });
+
   it("leaves Previous, Next and the count out of the prerendered page, with an empty polite status", () => {
     const html = renderCollection("bathrooms");
     expect(html).not.toContain(">" + GALLERY.previous + "<");
     expect(html).not.toContain(">" + GALLERY.next + "<");
     expect(html).not.toContain("data-viewer-controls");
-    expect(html).not.toContain("Photo 1 of 5<");
+    // The count between Previous and Next (strip links carry their own hidden position instead).
+    expect(html).not.toMatch(/<p [^>]*>Photo 1 of 5<\/p>/);
     expect(html).toMatch(/<p [^>]*role="status"[^>]*><\/p>/);
     expect(html).toContain(">" + GALLERY.moreViews + "<");
   });
