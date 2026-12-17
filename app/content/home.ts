@@ -1,4 +1,4 @@
-import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "./company.ts";
+import { COMPANY, PUBLIC_SERVICE_AREA } from "./company.ts";
 
 /**
  * Home page wording, written from John's confirmed facts only (docs/CONTENT-SOURCES.md).
@@ -20,7 +20,7 @@ export interface HomeCopy {
 
 export const HOME: HomeCopy = {
   description: `${COMPANY.name}: kitchen, bathroom and basement remodels, additions and repairs for homes and businesses in ${COMPANY.locality}, ${COMPANY.region}, since ${String(COMPANY.since)}.`,
-  intro: `${COMPANY.name} has served homes and businesses ${SERVICE_AREA_IN_SENTENCE} since ${String(COMPANY.since)}: kitchens, bathrooms, basements, additions, roofing and more, done by our crew and the subcontractors we work with.`,
+  intro: `Since ${String(COMPANY.since)}, ${COMPANY.name} has been building and improving homes and businesses in ${PUBLIC_SERVICE_AREA}. From kitchen and bathroom remodels to additions and new construction, we help turn your ideas into spaces that work for you.`,
   services: {
     heading: "What can we build for you?",
     intro:

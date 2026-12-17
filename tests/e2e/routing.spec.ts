@@ -127,8 +127,8 @@ for (const width of [320, 390]) {
 test("the Services page loads directly and from the footer", async ({ page }) => {
   const response = await page.goto("/services");
   expect(response?.status()).toBe(200);
-  await expect(page.getByRole("heading", { level: 1, name: "Services" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 2, name: "Bathroom remodels" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Every part. Every trade. Built with purpose." })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Bathroom remodels" })).toBeVisible();
   await expect(page).toHaveTitle("Services | Osborn Renovations");
   await page.goto("/");
   await page.locator("footer").getByRole("link", { name: "Services" }).click();

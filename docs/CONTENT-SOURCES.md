@@ -48,3 +48,7 @@ John Osborn gave standing approval to every change Chris Allen makes (15 Decembe
 ## Anatomy reading refinement (16 December 2026)
 
 The expanded stage descriptions and detail lists in `app/content/anatomy.ts` describe the existing illustrative model (foundation, framing, envelope, systems, finishes and complete geometry in `app/anatomy/house/`) and the already verified service descriptions in `app/content/services.ts`. Specific company statements about design/drawings, permits and inspections, additions, full builds, and final walkthrough/punch list/sign-off come from the corresponding Q/C/P entries above. The copy does not prescribe construction specifications, supply a project-specific guarantee or identify the illustrated house as real Osborn work. Wording acceptance is requested from Chris with this refinement.
+
+## Homepage and Services introduction refinement (17 December 2026)
+
+Chris explicitly requested the public phrasing “Carlisle, PA, and the surrounding areas” rather than the precise 30-mile radius, and removing staffing arrangements from both opening paragraphs. The new copy uses only the above confirmed facts: founding year, locality, job sizes and existing services, planning/materials/fixtures help, permits and inspections. The Services metadata uses the same area phrase; the verified radius, intake rules, structured data and other page wording remain unchanged. The wording does not add new company claims.

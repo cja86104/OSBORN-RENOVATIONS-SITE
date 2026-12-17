@@ -1,11 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const BASE_URL = "http://127.0.0.1:4173";
-// The local review build (npm run build:review) adds /review/navigation, /review/anatomy and /review/work.
+// The local review build (npm run build:review) adds /review/navigation, /review/anatomy, /review/work and /review/detail-room.
 const REVIEW_URL = "http://127.0.0.1:4174";
 // The menu spec needs the review build, where every navigation item has a destination; the work spec
-// needs /review/work, the portfolio layout with stand-in pictures (Phase 5).
-const REVIEW_SPECS = "**/{menu,work}.spec.ts";
+// needs /review/work (Phase 5). The specimen spec exercises /review/detail-room only.
+const REVIEW_SPECS = "**/{menu,work,detail-room-specimens}.spec.ts";
 
 export default defineConfig({
   testDir: "tests/e2e",

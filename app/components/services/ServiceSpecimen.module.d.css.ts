@@ -1,0 +1,14 @@
+declare const styles: {
+  readonly anchor: string;
+  readonly board: string;
+  readonly callout: string;
+  readonly callouts: string;
+  readonly caption: string;
+  readonly face: string;
+  readonly figure: string;
+  readonly leader: string;
+  readonly marker: string;
+  readonly mount: string;
+  readonly number: string;
+};
+export default styles;

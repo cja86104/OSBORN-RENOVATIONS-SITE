@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
-import { COMPANY } from "../../app/content/company.ts";
+import { COMPANY, PUBLIC_SERVICE_AREA } from "../../app/content/company.ts";
 import { CONTENT_PAGES } from "../../app/content/pages.ts";
 import { SERVICES, SERVICES_PAGE } from "../../app/content/services.ts";
 import Services, { meta } from "../../app/routes/services.tsx";
@@ -30,9 +30,12 @@ describe("services wording", () => {
   });
 
   it("introduces the services with John's confirmed facts", () => {
-    expect(SERVICES_PAGE.intro).toContain("every size");
+    expect(SERVICES_PAGE.intro).toContain("smaller repairs");
+    expect(SERVICES_PAGE.intro).toContain("new construction");
     expect(SERVICES_PAGE.intro).toContain("permits and inspections");
-    expect(SERVICES_PAGE.intro).toContain("Carlisle");
+    expect(SERVICES_PAGE.intro).toContain(PUBLIC_SERVICE_AREA);
+    expect(SERVICES_PAGE.description).toContain(PUBLIC_SERVICE_AREA);
+    expect(SERVICES_PAGE.intro).not.toMatch(/subcontractors|our crew|within 30 miles/i);
   });
 });
 
@@ -41,13 +44,18 @@ describe("services page", () => {
     expect(CONTENT_PAGES.map((page) => page.path)).toContain("/services");
   });
 
-  it("shows every service as a heading with its description, leads first", () => {
+  it("shows the Detail Room opening and all five divisions with every service and existing anchor", () => {
     const html = render();
-    expect(html).toMatch(/<h1 class="[^"]*">Services<\/h1>/);
-    const positions = SERVICES.map((service) => html.indexOf(`>${escapeHtml(service.name)}</h2>`));
+    expect(html).toMatch(/<h1 class="[^"]*">Every part\.\s+Every trade\.\s+Built with purpose\.<\/h1>/);
+    const divisions = ["transform", "build", "protect", "power-and-connect", "finish-and-restore"];
+    const positions = divisions.map((id) => html.indexOf(`id="division-${id}"`));
     expect(positions.every((position) => position > 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+    for (const id of divisions) {
+      expect(html).toContain(`href="#division-${id}"`);
+    }
     for (const service of SERVICES) {
+      expect(html, service.name).toContain(`>${escapeHtml(service.name)}</h3>`);
       expect(html, service.name).toContain(escapeHtml(service.summary));
       expect(html, service.slug).toContain(`id="${service.slug}"`);
     }

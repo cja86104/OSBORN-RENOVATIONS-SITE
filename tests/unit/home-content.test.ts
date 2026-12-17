@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "../../app/content/company.ts";
+import { COMPANY, PUBLIC_SERVICE_AREA, SERVICE_AREA_IN_SENTENCE } from "../../app/content/company.ts";
 import { HOME } from "../../app/content/home.ts";
 import { SERVICES } from "../../app/content/services.ts";
 
@@ -65,7 +65,8 @@ describe("home wording", () => {
 
   it("mentions the year and the service area John confirmed", () => {
     expect(HOME.intro).toContain(String(COMPANY.since));
-    expect(HOME.intro).toContain(SERVICE_AREA_IN_SENTENCE);
+    expect(HOME.intro).toContain(PUBLIC_SERVICE_AREA);
+    expect(HOME.intro).not.toMatch(/subcontractors|our crew|within 30 miles/i);
     expect(SERVICE_AREA_IN_SENTENCE).toBe("within 30 miles of Carlisle");
   });
 

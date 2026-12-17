@@ -1,4 +1,4 @@
-import { COMPANY, SERVICE_AREA_IN_SENTENCE } from "./company.ts";
+import { COMPANY, PUBLIC_SERVICE_AREA } from "./company.ts";
 
 /**
  * John's services (questionnaire, 15 December 2026), all offered and shown, done by Osborn's crew
@@ -114,13 +114,15 @@ export const SERVICES: readonly Service[] = [
 ];
 
 export interface ServicesPageCopy {
+  readonly heading: string;
   readonly description: string;
   readonly intro: string;
   readonly contactHeading: string;
 }
 
 export const SERVICES_PAGE: ServicesPageCopy = {
-  description: `Bathroom, kitchen and basement remodels, additions, roofing, flooring and more from ${COMPANY.name}, serving homes and businesses ${SERVICE_AREA_IN_SENTENCE}, ${COMPANY.region}.`,
-  intro: `${COMPANY.name} takes on jobs of every size for homes and businesses ${SERVICE_AREA_IN_SENTENCE}. Our crew does the work alongside the subcontractors we work with. We handle the permits and inspections, help you choose materials, fixtures and designs, and work with your architect or designer, or provide the drawings ourselves.`,
+  heading: "Every part.\nEvery trade.\nBuilt with purpose.",
+  description: `Bathroom, kitchen and basement remodels, additions, roofing, flooring and more from ${COMPANY.name}, serving homes and businesses in ${PUBLIC_SERVICE_AREA}.`,
+  intro: `Serving homeowners and businesses in ${PUBLIC_SERVICE_AREA}, ${COMPANY.name} takes on everything from smaller repairs to complete renovations, additions and new construction. We help you plan your project, select materials and fixtures, and handle permits and inspections along the way.`,
   contactHeading: "Ask about your project",
 };

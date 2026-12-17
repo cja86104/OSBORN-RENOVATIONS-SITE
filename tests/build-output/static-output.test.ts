@@ -9,6 +9,7 @@ import { EXHIBITION } from "../../app/content/exhibition.ts";
 import { EXHIBITION_RELEASES } from "../../config/exhibition-releases.ts";
 import { HOME } from "../../app/content/home.ts";
 import { PROJECTS } from "../../app/content/projects.ts";
+import { SERVICES } from "../../app/content/services.ts";
 import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 // Run through `npm run test:build`, which builds first.
@@ -171,6 +172,41 @@ describe("static build output", () => {
         expect(bytes, path + " first-download media").toBeLessThanOrEqual(500 * KIB);
       }
     }
+  });
+
+  it("prerenders the complete services schedule without a renderer and within its first-download budgets", async () => {
+    const html = await readClientFile("services/index.html");
+    const refs = (pattern: RegExp): string[] => [...new Set([...html.matchAll(pattern)].map((match) => (match[1] ?? "").replace(/^\//, "")))];
+    for (const service of SERVICES) {
+      expect(html.match(new RegExp(`<article[^>]*id="${service.slug}"`, "g")), service.slug).toHaveLength(1);
+      expect(html).toContain(service.summary);
+    }
+    const pending = refs(/"(\/assets\/[^"]+\.js)"/g);
+    const initial = new Set<string>();
+    let javascript = 0;
+    while (pending.length > 0) {
+      const script = pending.pop() ?? "";
+      if (initial.has(script)) continue;
+      initial.add(script);
+      const code = await readFile(join(CLIENT_DIR, script));
+      expect(code.toString("utf8"), script).not.toContain("WebGLRenderer");
+      javascript += gzipSync(code).length;
+      pending.push(...[...code.toString("utf8").matchAll(/(?:\bfrom|\bimport)\s*["']\.\/([^"']+\.js)["']/g)].map((match) => `assets/${match[1] ?? ""}`));
+    }
+    expect(initial.size).toBeGreaterThan(0);
+    expect(javascript, "services initial JS gzip").toBeLessThanOrEqual(200 * KIB);
+
+    const media = new Set([...refs(/<img [^>]*src="([^"]+)"/g), ...refs(/<link rel="icon" href="([^"]+)"/g)]);
+    for (const sheet of refs(/<link rel="stylesheet" href="([^"]+)"/g)) {
+      const css = await readClientFile(sheet);
+      for (const match of css.matchAll(/url\((\/assets\/[^)]+)\)/g)) {
+        const url = (match[1] ?? "").slice(1);
+        if (url.endsWith(".woff2") || /(?:granite|concrete)-1800-[^/]+\.jpg$/.test(url)) media.add(url);
+      }
+    }
+    let bytes = 0;
+    for (const resource of media) bytes += (await stat(join(CLIENT_DIR, resource))).size;
+    expect(bytes, "services first-download media").toBeLessThanOrEqual(500 * KIB);
   });
 
   it("home is complete static HTML", async () => {
@@ -375,6 +411,9 @@ describe("static build output", () => {
       expect(content.includes("Navigation review"), `${file} mentions Navigation review`).toBe(false);
       expect(content.includes("review/anatomy"), `${file} mentions review/anatomy`).toBe(false);
       expect(content.includes("review/work"), `${file} mentions review/work`).toBe(false);
+      expect(content.includes("review/detail-room"), `${file} mentions review/detail-room`).toBe(false);
+      expect(content.includes("Detail Room specimen review"), `${file} includes specimen review content`).toBe(false);
+      expect(content.includes("data-specimen-board"), `${file} includes specimen geometry`).toBe(false);
     }
   });
 

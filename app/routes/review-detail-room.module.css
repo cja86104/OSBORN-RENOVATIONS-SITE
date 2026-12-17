@@ -1,0 +1,85 @@
+.opening,
+.section {
+  padding-block: var(--space-8);
+}
+
+.kicker {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.intro {
+  margin-block: var(--space-4) var(--space-6);
+  max-width: 38ch;
+}
+
+.index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.index a {
+  display: inline-flex;
+  min-height: var(--tap-target);
+  align-items: center;
+  padding-inline: var(--space-4);
+  border: 1px solid var(--surface-control);
+  color: inherit;
+  text-decoration: none;
+}
+
+.index a:hover {
+  text-decoration: underline;
+}
+
+.divisionHeading {
+  padding-block: var(--space-5);
+}
+
+.divisionName {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: var(--text-page);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+}
+
+.division,
+.section {
+  scroll-margin-top: 6rem;
+}
+
+.layout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-6);
+}
+
+.reading {
+  display: grid;
+  gap: var(--space-4);
+  align-items: end;
+}
+
+.reading p {
+  margin: 0;
+  max-width: 55ch;
+}
+
+@media (min-width: 56em) {
+  .reading {
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+}
+
+@media (max-width: 56em) {
+  .opening,
+  .section {
+    padding-block: var(--space-7);
+  }
+}

@@ -18,6 +18,7 @@ export default [
         route("review/navigation", "routes/review-navigation.tsx"),
         route("review/anatomy", "routes/review-anatomy.tsx"),
         route("review/work", "routes/review-work.tsx"),
+        route("review/detail-room", "routes/review-detail-room.tsx"),
       ]
     : []),
   route("*", "routes/not-found.tsx"),

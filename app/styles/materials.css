@@ -23,6 +23,13 @@
      --on-surface-muted only on recesses (both test-checked). */
   --surface-recess: var(--color-graphite);
   --surface-raised: var(--color-steel);
+  /* Dimensionless specimen board: face shading only, never text. */
+  --surface-specimen-highlight: var(--color-chalk);
+  --surface-specimen-lit: var(--color-concrete);
+  --surface-specimen-soft: var(--color-pewter);
+  --surface-specimen-midtone: var(--color-osborn-grey);
+  --surface-specimen-shadow: var(--color-steel);
+  --surface-specimen-deep: var(--color-granite);
   --on-surface: var(--color-chalk);
   --on-surface-muted: var(--color-pewter);
   --surface-rule: color-mix(in srgb, var(--color-pewter) 30%, transparent);

@@ -46,10 +46,10 @@ describe("build mode", () => {
     expect(config.buildDirectory).toBe("build");
   });
 
-  it("the review build adds the navigation, anatomy and portfolio review pages and builds into build-review/", async () => {
+  it("the review build adds the navigation, anatomy, portfolio and Detail Room review pages and builds into build-review/", async () => {
     const { routePaths, config } = await loadBuildSetup("1");
-    expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation", "review/anatomy", "review/work"]);
-    expect(config.prerender).toEqual([...PRERENDERED_PATHS, "/review/navigation", "/review/anatomy", "/review/work"]);
+    expect(routePaths.filter((path) => path?.startsWith("review") === true)).toEqual(["review/navigation", "review/anatomy", "review/work", "review/detail-room"]);
+    expect(config.prerender).toEqual([...PRERENDERED_PATHS, "/review/navigation", "/review/anatomy", "/review/work", "/review/detail-room"]);
     expect(config.buildDirectory).toBe("build-review");
   });
 
