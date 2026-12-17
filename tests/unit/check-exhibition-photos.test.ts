@@ -40,17 +40,24 @@ describe("P2 exhibition release gate", () => {
     expect(check()).toEqual([]);
   });
 
-  it("rejects invalid, duplicate and empty categories and featured IDs", () => {
+  it("rejects invalid, duplicate and empty collections and featured IDs", () => {
     const invalid: readonly ExhibitionCategory[] = [
-      ...EXHIBITION, { ...first, service: "../bathrooms" }, { ...first },
-      { service: "plumbing", featuredPhotoId: "", photos: [] },
+      ...EXHIBITION, { ...first, slug: "../bathrooms" }, { ...first },
+      { slug: "plumbing", name: "Plumbing", service: "plumbing", featuredPhotoId: "", photos: [] },
     ];
     expect(check(invalid)).toEqual(expect.arrayContaining([
-      "Invalid or duplicate exhibition service: ../bathrooms",
-      "Invalid or duplicate exhibition service: kitchens",
+      "Invalid or duplicate exhibition collection: ../bathrooms",
+      "Invalid or duplicate exhibition collection: kitchens",
       "plumbing: empty collection or missing featured photograph",
     ]));
     expect(check([{ ...first, featuredPhotoId: "unreleased" }])).toContain("kitchens: empty collection or missing featured photograph");
+  });
+
+  it("accepts a collection that links to no service, and rejects an unknown service or a blank name", () => {
+    // Every collection, with only the first one changed, so the others' files are not orphans.
+    expect(check([{ ...first, service: null }, ...EXHIBITION.slice(1)])).toEqual([]);
+    expect(check([{ ...first, service: "roof-gardens" }])).toContain("kitchens: unknown service roof-gardens");
+    expect(check([{ ...first, name: " " }])).toContain("kitchens: collection name missing");
   });
 
   it("rejects duplicate IDs, bad paths, captions and responsive metadata", () => {
@@ -119,6 +126,32 @@ describe("P2 exhibition release gate", () => {
         "Invalid WebP container, metadata or dimensions: " + entry.photo.src,
         "Exhibition derivative exceeds byte budget: " + entry.photo.src,
       ]));
+    });
+  });
+
+  it("publishes a source 720 or fewer pixels wide at its own size, as one file without a source set", () => {
+    inTemp((publicDir) => {
+      // The first photo's 720 file stands in for a small original: the display and full photo are that one file.
+      const single = { ...entry.photo, srcSet: undefined };
+      const small = { ...entry, photo: single, large: single };
+      const smallRelease: ExhibitionRelease = {
+        ...release,
+        files: { [entry.thumbnail.src]: release.files[entry.thumbnail.src] ?? "", [entry.photo.src]: release.files[entry.photo.src] ?? "" },
+      };
+      const categories = [{ ...first, photos: [small, ...first.photos.slice(1)] }, ...EXHIBITION.slice(1)];
+      const releases = { ...EXHIBITION_RELEASES, [entry.id]: smallRelease };
+      const smallRegister = register.split("\n").filter((line) => !line.includes("`public" + entry.large.src + "`")).join("\n");
+      rmSync(join(publicDir, entry.large.src));
+      expect(check(categories, releases, publicDir, smallRegister)).toEqual([]);
+
+      const withSet = { ...small, photo: { ...single, srcSet: single.src + " 720w" } };
+      const apart = { ...small, large: { ...single, src: entry.large.src } };
+      for (const changed of [withSet, apart]) {
+        const problems = check([{ ...first, photos: [changed, ...first.photos.slice(1)] }, ...EXHIBITION.slice(1)], releases, publicDir, smallRegister);
+        expect(problems).toContain(entry.id + ": invalid responsive dimensions or source set");
+      }
+      const threeFiles = { ...EXHIBITION_RELEASES, [entry.id]: release };
+      expect(check(categories, threeFiles, publicDir, smallRegister)).toContain(entry.id + ": missing, duplicate or invalid gallery authorization");
     });
   });
 

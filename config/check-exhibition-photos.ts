@@ -101,14 +101,19 @@ export function exhibitionPhotoProblems(
     registered.add(path);
   }
   for (const category of categories) {
-    const service = category.service;
-    if (!SLUG.test(service) || !services.includes(service) || categoryIds.has(service)) {
-      problems.push("Invalid or duplicate exhibition service: " + service);
+    const slug = category.slug;
+    if (!SLUG.test(slug) || categoryIds.has(slug)) {
+      problems.push("Invalid or duplicate exhibition collection: " + slug);
       continue;
     }
-    categoryIds.add(service);
+    categoryIds.add(slug);
+    if (!category.name.trim()) problems.push(slug + ": collection name missing");
+    // A collection may link to one published service, or to none.
+    if (category.service !== null && !services.includes(category.service)) {
+      problems.push(slug + ": unknown service " + category.service);
+    }
     if (category.photos.length === 0 || !category.photos.some((entry) => entry.id === category.featuredPhotoId)) {
-      problems.push(service + ": empty collection or missing featured photograph");
+      problems.push(slug + ": empty collection or missing featured photograph");
     }
     for (const entry of category.photos) {
       const id = entry.id;
@@ -117,32 +122,43 @@ export function exhibitionPhotoProblems(
         continue;
       }
       photoIds.add(id);
-      const base = "/work/gallery/" + service + "/" + id;
+      const base = "/work/gallery/" + slug + "/" + id;
       const { thumbnail, photo, large } = entry;
       if (!entry.label.trim() || !entry.caption.trim() || !photo.alt.trim() ||
         thumbnail.alt !== photo.alt || large.alt !== photo.alt) {
         problems.push(id + ": missing or inconsistent accessible photo description");
       }
+      // An original 720 or fewer pixels wide is published at its own size, never enlarged:
+      // its display photo and full photo are the same single file, with no source set.
+      const single = large.width <= 720;
       if (![thumbnail, photo, large].every(validDimensions) ||
-        thumbnail.width !== 320 || photo.width !== 720 || large.width <= 720 || large.width > 1440 ||
+        thumbnail.width !== 320 || large.width <= 320 || large.width > 1440 ||
         Math.abs(thumbnail.height - large.height * thumbnail.width / large.width) > 1 ||
-        Math.abs(photo.height - large.height * photo.width / large.width) > 1 ||
         thumbnail.srcSet !== undefined || large.srcSet !== undefined ||
-        photo.srcSet !== `${photo.src} 720w, ${large.src} ${String(large.width)}w`) {
+        (single
+          ? photo.src !== large.src || photo.width !== large.width || photo.height !== large.height ||
+            photo.srcSet !== undefined
+          : photo.width !== 720 || Math.abs(photo.height - large.height * photo.width / large.width) > 1 ||
+            photo.srcSet !== `${photo.src} 720w, ${large.src} ${String(large.width)}w`)) {
         problems.push(id + ": invalid responsive dimensions or source set");
       }
       const release = Object.hasOwn(releases, id) ? releases[id] : undefined;
       if (release === undefined || !RELEASE.test(release.authorization) ||
-        release.scope !== "standalone-gallery" || Object.keys(release.files).length !== 3 ||
+        release.scope !== "standalone-gallery" || Object.keys(release.files).length !== (single ? 2 : 3) ||
         authorizations.has(release.authorization)) {
         problems.push(id + ": missing, duplicate or invalid gallery authorization");
       }
       if (release !== undefined) authorizations.add(release.authorization);
-      const variants = [
-        { image: thumbnail, path: base + "-thumb.webp", limit: 20 * KIB },
-        { image: photo, path: base + "-720.webp", limit: 60 * KIB },
-        { image: large, path: base + "-" + String(large.width) + ".webp", limit: 120 * KIB },
-      ];
+      const variants = single
+        ? [
+          { image: thumbnail, path: base + "-thumb.webp", limit: 20 * KIB },
+          { image: large, path: base + "-" + String(large.width) + ".webp", limit: 60 * KIB },
+        ]
+        : [
+          { image: thumbnail, path: base + "-thumb.webp", limit: 20 * KIB },
+          { image: photo, path: base + "-720.webp", limit: 60 * KIB },
+          { image: large, path: base + "-" + String(large.width) + ".webp", limit: 120 * KIB },
+        ];
       for (const variant of variants) {
         const { image, path, limit } = variant;
         if (expected.has(path)) problems.push("Duplicate exhibition path: " + path);

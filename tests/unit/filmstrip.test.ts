@@ -18,7 +18,7 @@ function bathrooms(): ExhibitionCategory {
   return category;
 }
 
-// Curated order: freestanding-tub (featured), windowed-shower, mosaic-niche, blue-double-vanity, vessel-sink.
+// Curated order begins: freestanding-tub (featured), windowed-shower, mosaic-niche, blue-double-vanity, vessel-sink.
 describe("filmstrip selection", () => {
   it("resolves a requested photo within its own collection, otherwise the featured photo", () => {
     expect(resolvePhoto(bathrooms(), null).id).toBe("freestanding-tub");
@@ -30,15 +30,18 @@ describe("filmstrip selection", () => {
 
   it("steps through the curated order and stops at both ends", () => {
     expect(neighbourId(bathrooms(), "freestanding-tub", -1)).toBeNull();
-    expect(neighbourId(bathrooms(), "vessel-sink", 1)).toBeNull();
+    const last = bathrooms().photos.at(-1);
+    if (last === undefined) throw new Error("bathrooms collection empty");
+    expect(neighbourId(bathrooms(), last.id, 1)).toBeNull();
     expect(neighbourId(bathrooms(), "mosaic-niche", -1)).toBe("windowed-shower");
     expect(neighbourId(bathrooms(), "mosaic-niche", 1)).toBe("blue-double-vanity");
     expect(neighbourId(bathrooms(), "unknown", 1)).toBeNull();
   });
 
   it("reports a 1-based position and the collection size", () => {
-    expect(photoPosition(bathrooms(), "windowed-shower")).toEqual({ index: 2, total: 5 });
-    expect(photoPosition(bathrooms(), "unknown")).toEqual({ index: 0, total: 5 });
+    const total = bathrooms().photos.length;
+    expect(photoPosition(bathrooms(), "windowed-shower")).toEqual({ index: 2, total });
+    expect(photoPosition(bathrooms(), "unknown")).toEqual({ index: 0, total });
     expect(galleryPosition(2, 5)).toBe("Photo 2 of 5");
   });
 
@@ -69,7 +72,9 @@ describe("filmstrip selection", () => {
       if (category === undefined) throw new Error(service + " missing");
       return collectionFrame(category);
     };
-    expect(frame("kitchens")).toBe("landscape");
+    // Other work holds only landscape photos; the others hold at least one portrait photo.
+    expect(frame("other-work")).toBe("landscape");
+    expect(frame("kitchens")).toBe("portrait");
     expect(frame("bathrooms")).toBe("portrait");
     expect(frame("basements")).toBe("portrait");
   });

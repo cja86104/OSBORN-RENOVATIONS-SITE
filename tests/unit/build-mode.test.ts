@@ -70,6 +70,7 @@ describe("build mode", () => {
       "work/gallery/kitchens",
       "work/gallery/bathrooms",
       "work/gallery/basements",
+      "work/gallery/other-work",
       "work/a",
       "work/b",
     ]);
@@ -85,6 +86,7 @@ describe("build mode", () => {
       "/work/gallery/kitchens",
       "/work/gallery/bathrooms",
       "/work/gallery/basements",
+      "/work/gallery/other-work",
       "/404",
     ]);
   });

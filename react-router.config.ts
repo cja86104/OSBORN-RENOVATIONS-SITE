@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
 import { EXHIBITION } from "./app/content/exhibition.ts";
-import { EXHIBITION_SERVICE_SLUGS, exhibitionRouteProblems } from "./app/content/exhibition-routes.ts";
+import { EXHIBITION_SLUGS, exhibitionRouteProblems } from "./app/content/exhibition-routes.ts";
 import { PROJECT_RELEASES } from "./app/content/project-releases.ts";
 import { PROJECTS, assertPublishable } from "./app/content/projects.ts";
 import { SERVICE_EXHIBITS, exhibitPhoto } from "./app/content/service-exhibits.ts";
@@ -42,7 +42,7 @@ const galleryProblems = exhibitionPhotoProblems(
   EXHIBITION, EXHIBITION_RELEASES, SERVICES.map((service) => service.slug),
   "public", assetRegister,
 );
-galleryProblems.push(...exhibitionRouteProblems(EXHIBITION_SERVICE_SLUGS, EXHIBITION.map((category) => category.service)));
+galleryProblems.push(...exhibitionRouteProblems(EXHIBITION_SLUGS, EXHIBITION.map((category) => category.slug)));
 if (galleryProblems.length > 0) {
   throw new Error(`Exhibition catalog cannot be published:\n${galleryProblems.join("\n")}`);
 }

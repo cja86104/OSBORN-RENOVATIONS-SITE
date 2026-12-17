@@ -1,0 +1,303 @@
+/* The 3D wall: shown only from 56em wide (the device check), so there is no phone layout here. */
+
+.exhibition {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem) 0;
+}
+
+.layout {
+  display: grid;
+  gap: var(--space-5);
+  padding-bottom: var(--space-5);
+}
+
+.heading {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.heading a,
+.backLink {
+  text-underline-offset: 0.2em;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+}
+
+.intro {
+  max-width: 46ch;
+  color: var(--on-surface-muted);
+}
+
+.collections ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.categoryLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-target);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--surface-control);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.categoryLink[aria-current] {
+  border-color: var(--on-surface);
+  box-shadow: inset 0 -3px 0 var(--on-surface);
+}
+
+/* The wall fills most of the window below the page heading. */
+.stage {
+  position: relative;
+  height: clamp(32rem, calc(100svh - 6rem), 60rem);
+  overflow: hidden;
+  border-top: 1px solid var(--surface-rule);
+}
+
+/* The filmstrip is a darker, flatter reel. */
+.stage[data-wall-mode="reel"] {
+  background-color: var(--surface-recess);
+}
+
+.host {
+  position: absolute;
+  inset: 0;
+}
+
+.host canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.label {
+  position: absolute;
+  bottom: var(--space-5);
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.labelName {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 7vw, 7rem);
+  font-weight: 700;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+/* A photo's name in the filmstrip can be long: smaller, and allowed to wrap. */
+.stage[data-wall-mode="reel"] .label {
+  max-width: min(46rem, calc(100% - 2 * 18rem));
+  white-space: normal;
+}
+
+.stage[data-wall-mode="reel"] .labelName {
+  font-size: clamp(2rem, 4.2vw, 4.25rem);
+  text-wrap: balance;
+}
+
+.labelCount {
+  margin-left: 0.35em;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.4vw, 1.375rem);
+  vertical-align: top;
+}
+
+.labelSub,
+.hint,
+.cardPosition {
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+}
+
+.labelSub {
+  margin-top: var(--space-2);
+}
+
+.hint {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  max-width: 28ch;
+  margin: 0;
+  pointer-events: none;
+}
+
+/* The keyboard chip takes the hint's place while it shows. */
+.stage:has(.photoButton:focus) .hint {
+  visibility: hidden;
+}
+
+@media (max-width: 72em) {
+  .hint {
+    display: none;
+  }
+}
+
+.modes {
+  position: absolute;
+  right: var(--space-5);
+  bottom: var(--space-5);
+  display: flex;
+  gap: var(--space-2);
+}
+
+.control {
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--surface-control);
+  background: var(--surface-recess);
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--on-surface);
+}
+
+.control:disabled {
+  border-color: var(--surface-rule);
+  color: var(--on-surface-muted);
+  cursor: not-allowed;
+}
+
+.control[aria-pressed="true"] {
+  border-color: var(--on-surface);
+  box-shadow: inset 0 -3px 0 var(--on-surface);
+}
+
+.control:focus-visible,
+.photoButton:focus-visible,
+.textLink:focus-visible,
+.categoryLink:focus-visible {
+  outline: 3px solid var(--surface-focus);
+  outline-offset: 3px;
+}
+
+/* While a photo is forward, the wall's own label and controls step aside for its caption card. */
+.stage[data-open] .label,
+.stage[data-open] .hint,
+.stage[data-open] .modes {
+  visibility: hidden;
+}
+
+/* The keyboard path: one button per photo, hidden until focused, then shown as a chip naming it. */
+.list {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.photoButton {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.photoButton:focus {
+  position: relative;
+  display: grid;
+  gap: var(--space-1);
+  width: auto;
+  height: auto;
+  min-height: var(--tap-target);
+  padding: var(--space-2) var(--space-4);
+  max-width: 15rem;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  border: 1px solid var(--surface-control);
+  background: var(--surface-recess);
+  color: var(--on-surface);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+
+.photoButtonPosition {
+  color: var(--on-surface-muted);
+  font-size: var(--text-small);
+  font-weight: 400;
+}
+
+.card {
+  position: absolute;
+  bottom: var(--space-5);
+  left: var(--space-5);
+  display: grid;
+  gap: var(--space-2);
+  width: min(28rem, 36%);
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--surface-control);
+  background: var(--surface-recess);
+  box-shadow: inset 0 0 0 3px var(--surface-raised);
+}
+
+.card p {
+  margin: 0;
+}
+
+.cardTitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.cardLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target);
+  font-weight: 700;
+  text-underline-offset: 0.2em;
+}
+
+.cardControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--surface-rule);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

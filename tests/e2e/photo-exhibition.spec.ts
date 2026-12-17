@@ -3,8 +3,9 @@ import { exhibitionCategory, type ExhibitionCategory, type ExhibitionPhoto } fro
 import { GALLERY, galleryPosition } from "../../app/content/work.ts";
 import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 
-// P3: the interactive viewer on a collection page. Bathrooms has five photos in curated order;
-// its first photo is the featured one.
+// P3: the interactive viewer on a collection page; its first photo is the featured one.
+// Reduced motion keeps desktop browsers on the viewer (the 3D wall has its own spec).
+test.use({ reducedMotion: "reduce" });
 
 function bathrooms(): ExhibitionCategory {
   const category = exhibitionCategory("bathrooms");
@@ -61,16 +62,21 @@ test("next and previous step through the collection and stop at the ends", async
     await next.click();
     await expectShowing(page, photoAt(index));
   }
-  await expect(next).toBeDisabled();
-  await expect(page).toHaveURL(PAGE + "?photo=" + photoAt(4).id);
   expect(await page.evaluate(() => history.length)).toBe(startLength);
   await previous.click();
   await expectShowing(page, photoAt(3));
+  // The last photo: Next stops there.
+  const last = bathrooms().photos.length - 1;
+  await openViewer(page, PAGE + "?photo=" + photoAt(last - 1).id);
+  await next.click();
+  await expectShowing(page, photoAt(last));
+  await expect(next).toBeDisabled();
+  await expect(page).toHaveURL(PAGE + "?photo=" + photoAt(last).id);
 });
 
 test("choosing from the strip selects without leaving the page; back leaves the collection", async ({ page }) => {
   await page.goto("/work");
-  await page.getByRole("navigation", { name: GALLERY.collectionsLabel }).getByRole("link", { name: "Bathroom remodels", exact: true }).click();
+  await page.getByRole("navigation", { name: GALLERY.collectionsLabel }).getByRole("link", { name: "Bathrooms", exact: true }).click();
   await expect(page).toHaveURL(PAGE);
   await expect(page.locator("[data-viewer-controls]")).toBeVisible();
   await page.locator(`a[data-photo-id="${photoAt(2).id}"]`).click();
@@ -119,13 +125,13 @@ test("arrow keys, Home and End move focus within the strip only; Enter chooses",
   await page.keyboard.press("ArrowRight");
   await expect(page.locator(`a[data-photo-id="${photoAt(1).id}"]`)).toBeFocused();
   await page.keyboard.press("End");
-  await expect(page.locator(`a[data-photo-id="${photoAt(4).id}"]`)).toBeFocused();
+  await expect(page.locator(`a[data-photo-id="${photoAt(bathrooms().photos.length - 1).id}"]`)).toBeFocused();
   await page.keyboard.press("Home");
   await expect(page.locator(`a[data-photo-id="${photoAt(0).id}"]`)).toBeFocused();
   expect(await page.evaluate(() => window.scrollY)).toBe(scrollY);
   await page.keyboard.press("End");
   await page.keyboard.press("Enter");
-  await expectShowing(page, photoAt(4));
+  await expectShowing(page, photoAt(bathrooms().photos.length - 1));
 });
 
 test("a modifier click opens the full photograph natively and keeps the selection", async ({ page, context, isMobile }) => {
@@ -184,7 +190,7 @@ test("the change is announced politely and focus stays on Next", async ({ page }
   await next.focus();
   await page.keyboard.press("Enter");
   await expectShowing(page, photoAt(1));
-  await expect(page.getByRole("status")).toHaveText(galleryPosition(2, 5) + ": " + photoAt(1).label);
+  await expect(page.getByRole("status")).toHaveText(galleryPosition(2, bathrooms().photos.length) + ": " + photoAt(1).label);
   await expect(next).toBeFocused();
 });
 
@@ -268,7 +274,7 @@ test("Try again shows it is working, and a repeat failure is announced again", a
 test("switching collections starts the new one fresh", async ({ page }) => {
   await openViewer(page, PAGE + "?photo=" + photoAt(2).id);
   await expectShowing(page, photoAt(2));
-  await page.getByRole("navigation", { name: GALLERY.collectionsLabel }).getByRole("link", { name: "Basement finishing", exact: true }).click();
+  await page.getByRole("navigation", { name: GALLERY.collectionsLabel }).getByRole("link", { name: "Basements", exact: true }).click();
   await expect(page).toHaveURL("/work/gallery/basements");
   const basements = exhibitionCategory("basements");
   if (basements === undefined) throw new Error("basements collection missing");
@@ -298,10 +304,19 @@ test("quick successive choices download only the photo finally chosen", async ({
     const path = new URL(request.url()).pathname;
     if (path.startsWith("/work/gallery/") && !path.endsWith("-thumb.webp")) requests.push(path);
   });
-  const { next } = viewer(page);
-  await next.click();
-  await next.click();
-  await next.click();
+  // Three strip choices a frame apart, sent from inside the page so they are genuinely quick on
+  // every machine. (Playwright's own clicks each wait for their target to settle; on emulated iPhone
+  // WebKit under a full run that alone took longer than the viewer's wait before loading, so the
+  // photo passed over was rightly downloaded.) Strip links name their photo, so no choice depends
+  // on the page having re-rendered since the last one.
+  await page.evaluate(async (ids) => {
+    for (const id of ids) {
+      const link = document.querySelector<HTMLAnchorElement>(`a[data-photo-id="${id}"]`);
+      if (link === null) throw new Error("strip link missing: " + id);
+      link.click();
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    }
+  }, [photoAt(1).id, photoAt(2).id, photoAt(3).id]);
   await expectShowing(page, photoAt(3));
   const passedOver = [photoAt(1), photoAt(2)].flatMap((photo) => [photo.photo.src, photo.large.src]);
   expect(requests.filter((path) => passedOver.includes(path))).toEqual([]);

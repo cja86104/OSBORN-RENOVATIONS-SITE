@@ -82,28 +82,32 @@ describe("static build output", () => {
     for (const [index, category] of EXHIBITION.entries()) {
       const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
       if (featured === undefined) throw new Error("Missing feature");
-      const paths = ["work/gallery/" + category.service + "/index.html", ...(index === 0 ? ["work/index.html"] : [])];
+      const paths = ["work/gallery/" + category.slug + "/index.html", ...(index === 0 ? ["work/index.html"] : [])];
       for (const path of paths) {
         const html = await readClientFile(path);
         expect(html).toContain('data-displayed-photo="' + featured.id + '"');
         expect(html).toContain('src="' + featured.photo.src + '"');
         expect(html).toContain(featured.caption);
-        expect(html).toContain('href="/services#' + category.service + '"');
+        // Only a collection linked to a service offers it.
+        if (category.service === null) expect(html).not.toContain(">Explore this service");
+        else expect(html).toContain('href="/services#' + category.service + '"');
         for (const photo of category.photos) {
           expect(html).toContain('href="' + photo.large.src + '"');
           expect(html).toContain(photo.caption);
           // The strip shows every photo, the current one included; only the featured photo is shown large.
-          expect(html).toContain('src="' + photo.thumbnail.src + '"');
+          // A collection of one photo has no strip.
+          if (category.photos.length > 1) expect(html).toContain('src="' + photo.thumbnail.src + '"');
+          else expect(html).not.toContain('src="' + photo.thumbnail.src + '"');
           if (photo.id !== featured.id) {
             expect(html).not.toContain('src="' + photo.photo.src + '"');
             expect(html).not.toContain('src="' + photo.large.src + '"');
           }
         }
-        for (const other of EXHIBITION) expect(html).toContain('href="/work/gallery/' + other.service + '"');
+        for (const other of EXHIBITION) expect(html).toContain('href="/work/gallery/' + other.slug + '"');
         // A category page's own link is the current page; on the /work index the shown collection is
         // only the current item of the set, because the link leads to another page.
         const current = [...html.matchAll(/<a [^>]*aria-current="([^"]+)"[^>]*href="([^"]+)"/g)].map((match) => [match[1], match[2]]);
-        expect(current).toEqual([[path === "work/index.html" ? "true" : "page", "/work/gallery/" + category.service]]);
+        expect(current).toEqual([[path === "work/index.html" ? "true" : "page", "/work/gallery/" + category.slug]]);
         expect(html).not.toContain('role="slider"');
       }
     }
@@ -127,17 +131,28 @@ describe("static build output", () => {
     }
   });
 
-  it("counts all gallery thumbnails and the largest featured variant within the existing route budgets", async () => {
+  it("keeps each gallery page's first download within budget, with every strip thumbnail lazy", async () => {
     for (const [index, category] of EXHIBITION.entries()) {
-      for (const path of ["work/gallery/" + category.service + "/index.html", ...(index === 0 ? ["work/index.html"] : [])]) {
+      for (const path of ["work/gallery/" + category.slug + "/index.html", ...(index === 0 ? ["work/index.html"] : [])]) {
         const html = await readClientFile(path);
         const refs = (pattern: RegExp): string[] => [...new Set([...html.matchAll(pattern)].map((match) => (match[1] ?? "").replace(/^\//, "")))];
         let javascript = 0;
-        for (const script of refs(/"(\/assets\/[^"]+\.js)"/g)) javascript += gzipSync(await readFile(join(CLIENT_DIR, script))).length;
+        for (const script of refs(/"(\/assets\/[^"]+\.js)"/g)) {
+          const code = await readFile(join(CLIENT_DIR, script));
+          // The wall's three.js loads only on demand, never in a gallery page's first download.
+          expect(code.toString("utf8"), path + " " + script).not.toContain("WebGLRenderer");
+          javascript += gzipSync(code).length;
+        }
         expect(javascript, path + " initial JS gzip").toBeLessThanOrEqual(200 * KIB);
-        const media = new Set([...refs(/<img [^>]*src="([^"]+)"/g), ...refs(/<link rel="icon" href="([^"]+)"/g)]);
-        // Count each responsive image at its largest candidate and all contact-sheet thumbnails,
-        // even when lazy, plus every referenced font and the actual desktop surface textures.
+        // First download (Chris, 17 December 2026): fonts, the surface textures and the featured photo at
+        // its largest candidate. Strip thumbnails stream in after first paint, so each must be lazy.
+        const thumbnails = new Set(category.photos.map((photo) => photo.thumbnail.src));
+        for (const tag of html.match(/<img [^>]*>/g) ?? []) {
+          const src = /src="([^"]+)"/.exec(tag)?.[1] ?? "";
+          if (thumbnails.has(src)) expect(tag, path + " " + src).toContain('loading="lazy"');
+        }
+        const media = new Set([...refs(/<img [^>]*src="([^"]+)"/g), ...refs(/<link rel="icon" href="([^"]+)"/g)]
+          .filter((src) => !thumbnails.has("/" + src)));
         const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
         if (featured === undefined) throw new Error("Missing feature");
         media.delete(featured.photo.src.slice(1));
@@ -153,7 +168,7 @@ describe("static build output", () => {
         }
         let bytes = 0;
         for (const resource of media) bytes += (await stat(join(CLIENT_DIR, resource))).size;
-        expect(bytes, path + " worst-case media including all native thumbnails").toBeLessThanOrEqual(500 * KIB);
+        expect(bytes, path + " first-download media").toBeLessThanOrEqual(500 * KIB);
       }
     }
   });

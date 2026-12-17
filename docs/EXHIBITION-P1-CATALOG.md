@@ -1,5 +1,7 @@
 # Osborn in the Making — P1 catalog handoff
 
+**Superseded (17 December 2026):** the gallery now holds all of John's photos (102, four collections), produced by the re-runnable export described in CLAUDE.md "Adding photos to the gallery"; the 13 photos below keep their files and wording. This document is the historical P1 record.
+
 **Status:** Implemented; carried into P2 by Chris's go-ahead on 16 December 2026. The staged derivatives now live in public/work/gallery/ and assets/exhibition-ready/ no longer exists, so the staging details below are historical. **Date:** 16 December 2026.
 **Authority:** master blueprint v1.0.22 and [OSBORN-IN-THE-MAKING-GALLERY.md](OSBORN-IN-THE-MAKING-GALLERY.md). Chris accepted/committed P0, directed P1 to proceed, and explicitly approved the standalone-gallery publication scope and the route contract. Owner-supplied photo clearance was confirmed by Chris for public/private use. This is not a homeowner case-study release, a project story, a route activation or a deployment authorization.
 

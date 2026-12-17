@@ -1,7 +1,7 @@
 import { type RouteConfig, index, route } from "@react-router/dev/routes";
 import { IS_REVIEW_BUILD } from "../config/build-mode.ts";
 import { CONTENT_PAGES } from "./content/pages.ts";
-import { EXHIBITION_SERVICE_SLUGS, galleryPath } from "./content/exhibition-routes.ts";
+import { EXHIBITION_SLUGS, galleryPath } from "./content/exhibition-routes.ts";
 import { PROJECTS } from "./content/projects.ts";
 import { PRERENDERED_PATHS } from "./site-routes.ts";
 
@@ -10,7 +10,7 @@ export default [
   ...CONTENT_PAGES.map((page) => route(page.path.slice(1), page.file)),
   // Explicit approved collection and project routes, never a catch-all portfolio slug.
   ...(PRERENDERED_PATHS.includes("/work") ? [route("work", "routes/work.tsx")] : []),
-  ...EXHIBITION_SERVICE_SLUGS.map((service) => route(galleryPath(service).slice(1), "routes/work-gallery.tsx", { id: "work-gallery-" + service })),
+  ...EXHIBITION_SLUGS.map((slug) => route(galleryPath(slug).slice(1), "routes/work-gallery.tsx", { id: "work-gallery-" + slug })),
   ...PROJECTS.map((project) => route(`work/${project.slug}`, "routes/work-project.tsx", { id: `work-${project.slug}` })),
   // The review pages exist only in the local review build, never on the live site.
   ...(IS_REVIEW_BUILD

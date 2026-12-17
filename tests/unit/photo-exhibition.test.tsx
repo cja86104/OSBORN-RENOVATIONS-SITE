@@ -2,13 +2,14 @@ import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
 import { PhotoExhibition } from "../../app/components/work/PhotoExhibition.tsx";
-import { EXHIBITION, exhibitionCategory } from "../../app/content/exhibition.ts";
+import { EXHIBITION, exhibitionCategory, type ExhibitionCategory } from "../../app/content/exhibition.ts";
 import { GALLERY, galleryPosition } from "../../app/content/work.ts";
 
-function renderCollection(service: string): string {
-  const category = exhibitionCategory(service);
-  if (category === undefined) throw new Error("collection missing: " + service);
-  const path = "/work/gallery/" + service;
+function renderCollection(slug: string, change: Partial<ExhibitionCategory> = {}): string {
+  const found = exhibitionCategory(slug);
+  if (found === undefined) throw new Error("collection missing: " + slug);
+  const category = { ...found, ...change };
+  const path = "/work/gallery/" + slug;
   const Stub = createRoutesStub([{ path, Component: () => <PhotoExhibition category={category} categories={EXHIBITION} indexPage={false} /> }]);
   return renderToString(<Stub initialEntries={[path]} />);
 }
@@ -45,10 +46,20 @@ describe("prerendered photo strip", () => {
     expect(html).toContain('data-displayed-photo="freestanding-tub"');
   });
 
+  it("heads a collection with its own name and links its service only when it has one", () => {
+    const linked = renderCollection("bathrooms");
+    expect(linked).toMatch(/<h1[^>]*>Bathrooms<\/h1>/);
+    expect(linked).toContain('href="/services#bathrooms"');
+    const unlinked = renderCollection("bathrooms", { name: "Other work", service: null });
+    expect(unlinked).toMatch(/<h1[^>]*>Other work<\/h1>/);
+    expect(unlinked).not.toContain("/services#");
+    expect(unlinked).not.toContain(">" + GALLERY.exploreService);
+  });
+
   it("frames every photo of a mixed collection in the same shape, from the first render", () => {
     // Basements leads with a landscape photo but also holds a portrait one.
     expect(renderCollection("basements")).toMatch(/data-orientation="portrait"/);
-    expect(renderCollection("kitchens")).toMatch(/data-orientation="landscape"/);
+    expect(renderCollection("other-work")).toMatch(/data-orientation="landscape"/);
   });
 
   it("shows the open-in-place arrow on strip titles before the script runs, as they open the photograph", () => {

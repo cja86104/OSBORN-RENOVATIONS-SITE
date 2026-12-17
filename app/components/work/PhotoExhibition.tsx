@@ -2,7 +2,6 @@ import { type KeyboardEvent, type MouseEvent, useEffect, useRef, useState, useSy
 import { Link, useSearchParams } from "react-router";
 import { galleryPath } from "../../content/exhibition-routes.ts";
 import type { ExhibitionCategory, ExhibitionPhoto } from "../../content/exhibition.ts";
-import { SERVICES } from "../../content/services.ts";
 import { GALLERY, WORK_PAGE, galleryPosition } from "../../content/work.ts";
 import { DisplayHeading } from "../ui/DisplayHeading.tsx";
 import { Kicker } from "../ui/Kicker.tsx";
@@ -49,8 +48,7 @@ interface Shown {
  * and Previous/Next choose the photo on show, named in the address as ?photo=<id>. */
 export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibitionProps) {
   const featured = category.photos.find((entry) => entry.id === category.featuredPhotoId);
-  const service = SERVICES.find((item) => item.slug === category.service);
-  if (featured === undefined || service === undefined) {
+  if (featured === undefined) {
     throw new Error("Exhibition collection does not match its validated publication contract");
   }
   // False while the prerendered page hydrates, so the first client render matches it exactly.
@@ -161,20 +159,19 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
       <div className={`container ${styles.layout}`}>
         <div className={styles.heading}>
           <Kicker>{indexPage ? GALLERY.kicker : <Link to="/work" className={styles.backLink}>{GALLERY.kicker}</Link>}</Kicker>
-          <DisplayHeading level={1} size="page">{indexPage ? WORK_PAGE.heading : service.name}</DisplayHeading>
+          <DisplayHeading level={1} size="page">{indexPage ? WORK_PAGE.heading : category.name}</DisplayHeading>
           {indexPage && <p className={styles.intro}>{GALLERY.intro}</p>}
         </div>
         <nav aria-label={GALLERY.collectionsLabel} className={styles.collections}>
           <ul>
             {categories.map((item) => {
-              const name = SERVICES.find((candidate) => candidate.slug === item.service)?.name;
-              const current = item.service === category.service;
+              const current = item.slug === category.slug;
               // Its own category page is the current page; on the /work index it is only the shown collection.
               const currentState = indexPage ? "true" : "page";
               return (
-                <li key={item.service}>
-                  <Link to={galleryPath(item.service)} aria-current={current ? currentState : undefined} className={styles.categoryLink}>
-                    {name}
+                <li key={item.slug}>
+                  <Link to={galleryPath(item.slug)} aria-current={current ? currentState : undefined} className={styles.categoryLink}>
+                    {item.name}
                   </Link>
                 </li>
               );
@@ -222,12 +219,15 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
             )}
           </div>
           <figcaption className={styles.caption}>
-            {/* On a category page the heading above already names the service. */}
-            {indexPage && <p className={styles.serviceName}>{service.name}</p>}
+            {/* On a collection page the heading above already names the collection. */}
+            {indexPage && <p className={styles.serviceName}>{category.name}</p>}
             <h2>{displayed.label}</h2>
             <p>{displayed.caption}</p>
             <a ref={fullPhotoRef} href={displayed.large.src} className={styles.textLink}>{GALLERY.openFullPhoto} <span aria-hidden="true">↗</span></a>
-            <Link to={`/services#${service.slug}`} className={styles.serviceLink}>{GALLERY.exploreService} <span aria-hidden="true">→</span></Link>
+            {/* Only a collection linked to a published service offers its service. */}
+            {category.service !== null && (
+              <Link to={`/services#${category.service}`} className={styles.serviceLink}>{GALLERY.exploreService} <span aria-hidden="true">→</span></Link>
+            )}
           </figcaption>
         </figure>
         {/* Previous and Next need the page's script, so they appear only once it runs. */}

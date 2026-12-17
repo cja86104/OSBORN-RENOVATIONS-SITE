@@ -3,17 +3,17 @@ import { EXHIBITION, type ExhibitionCategory, type ExhibitionPhoto } from "../..
 import { SERVICES } from "../../app/content/services.ts";
 import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 
-// P2: the released photo collections are public at /work and /work/gallery/<service>.
+// P2: the released photo collections are public at /work and /work/gallery/<collection>.
+// Reduced motion keeps desktop browsers on the viewer (the 3D wall has its own spec).
+test.use({ reducedMotion: "reduce" });
 
-function serviceName(category: ExhibitionCategory): string {
-  const name = SERVICES.find((service) => service.slug === category.service)?.name;
-  if (name === undefined) throw new Error("Exhibition collection without a verified service: " + category.service);
-  return name;
+function collectionName(category: ExhibitionCategory): string {
+  return category.name;
 }
 
 function featuredPhoto(category: ExhibitionCategory): ExhibitionPhoto {
   const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
-  if (featured === undefined) throw new Error("Exhibition collection without its featured photo: " + category.service);
+  if (featured === undefined) throw new Error("Exhibition collection without its featured photo: " + category.slug);
   return featured;
 }
 
@@ -49,32 +49,34 @@ test("the work index shows the first collection as the current item of the set",
   const current = page.getByRole("navigation", { name: "Photo collections" }).locator("a[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveAttribute("aria-current", "true");
-  await expect(current).toHaveAttribute("href", "/work/gallery/" + category.service);
+  await expect(current).toHaveAttribute("href", "/work/gallery/" + category.slug);
   await expect(page.locator(`[data-displayed-photo="${category.featuredPhotoId}"]`)).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
 for (const category of EXHIBITION) {
-  test(`${category.service} collection loads directly with real, decoded photographs`, async ({ page, request }) => {
+  test(`${category.slug} collection loads directly with real, decoded photographs`, async ({ page, request }) => {
     const featured = featuredPhoto(category);
     const requests = recordGalleryRequests(page);
-    const response = await page.goto("/work/gallery/" + category.service);
+    const response = await page.goto("/work/gallery/" + category.slug);
     expect(response?.status()).toBe(200);
-    await expect(page.getByRole("heading", { level: 1, name: serviceName(category) })).toBeVisible();
-    await expect(page).toHaveTitle(`${serviceName(category)} | Our Work | Osborn Renovations`);
+    await expect(page.getByRole("heading", { level: 1, name: collectionName(category) })).toBeVisible();
+    await expect(page).toHaveTitle(`${collectionName(category)} | Our Work | Osborn Renovations`);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
     const current = page.getByRole("navigation", { name: "Photo collections" }).locator("a[aria-current]");
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute("aria-current", "page");
-    await expect(current).toHaveAttribute("href", "/work/gallery/" + category.service);
+    await expect(current).toHaveAttribute("href", "/work/gallery/" + category.slug);
     await expect(page.locator(`[data-displayed-photo="${featured.id}"]`)).toBeVisible();
     // The caption under the large photo; the strip repeats it for the current photo.
     await expect(page.locator("[data-displayed-photo] figcaption").getByText(featured.caption, { exact: true })).toBeVisible();
     await expect(page.locator("[data-displayed-photo] figcaption a").first()).toHaveAttribute("href", featured.large.src);
-    await expect(page.locator("main").getByRole("link", { name: "Explore this service" })).toHaveAttribute(
-      "href",
-      "/services#" + category.service,
-    );
+    if (category.service !== null) {
+      await expect(page.locator("main").getByRole("link", { name: "Explore this service" })).toHaveAttribute(
+        "href",
+        "/services#" + category.service,
+      );
+    }
     await expectDecoded(page, featured.photo.src);
 
     // Initial load: the featured photo at one of its responsive sizes and, at most, contact-sheet
@@ -86,7 +88,8 @@ for (const category of EXHIBITION) {
     ]);
     expect(requests.filter((path) => !allowed.has(path))).toEqual([]);
 
-    for (const photo of category.photos) {
+    // A collection of one photo has no strip: its photo is the feature.
+    for (const photo of category.photos.length > 1 ? category.photos : []) {
       await expectDecoded(page, photo.thumbnail.src);
       const stripLink = page.locator(`a[data-photo-id="${photo.id}"]`);
       await expect(stripLink).toBeVisible();
@@ -107,18 +110,18 @@ for (const category of EXHIBITION) {
 test("collection links switch collections natively and back returns to the previous one", async ({ page }) => {
   const [from, to] = EXHIBITION;
   if (from === undefined || to === undefined) throw new Error("Collection switching needs two published collections");
-  await page.goto("/work/gallery/" + from.service);
-  await page.getByRole("navigation", { name: "Photo collections" }).getByRole("link", { name: serviceName(to), exact: true }).click();
-  await expect(page).toHaveURL("/work/gallery/" + to.service);
-  await expect(page.getByRole("heading", { level: 1, name: serviceName(to) })).toBeVisible();
+  await page.goto("/work/gallery/" + from.slug);
+  await page.getByRole("navigation", { name: "Photo collections" }).getByRole("link", { name: collectionName(to), exact: true }).click();
+  await expect(page).toHaveURL("/work/gallery/" + to.slug);
+  await expect(page.getByRole("heading", { level: 1, name: collectionName(to) })).toBeVisible();
   await expect(page.locator(`[data-displayed-photo="${to.featuredPhotoId}"]`)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Photo collections" }).locator('a[aria-current="page"]')).toHaveAttribute(
     "href",
-    "/work/gallery/" + to.service,
+    "/work/gallery/" + to.slug,
   );
   await page.goBack();
-  await expect(page).toHaveURL("/work/gallery/" + from.service);
-  await expect(page.getByRole("heading", { level: 1, name: serviceName(from) })).toBeVisible();
+  await expect(page).toHaveURL("/work/gallery/" + from.slug);
+  await expect(page.getByRole("heading", { level: 1, name: collectionName(from) })).toBeVisible();
   await expect(page.locator(`[data-displayed-photo="${from.featuredPhotoId}"]`)).toBeVisible();
 });
 
@@ -130,9 +133,9 @@ test.describe("without scripts", () => {
     const [from, to] = EXHIBITION;
     if (from === undefined || to === undefined) throw new Error("Collection switching needs two published collections");
     await page.goto("/work");
-    await page.getByRole("navigation", { name: "Photo collections" }).getByRole("link", { name: serviceName(to), exact: true }).click();
-    await expect(page).toHaveURL("/work/gallery/" + to.service);
-    await expect(page.getByRole("heading", { level: 1, name: serviceName(to) })).toBeVisible();
+    await page.getByRole("navigation", { name: "Photo collections" }).getByRole("link", { name: collectionName(to), exact: true }).click();
+    await expect(page).toHaveURL("/work/gallery/" + to.slug);
+    await expect(page.getByRole("heading", { level: 1, name: collectionName(to) })).toBeVisible();
     await expect(page.locator(`main img[src="${featuredPhoto(to).photo.src}"]`)).toBeVisible();
     for (const photo of to.photos) {
       const stripLink = page.locator(`a[data-photo-id="${photo.id}"]`);
@@ -146,7 +149,7 @@ test.describe("without scripts", () => {
 
 test("every gallery link and button, including the way back to /work, meets the 44px touch target", async ({ page }) => {
   const category = firstCategory();
-  await page.goto("/work/gallery/" + category.service);
+  await page.goto("/work/gallery/" + category.slug);
   // Previous and Next appear once the page's script runs; count only after that.
   await expect(page.locator("[data-viewer-controls]")).toBeVisible();
   const links = page.locator("main a, main button");
@@ -158,15 +161,15 @@ test("every gallery link and button, including the way back to /work, meets the 
   }
 });
 
-const SERVICE_WITHOUT_COLLECTION = SERVICES.find((service) => !EXHIBITION.some((category) => category.service === service.slug))?.slug;
+const SERVICE_WITHOUT_COLLECTION = SERVICES.find((service) => !EXHIBITION.some((category) => category.slug === service.slug))?.slug;
 
 for (const path of [
   "/work/gallery",
   "/work/gallery/",
   "/work/gallery/unknown",
   ...(SERVICE_WITHOUT_COLLECTION === undefined ? [] : ["/work/gallery/" + SERVICE_WITHOUT_COLLECTION]),
-  "/work/gallery/" + firstCategory().service + "/extra",
-  "/work/gallery/" + firstCategory().service + "/not-a-photo.webp",
+  "/work/gallery/" + firstCategory().slug + "/extra",
+  "/work/gallery/" + firstCategory().slug + "/not-a-photo.webp",
 ]) {
   test(`unpublished gallery path ${path} returns a real 404 page`, async ({ page }) => {
     const response = await page.goto(path);

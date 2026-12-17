@@ -9,7 +9,7 @@ import WorkProject, { meta as projectMeta } from "../../app/routes/work-project.
 import Work, { meta as workMeta } from "../../app/routes/work.tsx";
 import WorkGallery, { meta as galleryMeta } from "../../app/routes/work-gallery.tsx";
 import { EXHIBITION } from "../../app/content/exhibition.ts";
-import { SERVICES } from "../../app/content/services.ts";
+import { GALLERY } from "../../app/content/work.ts";
 
 // Test-only data: describes no real job.
 const PHOTO: Photo = { src: "/work/test/after-720.webp", width: 720, height: 480, alt: "Test after photo" };
@@ -118,21 +118,27 @@ describe("portfolio routes", () => {
 
   it("renders only the explicit feature and full-photo links for each native collection route", () => {
     for (const category of EXHIBITION) {
-      const path = "/work/gallery/" + category.service;
+      const path = "/work/gallery/" + category.slug;
       const html = render(<WorkGallery />, path);
       const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
-      const name = SERVICES.find((service) => service.slug === category.service)?.name;
-      if (featured === undefined || name === undefined) throw new Error("Missing released collection");
+      const name = category.name;
+      if (featured === undefined) throw new Error("Missing released collection");
       expect(html).toContain('data-displayed-photo="' + featured.id + '"');
-      expect(html).toContain('href="/services#' + category.service + '"');
+      if (category.service !== null) expect(html).toContain('href="/services#' + category.service + '"');
       expect(html).toContain('href="' + featured.large.src + '"');
       expect(html).toContain(featured.caption);
       expect(galleryMeta({ location: { pathname: path } })).toContainEqual({ title: name + " | Our Work | Osborn Renovations" });
-      // The strip lists every photo, the featured one included; no full-size file is shown inline.
+      // The strip lists every photo, the featured one included; no full-size file is shown inline
+      // (a photo from a small original has one file, which is both its display and its full photo).
+      // A collection of one photo has no strip: the photo is the feature.
+      if (category.photos.length === 1) {
+        expect(html).not.toContain(GALLERY.moreViews);
+        continue;
+      }
       for (const photo of category.photos) {
         expect(html).toContain('src="' + photo.thumbnail.src + '"');
         expect(html).toContain('href="' + photo.large.src + '"');
-        expect(html).not.toContain('src="' + photo.large.src + '"');
+        if (photo.large.src !== photo.photo.src) expect(html).not.toContain('src="' + photo.large.src + '"');
       }
     }
     expect(render(<WorkGallery />, "/work/gallery/unknown")).toContain("Page not found");

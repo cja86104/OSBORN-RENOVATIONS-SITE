@@ -26,6 +26,13 @@ export const test = base.extend<{ pageProblems: string[] }>({
         if (!javaScriptEnabled && request.resourceType() === "script" && reason === "csp") {
           return;
         }
+        // The gallery wall cancels its own photo downloads when the visitor leaves (Chromium reports
+        // net::ERR_ABORTED, WebKit "cancelled"). Only those deliberate cancellations are ignored.
+        const path = new URL(request.url()).pathname;
+        if (request.resourceType() === "fetch" && path.startsWith("/work/gallery/") && path.endsWith(".webp") &&
+          (reason === "net::ERR_ABORTED" || reason === "cancelled")) {
+          return;
+        }
         problems.push(`request failed: ${request.url()} (${reason})`);
       });
       page.on("response", (response) => {

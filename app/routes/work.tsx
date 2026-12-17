@@ -3,7 +3,7 @@ import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
 import { WorkGrid } from "../components/work/WorkGrid.tsx";
-import { PhotoExhibition } from "../components/work/PhotoExhibition.tsx";
+import { Exhibition } from "../components/work/GalleryWall.tsx";
 import { EXHIBITION } from "../content/exhibition.ts";
 import { PROJECTS } from "../content/projects.ts";
 import { WORK_PAGE } from "../content/work.ts";
@@ -23,7 +23,7 @@ export default function Work() {
   const first = EXHIBITION[0];
   return (
     <>
-      {first !== undefined ? <PhotoExhibition category={first} categories={EXHIBITION} indexPage /> : <Surface material="granite" className={styles.band}>
+      {first !== undefined ? <Exhibition category={first} categories={EXHIBITION} indexPage /> : <Surface material="granite" className={styles.band}>
         <div className={`container ${styles.bandContent}`}>
           <Kicker>{WORK_PAGE.kicker}</Kicker>
           <DisplayHeading level={1} size="page">
