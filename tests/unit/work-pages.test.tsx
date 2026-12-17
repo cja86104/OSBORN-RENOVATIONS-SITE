@@ -7,6 +7,9 @@ import type { Photo } from "../../app/content/photos.ts";
 import type { Project } from "../../app/content/projects.ts";
 import WorkProject, { meta as projectMeta } from "../../app/routes/work-project.tsx";
 import Work, { meta as workMeta } from "../../app/routes/work.tsx";
+import WorkGallery, { meta as galleryMeta } from "../../app/routes/work-gallery.tsx";
+import { EXHIBITION } from "../../app/content/exhibition.ts";
+import { SERVICES } from "../../app/content/services.ts";
 
 // Test-only data: describes no real job.
 const PHOTO: Photo = { src: "/work/test/after-720.webp", width: 720, height: 480, alt: "Test after photo" };
@@ -111,6 +114,28 @@ describe("portfolio routes", () => {
   it("render the portfolio page with its heading", () => {
     const Stub = createRoutesStub([{ path: "/work", Component: Work }]);
     expect(renderToString(<Stub initialEntries={["/work"]} />)).toMatch(/<h1[^>]*>Our Work<\/h1>/);
+  });
+
+  it("renders only the explicit feature and full-photo links for each native collection route", () => {
+    for (const category of EXHIBITION) {
+      const path = "/work/gallery/" + category.service;
+      const html = render(<WorkGallery />, path);
+      const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
+      const name = SERVICES.find((service) => service.slug === category.service)?.name;
+      if (featured === undefined || name === undefined) throw new Error("Missing released collection");
+      expect(html).toContain('data-featured-photo="' + featured.id + '"');
+      expect(html).toContain('href="/services#' + category.service + '"');
+      expect(html).toContain('href="' + featured.large.src + '"');
+      expect(html).toContain(featured.caption);
+      expect(galleryMeta({ location: { pathname: path } })).toContainEqual({ title: name + " | Our Work | Osborn Renovations" });
+      for (const photo of category.photos.filter((entry) => entry.id !== featured.id)) {
+        expect(html).toContain('src="' + photo.thumbnail.src + '"');
+        expect(html).toContain('href="' + photo.large.src + '"');
+        expect(html).not.toContain('src="' + photo.large.src + '"');
+      }
+    }
+    expect(render(<WorkGallery />, "/work/gallery/unknown")).toContain("Page not found");
+    expect(galleryMeta({ location: { pathname: "/work/gallery/unknown" } })).toContainEqual({ title: "Page not found" });
   });
 
   it("show the not-found page for an unknown project", () => {

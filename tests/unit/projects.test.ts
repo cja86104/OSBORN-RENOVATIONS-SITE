@@ -55,6 +55,12 @@ describe("project checks", () => {
     }
   });
 
+  it("reserves the gallery segment for the approved exhibition route contract", () => {
+    expect(checkProjects([fixture("gallery")], SERVICE_SLUGS, releasesFor("gallery"))).toContain(
+      "gallery: gallery is reserved for the photographic exhibition",
+    );
+  });
+
   it("rejects an unknown service", () => {
     expect(checkProjects([fixture("a", { services: ["roofing-and-more"] })], SERVICE_SLUGS, releasesFor("a")).join(" ")).toContain(
       "a: unknown service roofing-and-more",

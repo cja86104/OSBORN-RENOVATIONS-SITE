@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { PRIMARY_NAV, availableNavItems } from "../../app/components/navigation/nav-items.ts";
 import { CONTENT_PAGES } from "../../app/content/pages.ts";
+import { EXHIBITION_SERVICE_SLUGS, galleryPath, exhibitionRouteProblems } from "../../app/content/exhibition-routes.ts";
+import { EXHIBITION } from "../../app/content/exhibition.ts";
 import { PROJECTS, type Project, workPaths } from "../../app/content/projects.ts";
 import { PRERENDERED_PATHS, prerenderedPaths } from "../../app/site-routes.ts";
 
@@ -25,12 +27,12 @@ function navLabels(paths: readonly string[]): string[] {
 }
 
 describe("PRERENDERED_PATHS", () => {
-  it("lists home, every content page, the portfolio (once there are projects) and the not-found page", () => {
-    expect(PRERENDERED_PATHS).toEqual(["/", ...CONTENT_PAGES.map((page) => page.path), ...workPaths(PROJECTS), "/404"]);
+  it("lists home, every content page, the approved portfolio and collection pages and the not-found page", () => {
+    expect(PRERENDERED_PATHS).toEqual(["/", ...CONTENT_PAGES.map((page) => page.path), "/work", ...workPaths(PROJECTS).slice(1), ...EXHIBITION_SERVICE_SLUGS.map(galleryPath), "/404"]);
   });
 
   it("follows the project list", () => {
-    expect(PRERENDERED_PATHS).toEqual(prerenderedPaths(PROJECTS));
+    expect(PRERENDERED_PATHS).toEqual(prerenderedPaths(PROJECTS, EXHIBITION_SERVICE_SLUGS));
   });
 
   it("contains no duplicates", () => {
@@ -63,5 +65,24 @@ describe("portfolio publishing", () => {
       "/404",
     ]);
     expect(navLabels(prerenderedPaths([fixture("a")]))).toContain("Our Work");
+  });
+
+  it("publishes standalone gallery collections without inventing projects", () => {
+    expect(prerenderedPaths([], EXHIBITION_SERVICE_SLUGS)).toEqual([
+      ...WITHOUT_PROJECTS.slice(0, -1), "/work", ...EXHIBITION_SERVICE_SLUGS.map(galleryPath), "/404",
+    ]);
+    expect(navLabels(prerenderedPaths([], EXHIBITION_SERVICE_SLUGS))).toContain("Our Work");
+    const combined = prerenderedPaths([fixture("a")], EXHIBITION_SERVICE_SLUGS);
+    expect(combined.filter((path) => path === "/work")).toHaveLength(1);
+    expect(combined).toContain("/work/a");
+    expect(combined).toContain("/work/gallery/kitchens");
+  });
+
+  it("refuses missing, extra, or reordered gallery route slugs", () => {
+    const services = EXHIBITION.map((category) => category.service);
+    expect(exhibitionRouteProblems(EXHIBITION_SERVICE_SLUGS, services)).toEqual([]);
+    for (const wrong of [[], ["unknown", ...services], services.slice(1), [...services].reverse()]) {
+      expect(exhibitionRouteProblems(wrong, services)).not.toEqual([]);
+    }
   });
 });

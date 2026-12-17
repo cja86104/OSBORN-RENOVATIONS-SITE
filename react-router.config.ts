@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Config } from "@react-router/dev/config";
+import { EXHIBITION } from "./app/content/exhibition.ts";
+import { EXHIBITION_SERVICE_SLUGS, exhibitionRouteProblems } from "./app/content/exhibition-routes.ts";
 import { PROJECT_RELEASES } from "./app/content/project-releases.ts";
 import { PROJECTS, assertPublishable } from "./app/content/projects.ts";
 import { SERVICE_EXHIBITS, exhibitPhoto } from "./app/content/service-exhibits.ts";
@@ -8,6 +10,8 @@ import { SERVICES } from "./app/content/services.ts";
 import { PRERENDERED_PATHS } from "./app/site-routes.ts";
 import { IS_REVIEW_BUILD } from "./config/build-mode.ts";
 import { exhibitPhotoProblems } from "./config/check-exhibit-photos.ts";
+import { exhibitionPhotoProblems } from "./config/check-exhibition-photos.ts";
+import { EXHIBITION_RELEASES } from "./config/exhibition-releases.ts";
 import { EXHIBIT_RELEASES } from "./config/service-exhibit-releases.ts";
 import { photoFileProblems } from "./config/check-photos.ts";
 import { finalizeStaticOutput } from "./config/finalize-static-output.ts";
@@ -32,6 +36,15 @@ if (exhibitProblems.length > 0) {
 }
 for (const exhibit of SERVICE_EXHIBITS) {
   exhibitPhoto(exhibit, PROJECTS);
+}
+// P2: standalone exhibition release and exact gallery route eligibility.
+const galleryProblems = exhibitionPhotoProblems(
+  EXHIBITION, EXHIBITION_RELEASES, SERVICES.map((service) => service.slug),
+  "public", assetRegister,
+);
+galleryProblems.push(...exhibitionRouteProblems(EXHIBITION_SERVICE_SLUGS, EXHIBITION.map((category) => category.service)));
+if (galleryProblems.length > 0) {
+  throw new Error(`Exhibition catalog cannot be published:\n${galleryProblems.join("\n")}`);
 }
 
 export default {

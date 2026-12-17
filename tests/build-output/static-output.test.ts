@@ -1,11 +1,15 @@
+import { createHash } from "node:crypto";
 import { access, readFile, readdir, stat } from "node:fs/promises";
 import { gzipSync } from "node:zlib";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ANATOMY, BEATS } from "../../app/content/anatomy.ts";
 import { COMPANY } from "../../app/content/company.ts";
+import { EXHIBITION } from "../../app/content/exhibition.ts";
+import { EXHIBITION_RELEASES } from "../../config/exhibition-releases.ts";
 import { HOME } from "../../app/content/home.ts";
-import { PROJECTS, workPaths } from "../../app/content/projects.ts";
+import { PROJECTS } from "../../app/content/projects.ts";
+import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 // Run through `npm run test:build`, which builds first.
 const CLIENT_DIR = join(import.meta.dirname, "..", "..", "build", "client");
@@ -56,6 +60,99 @@ function readClientFile(path: string): Promise<string> {
 }
 
 describe("static build output", () => {
+  it("publishes exactly the authorized gallery variants and no release metadata", async () => {
+    const files = await listFiles(CLIENT_DIR);
+    const expected = Object.values(EXHIBITION_RELEASES).flatMap((release) => Object.entries(release.files));
+    expect(files.filter((file) => file.startsWith("work/gallery/") && !file.endsWith(".html")).sort()).toEqual(
+      expected.map(([path]) => path.slice(1)).sort(),
+    );
+    for (const [path, digest] of expected) {
+      expect(createHash("sha256").update(await readFile(join(CLIENT_DIR, path))).digest("hex")).toBe(digest);
+    }
+    const forbidden = ["exhibition-ready", ...Object.values(EXHIBITION_RELEASES).map((release) => release.authorization), ...expected.map(([, digest]) => digest)];
+    for (const file of files.filter((file) => /\.(?:js|html|css|json|data)$/.test(file))) {
+      const content = await readClientFile(file);
+      for (const value of forbidden) {
+        expect(content.includes(value), file + " leaks build-only exhibition data").toBe(false);
+      }
+    }
+  });
+
+  it("prerenders the selected photo, honest captions, native collection and full-size links", async () => {
+    for (const [index, category] of EXHIBITION.entries()) {
+      const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
+      if (featured === undefined) throw new Error("Missing feature");
+      const paths = ["work/gallery/" + category.service + "/index.html", ...(index === 0 ? ["work/index.html"] : [])];
+      for (const path of paths) {
+        const html = await readClientFile(path);
+        expect(html).toContain('data-featured-photo="' + featured.id + '"');
+        expect(html).toContain('src="' + featured.photo.src + '"');
+        expect(html).toContain(featured.caption);
+        expect(html).toContain('href="/services#' + category.service + '"');
+        for (const photo of category.photos) {
+          expect(html).toContain('href="' + photo.large.src + '"');
+          expect(html).toContain(photo.caption);
+          if (photo.id !== featured.id) {
+            expect(html).toContain('src="' + photo.thumbnail.src + '"');
+            expect(html).not.toContain('src="' + photo.photo.src + '"');
+            expect(html).not.toContain('src="' + photo.large.src + '"');
+          }
+        }
+        for (const other of EXHIBITION) expect(html).toContain('href="/work/gallery/' + other.service + '"');
+        expect(html).not.toContain('role="slider"');
+      }
+    }
+  });
+
+  it("keeps the gallery out of home media and initial JS while making the real Work nav available", async () => {
+    const home = await readClientFile("index.html");
+    expect(home).toContain('href="/work"');
+    for (const category of EXHIBITION) {
+      for (const photo of category.photos) {
+        expect(home).not.toContain(photo.photo.src);
+        expect(home).not.toContain(photo.caption);
+      }
+    }
+    const chunks = [...new Set([...home.matchAll(/"(\/assets\/[^"]+\.js)"/g)].map((match) => match[1] ?? ""))];
+    for (const path of chunks) {
+      const code = await readClientFile(path.slice(1));
+      for (const category of EXHIBITION) {
+        for (const photo of category.photos) expect(code, path).not.toContain(photo.photo.src);
+      }
+    }
+  });
+
+  it("counts all gallery thumbnails and the largest featured variant within the existing route budgets", async () => {
+    for (const [index, category] of EXHIBITION.entries()) {
+      for (const path of ["work/gallery/" + category.service + "/index.html", ...(index === 0 ? ["work/index.html"] : [])]) {
+        const html = await readClientFile(path);
+        const refs = (pattern: RegExp): string[] => [...new Set([...html.matchAll(pattern)].map((match) => (match[1] ?? "").replace(/^\//, "")))];
+        let javascript = 0;
+        for (const script of refs(/"(\/assets\/[^"]+\.js)"/g)) javascript += gzipSync(await readFile(join(CLIENT_DIR, script))).length;
+        expect(javascript, path + " initial JS gzip").toBeLessThanOrEqual(200 * KIB);
+        const media = new Set([...refs(/<img [^>]*src="([^"]+)"/g), ...refs(/<link rel="icon" href="([^"]+)"/g)]);
+        // Count each responsive image at its largest candidate and all contact-sheet thumbnails,
+        // even when lazy, plus every referenced font and the actual desktop surface textures.
+        const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
+        if (featured === undefined) throw new Error("Missing feature");
+        media.delete(featured.photo.src.slice(1));
+        media.add(featured.large.src.slice(1));
+        for (const sheet of refs(/<link rel="stylesheet" href="([^"]+)"/g)) {
+          const css = await readClientFile(sheet);
+          for (const match of css.matchAll(/url\((\/assets\/[^)]+)\)/g)) {
+            const url = (match[1] ?? "").slice(1);
+            if (url.endsWith(".woff2") ||
+              (/granite-1800-[^/]+\.jpg$/.test(url) && /class="[^"]*material-(?:granite|graphite)/.test(html)) ||
+              (/concrete-1800-[^/]+\.jpg$/.test(url) && /class="[^"]*material-(?:paper|concrete)/.test(html))) media.add(url);
+          }
+        }
+        let bytes = 0;
+        for (const resource of media) bytes += (await stat(join(CLIENT_DIR, resource))).size;
+        expect(bytes, path + " worst-case media including all native thumbnails").toBeLessThanOrEqual(500 * KIB);
+      }
+    }
+  });
+
   it("home is complete static HTML", async () => {
     const html = await readClientFile("index.html");
     expect(html).toMatch(/<h1 class="[^"]*">TEAMWORK MAKES THE DREAM WORK\.<\/h1>/);
@@ -106,7 +203,7 @@ describe("static build output", () => {
 
   it("only published HTML documents are emitted", async () => {
     const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html")).sort();
-    const portfolio = workPaths(PROJECTS).map((path) => `${path.slice(1)}/index.html`);
+    const portfolio = PRERENDERED_PATHS.filter((path) => path.startsWith("/work")).map((path) => `${path.slice(1)}/index.html`);
     expect(htmlFiles).toEqual(
       [
         "404.html",
@@ -365,7 +462,7 @@ describe("static build output", () => {
     ].sort());
   });
 
-  it.runIf(PROJECTS.length === 0)("publishes no portfolio while there are no projects (also the state after the last one is removed)", async () => {
+  it.runIf(PROJECTS.length === 0 && EXHIBITION.length === 0)("publishes no portfolio while there are no projects or gallery collections", async () => {
     expect(await exists(join(CLIENT_DIR, "work"))).toBe(false);
     for (const file of (await listFiles(CLIENT_DIR)).filter((name) => name.endsWith(".html"))) {
       const html = await readClientFile(file);

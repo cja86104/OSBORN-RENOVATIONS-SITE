@@ -76,6 +76,9 @@ export function checkProjects(
     if (!SLUG.test(project.slug)) {
       problem("slug must be lower-case words joined by hyphens");
     }
+    if (project.slug === "gallery") {
+      problem("gallery is reserved for the photographic exhibition");
+    }
     if (blank(project.title)) {
       problem("no title");
     }

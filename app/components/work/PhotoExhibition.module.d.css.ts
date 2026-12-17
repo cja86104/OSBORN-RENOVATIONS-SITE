@@ -1,0 +1,23 @@
+declare const styles: {
+  readonly caption: string;
+  readonly categoryLink: string;
+  readonly collections: string;
+  readonly contactSheet: string;
+  readonly exhibition: string;
+  readonly feature: string;
+  readonly heading: string;
+  readonly intro: string;
+  readonly layout: string;
+  readonly mount: string;
+  readonly primaryImage: string;
+  readonly serviceLink: string;
+  readonly serviceName: string;
+  readonly sheetHeading: string;
+  readonly textLink: string;
+  readonly thumbnailCaption: string;
+  readonly thumbnailLink: string;
+  readonly thumbnailMount: string;
+  readonly thumbnailTitle: string;
+  readonly thumbnails: string;
+};
+export default styles;
