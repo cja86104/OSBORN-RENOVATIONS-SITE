@@ -7,7 +7,6 @@ import {
   Mesh,
   NoColorSpace,
   PerspectiveCamera,
-  Plane,
   PlaneGeometry,
   Raycaster,
   Scene,
@@ -391,11 +390,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
   const startBand = wallBands.find((band) => band.collection === options.initialCollection) ?? wallBands[0];
   let offset = 0;
   let target = 0;
-  let tiltX = 0;
-  let tiltY = 0;
   let pointerX = 0;
   let pointerY = 0;
-  const cursor = new Vector3(999, 999, 0);
+  /** Hover effects follow a mouse only: a finger or pen sliding the wall must only slide it. */
+  let hoverPointer = false;
   let pointerMoved = false;
   let hovered: Tile | null = null;
   /** The photo whose button has keyboard focus, lifted like a hovered one. */
@@ -475,14 +473,12 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
 
   const ray = new Raycaster();
   const ndc = new Vector2();
-  const wallPlane = new Plane(new Vector3(0, 0, 1), 0);
   const pick = (): void => {
     ndc.set(pointerX, pointerY);
     ray.setFromCamera(ndc, camera);
     const hits = ray.intersectObjects(tiles.filter((tile) => tile.current.alpha > 0.5).map((tile) => tile.mesh), false);
     const hit = hits[0]?.object;
     hovered = hit === undefined ? null : tiles.find((tile) => tile.mesh === hit) ?? null;
-    if (ray.ray.intersectPlane(wallPlane, cursor) === null) cursor.set(999, 999, 0);
     canvas.style.cursor = openTile !== null ? "zoom-out" : hovered !== null ? "pointer" : "grab";
   };
 
@@ -512,12 +508,8 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     };
 
     offset = ease(offset, target);
-    tiltX = ease(tiltX, pointerX);
-    tiltY = ease(tiltY, pointerY);
-    if (pointerMoved && openTile === null && drag === null) pick();
+    if (pointerMoved && hoverPointer && openTile === null && drag === null) pick();
     pointerMoved = false;
-    group.rotation.y = tiltX * 0.07;
-    group.rotation.x = -tiltY * 0.045;
     group.position.x = -offset;
 
     const front = frontCollection();
@@ -534,10 +526,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
       let color: number;
       let wash: number;
       if (mode === "wall") {
+        // Only the photo under the mouse (or with keyboard focus) comes forward; nothing else moves.
         const lifted = tile === hovered || tile === focused;
         const inFront = tile.photo.collection === front || lifted;
-        const distance = Math.hypot(place.x - offset - cursor.x, place.y - cursor.y);
-        z = 0.55 * Math.exp((-distance * distance) / 1.6) + (lifted ? 0.45 : 0);
+        z = lifted ? 0.3 : 0;
         color = inFront ? 1 : 0;
         wash = inFront ? 0 : 0.62;
       } else {
@@ -675,11 +667,14 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
   };
   const onPointerMove = (event: PointerEvent): void => {
     if (activePointer !== null && event.pointerId !== activePointer) return;
+    hoverPointer = event.pointerType === "mouse";
     pointAt(event);
     if (drag !== null) {
       const dx = event.clientX - drag.last;
       drag.last = event.clientX;
       drag.distance += Math.abs(dx);
+      // A real drag, not a click: nothing stays lifted while the wall slides.
+      if (drag.distance >= 8) hovered = null;
       nudge((-dx * viewAt(CAMERA_Z).w * 1.2) / width);
     }
     redraw();
@@ -724,10 +719,7 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     drag = null;
   };
   const onPointerLeave = (): void => {
-    pointerX = 0;
-    pointerY = 0;
     hovered = null;
-    cursor.set(999, 999, 0);
     redraw();
   };
   canvas.addEventListener("wheel", onWheel, { passive: false });

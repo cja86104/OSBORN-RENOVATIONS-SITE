@@ -197,6 +197,29 @@ test.describe("on a desktop", () => {
     await expect(page).toHaveURL("/work");
   });
 
+  test("hovering a photo moves no other photo, on the wall or in the filmstrip", async ({ page }) => {
+    await openWall(page);
+    for (const mode of [WALL.wall, WALL.reel]) {
+      await page.getByRole("button", { name: mode, exact: true }).click();
+      // Measured after the click, which may scroll the page.
+      await stage(page).scrollIntoViewIfNeeded();
+      const box = await stage(page).boundingBox();
+      if (box === null) throw new Error("wall not laid out");
+      // The left quarter of the wall (its part on screen), away from the pointer and the label.
+      const top = Math.max(box.y, 0);
+      const farSide = { x: box.x, y: top, width: box.width * 0.25, height: box.height * 0.6 };
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height + 40);
+      await page.waitForLoadState("networkidle");
+      await page.waitForTimeout(1500);
+      const before = await page.screenshot({ clip: farSide });
+      // Rest the mouse on a photo on the right-hand side.
+      await page.mouse.move(box.x + box.width * 0.72, top + box.height * 0.35, { steps: 8 });
+      await page.waitForTimeout(1500);
+      const after = await page.screenshot({ clip: farSide });
+      expect(after.equals(before), mode).toBe(true);
+    }
+  });
+
   test("a right-click on a photo does not open it", async ({ page }) => {
     await openWall(page);
     await page.waitForTimeout(1500);
@@ -388,6 +411,28 @@ test.describe("on a touch screen wide enough for the wall", () => {
     const target = await firstPhotoOnScreen(page);
     await page.touchscreen.tap(target.x, target.y);
     await expect(card(page)).toHaveAttribute("data-wall-card", target.id);
+  });
+
+  test("a one-finger slide only slides the wall: no zoom, no photo opened", async ({ page, isMobile, browserName }) => {
+    test.skip(isMobile || browserName !== "chromium", "Real touch input is sent through Chromium.");
+    await openWall(page);
+    await stage(page).scrollIntoViewIfNeeded();
+    const box = await stage(page).boundingBox();
+    if (box === null) throw new Error("wall not laid out");
+    const cdp = await page.context().newCDPSession(page);
+    const y = Math.max(box.y, 0) + box.height * 0.4;
+    const touch = async (type: "touchStart" | "touchMove" | "touchEnd", x: number): Promise<void> => {
+      await cdp.send("Input.dispatchTouchEvent", { type, touchPoints: type === "touchEnd" ? [] : [{ x, y, id: 1 }] });
+    };
+    await expect(async () => {
+      // Slide right to left across most of the wall, a step at a time.
+      await touch("touchStart", box.x + box.width * 0.85);
+      for (let step = 1; step <= 20; step += 1) await touch("touchMove", box.x + box.width * (0.85 - step * 0.035));
+      await touch("touchEnd", 0);
+      await expect(label(page)).toContainText(collection("bathrooms").name, { timeout: 1000 });
+    }).toPass({ timeout: 15000 });
+    expect(await page.evaluate(() => window.visualViewport?.scale ?? 1)).toBe(1);
+    await expect(card(page)).toHaveCount(0);
   });
 });
 
