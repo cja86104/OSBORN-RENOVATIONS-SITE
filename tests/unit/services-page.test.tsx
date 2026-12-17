@@ -55,10 +55,20 @@ describe("services page", () => {
       expect(html).toContain(`href="#division-${id}"`);
     }
     for (const service of SERVICES) {
-      expect(html, service.name).toContain(`>${escapeHtml(service.name)}</h3>`);
+      expect(html, service.name).toContain(`href="#${service.slug}"`);
+      expect(html, service.name).toContain(`>${escapeHtml(service.name)}</span>`);
       expect(html, service.name).toContain(escapeHtml(service.summary));
       expect(html, service.slug).toContain(`id="${service.slug}"`);
     }
+  });
+
+  it("prerenders one complete lead board and all service reading alternatives", () => {
+    const html = render();
+    expect(html.match(/data-specimen-board=""/g)).toHaveLength(1);
+    expect(html).toContain('data-specimen="bathrooms"');
+    expect(html.match(/data-detail-for="/g)).toHaveLength(17);
+    expect(html).toContain("Roof and envelope");
+    expect(html).toContain("Shower and tile");
   });
 
   it("gives new homes and the three systems trades their own section to link to", () => {

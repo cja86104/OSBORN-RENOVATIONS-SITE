@@ -2,11 +2,10 @@ import { projectSpecimen, type Specimen } from "../../detail-room/geometry.ts";
 import { Surface } from "../ui/Surface.tsx";
 import styles from "./ServiceSpecimen.module.css";
 
-export function ServiceSpecimen({ specimen }: { specimen: Specimen }) {
+function SpecimenBoard({ specimen }: { specimen: Specimen }) {
   const { faces, markers } = projectSpecimen(specimen);
   return (
-    <figure className={styles.figure} data-specimen={specimen.slug}>
-      <Surface material="graphite" as="div" className={styles.mount}>
+    <Surface material="graphite" as="div" className={styles.mount}>
         <div className={styles.board} data-specimen-board="" aria-hidden="true">
           {faces.map((face) => (
             <span key={face.id + "-" + face.face} className={styles.face}
@@ -26,7 +25,22 @@ export function ServiceSpecimen({ specimen }: { specimen: Specimen }) {
               style={{ left: String(marker.x) + "%", top: String(marker.y) + "%" }}>{marker.number}</span>
           ))}
         </div>
-      </Surface>
+    </Surface>
+  );
+}
+
+interface ServiceSpecimenProps {
+  readonly specimen: Specimen;
+  readonly showBoard?: boolean;
+  readonly compact?: boolean;
+}
+
+/** The same authored board and text as review. Only the selected public service projects faces. */
+export function ServiceSpecimen({ specimen, showBoard = true, compact = false }: ServiceSpecimenProps) {
+  return (
+    <figure className={[styles.figure, compact ? styles.compact : "", !showBoard ? styles.textOnly : ""].filter(Boolean).join(" ")}
+      data-specimen={showBoard ? specimen.slug : undefined}>
+      {showBoard && <SpecimenBoard specimen={specimen} />}
       <ol className={styles.callouts}>
         {specimen.callouts.map((callout, index) => (
           <li key={callout.partId} className={styles.callout}>
@@ -38,7 +52,7 @@ export function ServiceSpecimen({ specimen }: { specimen: Specimen }) {
           </li>
         ))}
       </ol>
-      <figcaption className={styles.caption}>Illustration, not an Osborn project · Schematic, not to scale</figcaption>
+      <figcaption className={styles.caption}>{showBoard ? "Illustration, not an Osborn project · Schematic, not to scale" : "Illustrative details, not an Osborn project."}</figcaption>
     </figure>
   );
 }

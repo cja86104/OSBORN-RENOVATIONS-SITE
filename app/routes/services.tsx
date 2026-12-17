@@ -1,4 +1,5 @@
 import type { MetaDescriptor } from "react-router";
+import { DetailRoom } from "../components/services/DetailRoom.tsx";
 import { ContactBlock } from "../components/content/ContactBlock.tsx";
 import { DisplayHeading } from "../components/ui/DisplayHeading.tsx";
 import { Kicker } from "../components/ui/Kicker.tsx";
@@ -47,21 +48,7 @@ export default function Services() {
         </div>
       </Surface>
 
-      {SERVICE_DIVISIONS.map((division, index) => (
-        <Surface key={division.id} id={`division-${division.id}`} material={index % 2 === 0 ? "paper" : "concrete"} className={styles.division}>
-          <div className={`container ${styles.divisionGrid}`}>
-            <h2 className={styles.divisionName}>{division.name}</h2>
-            <div className={styles.serviceSchedule}>
-              {division.services.map((service) => (
-                <article key={service.slug} id={service.slug} className={styles.service}>
-                  <h3 className={styles.name}>{service.name}</h3>
-                  <p className={styles.summary}>{service.summary}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Surface>
-      ))}
+      <DetailRoom />
 
       <Surface material="graphite" className={`${styles.section} ${styles.contactSection}`}>
         <div className={`container ${styles.stack}`}>

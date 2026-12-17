@@ -58,3 +58,7 @@ The ignored wrappers serve the already-built folders with the repository's stati
 - **Next:** only after Chris approves, Section 3 can connect the existing service schedule and selected specimen with native fallback, history, mobile inline reading and measured production performance. Nothing in this section authorizes deployment.
 
 Open http://127.0.0.1:4174/review/detail-room after running npm run build:review and node tests/e2e/serve.ts build-review/client 4174. Use a fourth argument of 0.0.0.0 and the computer's LAN IP in the URL for a physical phone on the same Wi-Fi.
+
+## Follow-up, 17 December 2026
+
+Chris directed continuing to Section 3. The catalog/visual direction is accepted to proceed; physical iPhone Safari, Vercel and formal review were not thereby confirmed. Public integration is documented separately in docs/DETAIL-ROOM-SECTION-03.md.

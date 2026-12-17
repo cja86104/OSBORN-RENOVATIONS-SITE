@@ -101,58 +101,6 @@
   transform: rotate(45deg);
 }
 
-.division {
-  padding-block: var(--space-7);
-  border-bottom: 1px solid var(--surface-rule);
-  scroll-margin-block-start: var(--space-3);
-}
-
-.divisionGrid {
-  display: grid;
-  align-items: start;
-  gap: var(--space-5);
-}
-
-.divisionName {
-  max-width: 11ch;
-  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
-  line-height: 1.05;
-  text-wrap: balance;
-}
-
-.serviceSchedule {
-  display: grid;
-  min-width: 0;
-  border-top: 2px solid var(--surface-control);
-}
-
-.service {
-  display: grid;
-  align-items: start;
-  gap: var(--space-2);
-  padding-block: var(--space-5);
-  padding-inline: var(--space-3);
-  border-bottom: 1px solid var(--surface-rule);
-  border-inline-start: 3px solid transparent;
-  scroll-margin-block-start: var(--space-3);
-}
-
-.service:target {
-  border-inline-start-color: var(--surface-control);
-  outline: 1px solid var(--surface-control);
-  outline-offset: -1px;
-}
-
-.name {
-  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
-  line-height: 1.1;
-}
-
-.summary {
-  max-width: 55ch;
-  margin: 0;
-}
-
 .section {
   padding-block: var(--space-8);
 }
@@ -165,13 +113,6 @@
 
 .contactSection {
   border-top: 1px solid var(--surface-rule);
-}
-
-@media (min-width: 48em) {
-  .service {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    gap: var(--space-5);
-  }
 }
 
 @media (min-width: 64em) {
@@ -191,10 +132,5 @@
   .plateLink {
     min-height: 4.5rem;
     padding-inline: var(--space-5);
-  }
-
-  .divisionGrid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2.7fr);
-    gap: var(--space-7);
   }
 }

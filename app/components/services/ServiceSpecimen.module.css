@@ -225,3 +225,38 @@
     padding: var(--space-1);
   }
 }
+
+/* The public specification panel is narrower than the full-width review board. */
+.compact,
+.textOnly {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.compact .mount,
+.compact .caption,
+.compact .callouts,
+.textOnly .caption,
+.textOnly .callouts {
+  grid-column: 1;
+}
+
+.compact .callouts,
+.textOnly .callouts {
+  grid-row: 3;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.textOnly .caption {
+  grid-row: 1;
+}
+
+.textOnly .callouts {
+  grid-row: 2;
+}
+
+@media (max-width: 40em) {
+  .compact .callouts,
+  .textOnly .callouts {
+    grid-template-columns: 1fr;
+  }
+}

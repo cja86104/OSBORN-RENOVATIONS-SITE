@@ -16,9 +16,9 @@ Develop the visual vocabulary and distinctive, accurate specimen/callout content
 
 **Section 2B - Remaining specimens (authorized 17 December 2026 after Chris approved the direction):** Author the remaining fourteen unique service assemblies using the approved direction; verify complete 17-service coverage and review each model/callout. No public integration until Section 3 is authorized. Chris also requested fresh homepage and Services opening copy, describing Carlisle, PA, and the surrounding areas without staffing details. Keep the exact verified radius, intake, structured data, and all unrelated copy/layout intact; align the Services metadata with the new public wording. See docs/DETAIL-ROOM-SECTION-02B.md.
 
-## Section 3 — Interactive specification book (proposed; not authorized yet)
+## Section 3 — Interactive specification book (authorized 17 December 2026)
 
-Connect the specimen, service list, division navigation and verified details to one selection; ensure native direct links and back/forward resolve the correct service. Desktop uses a composed specification panel, mobile expands inline. Deliberate interruptible motion only; keyboard and no-script equivalence. Do not alter existing homepage/gallery architecture.
+Chris said continue following Section 2B. Connect the canonical specimen, schedule, division navigation and verified details through native fragments. First select the appropriate service for each division, direct link and history entry. On desktop a shared plot is beside the active division's schedule; on phones, the very same panel follows the selected service. Prerender the lead board only, retain all 68 explanations in HTML and project only the selected assembly from route-local data. No animation loop, waiting or new renderer. Test keyboard, no-script, reduced motion, reflow, every service, existing routes and first-download budgets. Do not alter existing homepage/gallery architecture. See docs/DETAIL-ROOM-SECTION-03.md; stop for acceptance before Section 4.
 
 ## Section 4 — Release review (proposed; not authorized yet)
 

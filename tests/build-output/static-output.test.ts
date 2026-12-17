@@ -181,6 +181,13 @@ describe("static build output", () => {
       expect(html.match(new RegExp(`<article[^>]*id="${service.slug}"`, "g")), service.slug).toHaveLength(1);
       expect(html).toContain(service.summary);
     }
+    // Section 3 publishes only the lead face tree in the static response. All services retain
+    // their actual summaries and four reading alternatives; other geometry is projected on selection.
+    expect(html.match(/data-specimen-board=""/g)).toHaveLength(1);
+    expect(html).toContain('data-specimen="bathrooms"');
+    expect(html.match(/data-detail-for="/g)).toHaveLength(SERVICES.length);
+    for (const service of SERVICES) expect(html).toContain(`data-detail-for="${service.slug}"`);
+    expect(html).not.toContain("<canvas");
     const pending = refs(/"(\/assets\/[^"]+\.js)"/g);
     const initial = new Set<string>();
     let javascript = 0;
@@ -413,7 +420,9 @@ describe("static build output", () => {
       expect(content.includes("review/work"), `${file} mentions review/work`).toBe(false);
       expect(content.includes("review/detail-room"), `${file} mentions review/detail-room`).toBe(false);
       expect(content.includes("Detail Room specimen review"), `${file} includes specimen review content`).toBe(false);
-      expect(content.includes("data-specimen-board"), `${file} includes specimen geometry`).toBe(false);
+      if (file.endsWith(".html") && file !== "services/index.html") {
+        expect(content.includes("data-specimen-board"), `${file} includes a public specimen outside Services`).toBe(false);
+      }
     }
   });
 

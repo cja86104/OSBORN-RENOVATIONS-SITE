@@ -1,14 +1,10 @@
 declare const styles: {
   readonly chevron: string;
   readonly contactSection: string;
-  readonly division: string;
-  readonly divisionGrid: string;
   readonly divisionIndex: string;
-  readonly divisionName: string;
   readonly headline: string;
   readonly indexLabel: string;
   readonly intro: string;
-  readonly name: string;
   readonly opening: string;
   readonly openingCopy: string;
   readonly openingGrid: string;
@@ -18,9 +14,6 @@ declare const styles: {
   readonly plateName: string;
   readonly plates: string;
   readonly section: string;
-  readonly service: string;
-  readonly serviceSchedule: string;
   readonly stack: string;
-  readonly summary: string;
 };
 export default styles;

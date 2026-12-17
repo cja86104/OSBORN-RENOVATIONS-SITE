@@ -1,0 +1,232 @@
+.division {
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--surface-rule);
+  scroll-margin-block-start: var(--space-3);
+}
+
+.divisionName {
+  margin-bottom: var(--space-5);
+  font-size: clamp(2.25rem, 4.5vw, 3.75rem);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.schedule {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+  border-top: 2px solid var(--surface-control);
+}
+
+.service {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-3);
+  border-inline-start: 3px solid transparent;
+  border-bottom: 1px solid var(--surface-rule);
+  scroll-margin-block-start: var(--space-3);
+}
+
+.name {
+  font-size: clamp(1.375rem, 2.4vw, 1.875rem);
+  line-height: 1.1;
+}
+
+.serviceLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--tap-target);
+  padding-block: var(--space-2);
+  text-decoration: none;
+}
+
+.serviceLink > span:first-child {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.serviceLink:hover > span:first-child,
+.serviceLink:focus-visible > span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.chevron {
+  flex: none;
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-inline-end: var(--space-1);
+  border-inline-end: 2px solid currentColor;
+  border-block-end: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.summary {
+  max-width: 55ch;
+  margin: 0 0 var(--space-2);
+}
+
+.detail {
+  min-width: 0;
+  padding-block: var(--space-4) var(--space-5);
+  border-bottom: 1px solid var(--surface-rule);
+}
+
+/* The browser updates :target before it scrolls. Prefer that native layout, including
+   when JavaScript is enabled, so the preceding panel collapses before the anchor jump.
+   React's location attributes cover Router navigation and browsers without :has. */
+:where(.room[data-enhanced]) .detail {
+  display: none;
+}
+
+:where(.room[data-enhanced] .service[data-selected]) + .detail {
+  display: block;
+}
+
+:where(.room[data-enhanced]) .service[data-selected] {
+  border-inline-start-color: var(--surface-control);
+  outline: 1px solid var(--surface-control);
+  outline-offset: -1px;
+}
+
+:where(.room[data-enhanced] .service[data-selected]) .chevron {
+  transform: none;
+  border-color: transparent;
+  background-color: currentColor;
+}
+
+@supports selector(:has(*)) {
+  :where(.room:not([data-enhanced]), .room:not([data-stale-target]):has(.division:target, .service:target)) .detail {
+    display: none;
+  }
+
+  :where(
+    .room:not([data-enhanced]):not(:has(.division:target, .service:target)) .division:first-child .service:first-child,
+    .room:not([data-stale-target]) .division:target .service:first-child,
+    .room:not([data-stale-target]) .service:target
+  ) + .detail {
+    display: block;
+  }
+
+  :where(.room:not([data-stale-target]):has(.division:target, .service:target)) .service[data-selected] {
+    border-inline-start-color: transparent;
+    outline: none;
+  }
+
+  :where(.room:not([data-stale-target]):has(.division:target, .service:target) .service[data-selected]) .chevron {
+    transform: rotate(45deg);
+    border-color: currentColor;
+    border-block-start: 0;
+    border-inline-start: 0;
+    background-color: transparent;
+  }
+
+  :where(
+    .room:not([data-enhanced]):not(:has(.division:target, .service:target)) .division:first-child,
+    .room:not([data-stale-target]) .division:target
+  ) .service:first-child,
+  :where(.room:not([data-stale-target])) .service:target {
+    border-inline-start-color: var(--surface-control);
+    outline: 1px solid var(--surface-control);
+    outline-offset: -1px;
+  }
+
+  :where(
+    .room:not([data-enhanced]):not(:has(.division:target, .service:target)) .division:first-child .service:first-child,
+    .room:not([data-stale-target]) .division:target .service:first-child,
+    .room:not([data-stale-target]) .service:target
+  ) .chevron {
+    transform: none;
+    border-color: transparent;
+    background-color: currentColor;
+  }
+}
+
+@media (min-width: 48em) {
+  .service {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: var(--space-5);
+    align-items: center;
+  }
+
+  .summary {
+    margin: 0;
+  }
+}
+
+/* One shared plot on the right, with the native service schedule on the left.
+   The exact same panel follows its selected article in mobile document order. */
+@media (min-width: 64em) {
+  .schedule {
+    grid-template-columns: var(--detail-columns, minmax(0, 1fr));
+    grid-template-rows: var(--detail-rows, none);
+    column-gap: var(--detail-gap, 0);
+  }
+
+  .service {
+    grid-column: var(--rail-column, auto);
+    grid-template-columns: var(--rail-columns, minmax(0, 2fr) minmax(0, 3fr));
+    gap: var(--rail-gap, var(--space-5));
+  }
+
+  .detail {
+    grid-column: var(--panel-column, auto);
+    padding-block-start: var(--panel-padding, var(--space-4));
+    border-bottom-width: var(--panel-border, 1px);
+  }
+
+  .schedule[data-active] {
+    --detail-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+    --detail-rows: repeat(var(--service-count), min-content) 1fr;
+    --detail-gap: var(--space-6);
+    --rail-column: 1;
+    --rail-columns: minmax(0, 1fr);
+    --rail-gap: var(--space-2);
+    --panel-column: 2;
+    --panel-padding: var(--space-3);
+    --panel-border: 0;
+  }
+
+  /* Start the board beside its own row, rather than above long schedules when
+     visitors arrive directly at a later service. The last explicit row gives the
+     panel room to grow without stretching the service rows. */
+  .schedule[data-active] .detail {
+    grid-row: var(--service-row) / -1;
+  }
+
+  @supports selector(:has(*)) {
+    .detail {
+      grid-row: var(--service-row) / -1;
+    }
+
+    /* Clear the old panel layout immediately when a new native target is selected. */
+    .room:not([data-stale-target]):has(.division:target, .service:target) .division:not(:target) .schedule:not(:has(.service:target)) {
+      --detail-columns: minmax(0, 1fr);
+      --detail-rows: none;
+      --detail-gap: 0;
+      --rail-column: auto;
+      --rail-columns: minmax(0, 2fr) minmax(0, 3fr);
+      --rail-gap: var(--space-5);
+      --panel-column: auto;
+      --panel-padding: var(--space-4);
+      --panel-border: 1px;
+    }
+
+    .room:not([data-enhanced]):not(:has(.division:target, .service:target)) .division:first-child .schedule,
+    .room:not([data-stale-target]) .division:target .schedule,
+    .room:not([data-stale-target]) .schedule:has(.service:target) {
+      --detail-columns: minmax(0, 1fr) minmax(0, 2.25fr);
+      --detail-rows: repeat(var(--service-count), min-content) 1fr;
+      --detail-gap: var(--space-6);
+      --rail-column: 1;
+      --rail-columns: minmax(0, 1fr);
+      --rail-gap: var(--space-2);
+      --panel-column: 2;
+      --panel-padding: var(--space-3);
+      --panel-border: 0;
+    }
+  }
+}
