@@ -24,16 +24,29 @@ export interface GalleryCopy {
   readonly moreViews: string;
   readonly openFullPhoto: string;
   readonly exploreService: string;
+  readonly previous: string;
+  readonly next: string;
+  readonly tryAgain: string;
+  readonly photoFailed: string;
 }
 
 export const GALLERY: GalleryCopy = {
   kicker: "Osborn in the Making",
   intro: "Explore real Osborn Renovations photography, organized by service.",
   collectionsLabel: "Photo collections",
-  moreViews: "More views",
+  moreViews: "Photos in this collection",
   openFullPhoto: "Open full photograph",
   exploreService: "Explore this service",
+  previous: "Previous",
+  next: "Next",
+  tryAgain: "Try again",
+  photoFailed: "This photograph didn't load.",
 };
+
+/** A photo's place in its collection, shown between Previous and Next and announced on change. */
+export function galleryPosition(index: number, total: number): string {
+  return `Photo ${String(index)} of ${String(total)}`;
+}
 
 /** Page title of one collection, named after its verified service. */
 export function galleryCategoryTitle(serviceName: string): string {

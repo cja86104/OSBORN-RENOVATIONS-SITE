@@ -85,15 +85,16 @@ describe("static build output", () => {
       const paths = ["work/gallery/" + category.service + "/index.html", ...(index === 0 ? ["work/index.html"] : [])];
       for (const path of paths) {
         const html = await readClientFile(path);
-        expect(html).toContain('data-featured-photo="' + featured.id + '"');
+        expect(html).toContain('data-displayed-photo="' + featured.id + '"');
         expect(html).toContain('src="' + featured.photo.src + '"');
         expect(html).toContain(featured.caption);
         expect(html).toContain('href="/services#' + category.service + '"');
         for (const photo of category.photos) {
           expect(html).toContain('href="' + photo.large.src + '"');
           expect(html).toContain(photo.caption);
+          // The strip shows every photo, the current one included; only the featured photo is shown large.
+          expect(html).toContain('src="' + photo.thumbnail.src + '"');
           if (photo.id !== featured.id) {
-            expect(html).toContain('src="' + photo.thumbnail.src + '"');
             expect(html).not.toContain('src="' + photo.photo.src + '"');
             expect(html).not.toContain('src="' + photo.large.src + '"');
           }

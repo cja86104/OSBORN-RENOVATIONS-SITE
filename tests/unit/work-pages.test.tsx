@@ -123,12 +123,13 @@ describe("portfolio routes", () => {
       const featured = category.photos.find((photo) => photo.id === category.featuredPhotoId);
       const name = SERVICES.find((service) => service.slug === category.service)?.name;
       if (featured === undefined || name === undefined) throw new Error("Missing released collection");
-      expect(html).toContain('data-featured-photo="' + featured.id + '"');
+      expect(html).toContain('data-displayed-photo="' + featured.id + '"');
       expect(html).toContain('href="/services#' + category.service + '"');
       expect(html).toContain('href="' + featured.large.src + '"');
       expect(html).toContain(featured.caption);
       expect(galleryMeta({ location: { pathname: path } })).toContainEqual({ title: name + " | Our Work | Osborn Renovations" });
-      for (const photo of category.photos.filter((entry) => entry.id !== featured.id)) {
+      // The strip lists every photo, the featured one included; no full-size file is shown inline.
+      for (const photo of category.photos) {
         expect(html).toContain('src="' + photo.thumbnail.src + '"');
         expect(html).toContain('href="' + photo.large.src + '"');
         expect(html).not.toContain('src="' + photo.large.src + '"');

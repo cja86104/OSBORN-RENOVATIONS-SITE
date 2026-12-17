@@ -186,6 +186,12 @@
   border-color: var(--surface-control);
 }
 
+/* The photo shown large: the same current marker as the collection links. */
+.thumbnailLink[aria-current] {
+  border-color: var(--on-surface);
+  box-shadow: inset 0 -4px 0 var(--on-surface);
+}
+
 .thumbnailMount {
   aspect-ratio: 4 / 3;
   display: grid;
@@ -241,4 +247,57 @@
   .mount[data-orientation="portrait"] {
     max-height: 72svh;
   }
+}
+
+/* Previous, the photo's place in the collection and Next. Shown only once the page's script runs. */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.control {
+  min-width: var(--tap-target);
+  min-height: var(--tap-target);
+  padding-inline: var(--space-4);
+  border: 1px solid var(--surface-control);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.control:hover:not(:disabled) {
+  border-color: var(--on-surface);
+}
+
+.control:disabled {
+  border-color: var(--surface-rule);
+  color: var(--on-surface-muted);
+  cursor: not-allowed;
+}
+
+.position {
+  color: var(--on-surface-muted);
+}
+
+/* Shown in the mount, on its recess, when the chosen photo does not load. */
+.failure {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  text-align: center;
+}
+
+/* Read by screen readers only: which photo is now shown. */
+.status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

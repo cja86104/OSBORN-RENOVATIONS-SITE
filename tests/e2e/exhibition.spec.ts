@@ -50,7 +50,7 @@ test("the work index shows the first collection as the current item of the set",
   await expect(current).toHaveCount(1);
   await expect(current).toHaveAttribute("aria-current", "true");
   await expect(current).toHaveAttribute("href", "/work/gallery/" + category.service);
-  await expect(page.locator(`[data-featured-photo="${category.featuredPhotoId}"]`)).toBeVisible();
+  await expect(page.locator(`[data-displayed-photo="${category.featuredPhotoId}"]`)).toBeVisible();
   await expectNoHorizontalOverflow(page);
 });
 
@@ -67,8 +67,10 @@ for (const category of EXHIBITION) {
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute("aria-current", "page");
     await expect(current).toHaveAttribute("href", "/work/gallery/" + category.service);
-    await expect(page.locator(`[data-featured-photo="${featured.id}"]`)).toBeVisible();
-    await expect(page.getByText(featured.caption)).toBeVisible();
+    await expect(page.locator(`[data-displayed-photo="${featured.id}"]`)).toBeVisible();
+    // The caption under the large photo; the strip repeats it for the current photo.
+    await expect(page.locator("[data-displayed-photo] figcaption").getByText(featured.caption, { exact: true })).toBeVisible();
+    await expect(page.locator("[data-displayed-photo] figcaption a").first()).toHaveAttribute("href", featured.large.src);
     await expect(page.locator("main").getByRole("link", { name: "Explore this service" })).toHaveAttribute(
       "href",
       "/services#" + category.service,
@@ -80,13 +82,15 @@ for (const category of EXHIBITION) {
     const allowed = new Set([
       featured.photo.src,
       featured.large.src,
-      ...category.photos.filter((photo) => photo.id !== featured.id).map((photo) => photo.thumbnail.src),
+      ...category.photos.map((photo) => photo.thumbnail.src),
     ]);
     expect(requests.filter((path) => !allowed.has(path))).toEqual([]);
 
-    for (const photo of category.photos.filter((entry) => entry.id !== featured.id)) {
+    for (const photo of category.photos) {
       await expectDecoded(page, photo.thumbnail.src);
-      await expect(page.locator(`main a[href="${photo.large.src}"]`)).toBeVisible();
+      const stripLink = page.locator(`a[data-photo-id="${photo.id}"]`);
+      await expect(stripLink).toBeVisible();
+      await expect(stripLink).toHaveAttribute("href", photo.large.src);
     }
     for (const photo of category.photos) {
       for (const variant of [photo.thumbnail, photo.photo, photo.large]) {
@@ -107,7 +111,7 @@ test("collection links switch collections natively and back returns to the previ
   await page.getByRole("navigation", { name: "Photo collections" }).getByRole("link", { name: serviceName(to), exact: true }).click();
   await expect(page).toHaveURL("/work/gallery/" + to.service);
   await expect(page.getByRole("heading", { level: 1, name: serviceName(to) })).toBeVisible();
-  await expect(page.locator(`[data-featured-photo="${to.featuredPhotoId}"]`)).toBeVisible();
+  await expect(page.locator(`[data-displayed-photo="${to.featuredPhotoId}"]`)).toBeVisible();
   await expect(page.getByRole("navigation", { name: "Photo collections" }).locator('a[aria-current="page"]')).toHaveAttribute(
     "href",
     "/work/gallery/" + to.service,
@@ -115,7 +119,7 @@ test("collection links switch collections natively and back returns to the previ
   await page.goBack();
   await expect(page).toHaveURL("/work/gallery/" + from.service);
   await expect(page.getByRole("heading", { level: 1, name: serviceName(from) })).toBeVisible();
-  await expect(page.locator(`[data-featured-photo="${from.featuredPhotoId}"]`)).toBeVisible();
+  await expect(page.locator(`[data-displayed-photo="${from.featuredPhotoId}"]`)).toBeVisible();
 });
 
 test.describe("without scripts", () => {
@@ -131,17 +135,19 @@ test.describe("without scripts", () => {
     await expect(page.getByRole("heading", { level: 1, name: serviceName(to) })).toBeVisible();
     await expect(page.locator(`main img[src="${featuredPhoto(to).photo.src}"]`)).toBeVisible();
     for (const photo of to.photos) {
-      await expect(page.locator(`main a[href="${photo.large.src}"]`)).toBeVisible();
+      const stripLink = page.locator(`a[data-photo-id="${photo.id}"]`);
+      await expect(stripLink).toBeVisible();
+      await expect(stripLink).toHaveAttribute("href", photo.large.src);
     }
     await page.getByRole("link", { name: "Osborn in the Making", exact: true }).click();
     await expect(page).toHaveURL("/work");
   });
 });
 
-test("every gallery link, including the way back to /work, meets the 44px touch target", async ({ page }) => {
+test("every gallery link and button, including the way back to /work, meets the 44px touch target", async ({ page }) => {
   const category = firstCategory();
   await page.goto("/work/gallery/" + category.service);
-  const links = page.locator("main a");
+  const links = page.locator("main a, main button");
   const count = await links.count();
   expect(count).toBeGreaterThan(0);
   for (let index = 0; index < count; index += 1) {

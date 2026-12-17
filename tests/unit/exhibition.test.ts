@@ -34,7 +34,7 @@ describe("P2 exhibition catalog", () => {
       const path = join(entry.parentPath, entry.name);
       const source = readFileSync(path, "utf8");
       expect(source, path).not.toMatch(/exhibition-releases|exhibition-ready|REL-2026-0(?:0[4-9]|1[0-6])/);
-      if (!["exhibition.ts", "work.tsx", "work-gallery.tsx", "PhotoExhibition.tsx"].includes(entry.name)) {
+      if (!["exhibition.ts", "work.tsx", "work-gallery.tsx", "PhotoExhibition.tsx", "filmstrip.ts"].includes(entry.name)) {
         expect(source, path).not.toMatch(/(?:content\/exhibition|from ["']\.\/exhibition)\.ts/);
       }
     }
