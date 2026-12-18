@@ -45,3 +45,7 @@ Labels, captions and alt text for the new photos, written from what each photo v
 ## Full photograph correction (18 December 2026)
 
 Chris paused the Services release review to repair the raw-image navigation on desktop and mobile. A normal Open full photograph click now uses the shared native modal, with the released largest derivative, a visible 44px-or-larger Close photograph control, Escape, and return focus to the trigger. The underlying wall photo or viewer selection remains unchanged; the original native link remains for no-script and modifier navigation. No new imagery, dependency or route. See docs/GALLERY-FULL-PHOTO-CORRECTION.md.
+
+## Hover regression correction (18 December 2026)
+
+Chris authorized fixing the Filmstrip hover finding from the full-photo correction. Preserve the actual mode transition, layout, texture streaming and pointer behavior. The canvas now reports the actual draw lifecycle as data-wall-motion="pending" or "settled"; pending work stays pending even below the viewport or before shader compilation. The browser check waits for the renderer to settle before sampling and hovers a position derived from the existing tile/camera layout. It requires a real nearby photo change and pixel-identical untouched region in both modes. See docs/GALLERY-HOVER-CORRECTION.md. Section 4 remains paused.

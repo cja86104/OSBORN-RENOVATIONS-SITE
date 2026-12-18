@@ -328,6 +328,8 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   const canvas = renderer.domElement;
   canvas.setAttribute("aria-hidden", "true");
+  // The actual render lifecycle, not a timer: pending until all scheduled drawing has settled.
+  canvas.dataset.wallMotion = "pending";
   canvas.style.touchAction = "none";
   host.appendChild(canvas);
 
@@ -615,6 +617,10 @@ export function startWall(host: HTMLElement, options: WallOptions): WallHandle {
     } else if (frame === 0) {
       lastTime = null;
     }
+    // A hidden/offscreen or not-yet-compiled stage can still have work pending. Never report
+    // that as settled, and avoid DOM writes on each frame when the state has not changed.
+    const motion = needsDraw || frame !== 0 ? "pending" : "settled";
+    if (canvas.dataset.wallMotion !== motion) canvas.dataset.wallMotion = motion;
   }
 
   const redraw = (): void => {

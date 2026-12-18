@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import { EXHIBITION, exhibitionCategory, type ExhibitionCategory, type ExhibitionPhoto } from "../../app/content/exhibition.ts";
 import { WALL, wallPosition } from "../../app/content/work.ts";
-import { VIEW, collectionBands, restingOffset, wallCamera, wallLayout } from "../../app/gallery/layout.ts";
+import { VIEW, collectionBands, nearestTile, reelLayout, restingOffset, wallCamera, wallLayout } from "../../app/gallery/layout.ts";
 import { expect, test } from "./fixtures.ts";
 
 // The 3D wall on /work and /work/gallery/<collection> (desktop), and the viewer wherever the wall
@@ -266,24 +266,59 @@ test.describe("on a desktop", () => {
 
   test("hovering a photo moves no other photo, on the wall or in the filmstrip", async ({ page }) => {
     await openWall(page);
+    const canvas = stage(page).locator("canvas");
+    const wall = wallLayout(EXHIBITION);
+    const reel = reelLayout(EXHIBITION);
+    const [band] = collectionBands(wall, EXHIBITION.map((item) => item.slug));
+    if (band === undefined) throw new Error("No collection to test");
+
     for (const mode of [WALL.wall, WALL.reel]) {
       await page.getByRole("button", { name: mode, exact: true }).click();
-      // Measured after the click, which may scroll the page.
       await stage(page).scrollIntoViewIfNeeded();
-      const box = await stage(page).boundingBox();
+      const box = await canvas.boundingBox();
       if (box === null) throw new Error("wall not laid out");
-      // The left quarter of the wall (its part on screen), away from the pointer and the label.
       const top = Math.max(box.y, 0);
       const farSide = { x: box.x, y: top, width: box.width * 0.25, height: box.height * 0.6 };
+      const nearSide = { x: box.x + box.width * 0.5, y: top, width: box.width * 0.5, height: box.height * 0.6 };
       await page.mouse.move(box.x + box.width / 2, box.y + box.height + 40);
+
+      // The switch starts a real, eased layout transition. On a slower GPU the old fixed
+      // 1.5-second wait captured the reel mid-transition. Wait for the renderer itself to
+      // finish (including texture-triggered redraws), not for an assumed duration.
       await page.waitForLoadState("networkidle");
-      await page.waitForTimeout(1500);
+      await expect(canvas).toHaveAttribute("data-wall-motion", "settled", { timeout: 15000 });
+
+      const viewport = { width: box.width, height: box.height };
+      const camera = wallCamera(viewport);
+      const scale = box.height / (2 * camera.z * Math.tan((VIEW.fov * Math.PI) / 360));
+      const wallOffset = restingOffset(band, viewport);
+      const front = nearestTile(wall, wallOffset);
+      const reelFront = reel.find((tile) => tile.photoId === front.photoId);
+      if (reelFront === undefined) throw new Error("Front photo missing from the reel");
+      const offset = mode === WALL.wall ? wallOffset : reelFront.x;
+      // Aim at an actual photo's centre on the right, rather than a percentage of the wall
+      // that can fall in the gap between two photos. Use the same layout and camera as the renderer.
+      const points = (mode === WALL.wall ? wall : reel).map((tile) => ({
+        x: box.x + box.width / 2 + (tile.x - offset) * scale,
+        y: box.y + box.height / 2 - (tile.y - camera.y) * scale,
+      }));
+      const target = points.find((point) =>
+        point.x > box.x + box.width * 0.6 && point.x < box.x + box.width * 0.9 &&
+        point.y > top + box.height * 0.25 && point.y < top + box.height * 0.55,
+      );
+      if (target === undefined) throw new Error("No visible right-side photo to hover");
+
       const before = await page.screenshot({ clip: farSide });
-      // Rest the mouse on a photo on the right-hand side.
-      await page.mouse.move(box.x + box.width * 0.72, top + box.height * 0.35, { steps: 8 });
-      await page.waitForTimeout(1500);
+      const nearBefore = await page.screenshot({ clip: nearSide });
+      await page.mouse.move(target.x, target.y);
+      await expect(canvas).toHaveCSS("cursor", "pointer");
+      await expect(canvas).toHaveAttribute("data-wall-motion", "settled", { timeout: 15000 });
       const after = await page.screenshot({ clip: farSide });
-      expect(after.equals(before), mode).toBe(true);
+      const nearAfter = await page.screenshot({ clip: nearSide });
+      // The hover must actually affect the nearby image; exact equality on the far side still
+      // proves unrelated photos do not move. A missed hover cannot pass this check.
+      expect(nearAfter.equals(nearBefore), mode + " hovered side").toBe(false);
+      expect(after.equals(before), mode + " untouched side").toBe(true);
     }
   });
 

@@ -1,6 +1,6 @@
 # Gallery full-photo correction (18 December 2026)
 
-**Status:** implementation complete, acceptance requested for the photo exit. Chris explicitly paused Detail Room Section 4. The wider gallery regression has one unresolved Filmstrip hover check; this is not a claim that every browser gate passed.
+**Status:** implementation complete, acceptance requested for the photo exit. Chris explicitly paused Detail Room Section 4. The initial wider regression found one Filmstrip hover check failure; Chris subsequently authorized resolving it. See docs/GALLERY-HOVER-CORRECTION.md for the separate diagnosis and current gate status.
 
 ## Cause and correction
 
