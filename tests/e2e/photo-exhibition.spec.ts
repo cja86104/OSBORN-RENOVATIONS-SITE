@@ -366,3 +366,33 @@ test.describe("at 320px with reduced motion", () => {
     await expectNoHorizontalOverflow(page);
   });
 });
+
+test("full photograph opens in a dismissible viewer and returns to the selected photo", async ({ page }) => {
+  const photo = photoAt(2);
+  await openViewer(page, PAGE + "?photo=" + photo.id);
+  await expectShowing(page, photo);
+  const opener = page.getByRole("link", { name: GALLERY.openFullPhoto });
+  await opener.scrollIntoViewIfNeeded();
+  const url = page.url();
+  const scroll = await page.evaluate(() => window.scrollY);
+  await opener.click();
+  const dialog = page.getByRole("dialog", { name: photo.label });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator("img")).toHaveAttribute("src", photo.large.src);
+  await expect.poll(() => dialog.locator("img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+  const close = dialog.getByRole("button", { name: "Close photograph" });
+  await expect(close).toBeInViewport({ ratio: 1 });
+  expect((await close.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await close.click();
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page).toHaveURL(url);
+  expect(await page.evaluate(() => window.scrollY)).toBe(scroll);
+  await expectShowing(page, photo);
+  await opener.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(opener).toBeFocused();
+  await expect(page).toHaveURL(url);
+});

@@ -18,6 +18,7 @@ import {
   stripFocusTarget,
 } from "./filmstrip.ts";
 import styles from "./PhotoExhibition.module.css";
+import { FullPhotoLink } from "./FullPhotoLink.tsx";
 
 interface PhotoExhibitionProps {
   readonly category: ExhibitionCategory;
@@ -223,7 +224,7 @@ export function PhotoExhibition({ category, categories, indexPage }: PhotoExhibi
             {indexPage && <p className={styles.serviceName}>{category.name}</p>}
             <h2>{displayed.label}</h2>
             <p>{displayed.caption}</p>
-            <a ref={fullPhotoRef} href={displayed.large.src} className={styles.textLink}>{GALLERY.openFullPhoto} <span aria-hidden="true">↗</span></a>
+            <FullPhotoLink ref={fullPhotoRef} photo={displayed} className={styles.textLink} />
             {/* Only a collection linked to a published service offers its service. */}
             {category.service !== null && (
               <Link to={`/services#${category.service}`} className={styles.serviceLink}>{GALLERY.exploreService} <span aria-hidden="true">→</span></Link>

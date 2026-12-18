@@ -190,6 +190,34 @@ test.describe("on a desktop", () => {
     await expect(page).toHaveURL("/work");
   });
 
+
+  test("full photograph closes back into the same open wall photo", async ({ page }) => {
+    const photo = collection("kitchens").photos[1];
+    if (photo === undefined) throw new Error("kitchen collection too short");
+    await openWall(page, "/work?photo=" + photo.id);
+    const caption = card(page);
+    await expect(caption).toHaveAttribute("data-wall-card", photo.id);
+    const opener = caption.getByRole("link", { name: "Open full photograph" });
+    await opener.click();
+    const viewer = page.locator("dialog[open]");
+    await expect(viewer).toBeVisible();
+    await expect(viewer.locator("img")).toHaveAttribute("src", photo.large.src);
+    await expect(viewer.getByRole("button", { name: "Close photograph" })).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("ArrowRight");
+    await expect(caption).toHaveAttribute("data-wall-card", photo.id);
+    await page.keyboard.press("Escape");
+    await expect(viewer).toHaveCount(0);
+    await expect(caption).toHaveAttribute("data-wall-card", photo.id);
+    await expect(opener).toBeFocused();
+    await expect(page).toHaveURL("/work?photo=" + photo.id);
+    await opener.click();
+    await viewer.getByRole("button", { name: "Close photograph" }).click();
+    await expect(viewer).toHaveCount(0);
+    await expect(caption).toHaveAttribute("data-wall-card", photo.id);
+    await caption.getByRole("button", { name: WALL.close, exact: true }).click();
+    await expect(caption).toHaveCount(0);
+  });
+
   test("the Filmstrip toggle turns the wall into a reel and back", async ({ page }) => {
     await openWall(page);
     const filmstrip = page.getByRole("button", { name: WALL.reel, exact: true });

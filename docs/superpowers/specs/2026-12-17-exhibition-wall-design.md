@@ -41,3 +41,7 @@ Phones that can't run it smoothly, no WebGL, reduced motion and no JavaScript ge
 
 Labels, captions and alt text for the new photos, written from what each photo visibly shows (Chris approves wording, standing approval from John). Texture sizes and streaming order, the phone breakpoint for 3D vs fallback, route mapping (`/work` opens the wall; `/work/gallery/<collection>` opens it on that collection; `?photo=` opens that photo), tests.
 
+
+## Full photograph correction (18 December 2026)
+
+Chris paused the Services release review to repair the raw-image navigation on desktop and mobile. A normal Open full photograph click now uses the shared native modal, with the released largest derivative, a visible 44px-or-larger Close photograph control, Escape, and return focus to the trigger. The underlying wall photo or viewer selection remains unchanged; the original native link remains for no-script and modifier navigation. No new imagery, dependency or route. See docs/GALLERY-FULL-PHOTO-CORRECTION.md.

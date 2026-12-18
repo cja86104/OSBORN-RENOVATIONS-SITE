@@ -11,6 +11,7 @@ import { Kicker } from "../ui/Kicker.tsx";
 import { Surface } from "../ui/Surface.tsx";
 import { PHOTO_PARAM, hasModifierKey, stripFocusTarget } from "./filmstrip.ts";
 import styles from "./GalleryWall.module.css";
+import { FullPhotoLink } from "./FullPhotoLink.tsx";
 import { PhotoExhibition } from "./PhotoExhibition.tsx";
 
 const MODES: readonly WallMode[] = ["wall", "reel"];
@@ -370,12 +371,12 @@ function GalleryWall({ category, categories, indexPage, onUnavailable }: Gallery
             <h2 id="wall-photo-title" className={styles.cardTitle}>{shown.photo.label}</h2>
             <p>{shown.photo.caption}</p>
             <p className={styles.cardPosition}>{wallPosition(shown.category.name, shown.index, shown.category.photos.length)}</p>
-            <p className={styles.cardLinks}>
-              <a href={shown.photo.large.src} className={styles.textLink}>{GALLERY.openFullPhoto} <span aria-hidden="true">↗</span></a>
+            <div className={styles.cardLinks}>
+              <FullPhotoLink photo={shown.photo} className={styles.textLink} />
               {shown.category.service !== null && (
                 <Link to={`/services#${shown.category.service}`} className={styles.textLink}>{GALLERY.exploreService} <span aria-hidden="true">→</span></Link>
               )}
-            </p>
+            </div>
             <div className={styles.cardControls}>
               <button
                 type="button"

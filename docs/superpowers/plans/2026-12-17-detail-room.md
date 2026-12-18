@@ -23,3 +23,5 @@ Chris said continue following Section 2B. Connect the canonical specimen, schedu
 ## Section 4 — Release review (proposed; not authorized yet)
 
 Check all services and their links, illustrations, facts, accessibility, no-script, responsive and performance constraints. Run full local gates and browser regression; Chris reviews physical iPhone Safari and Vercel. No Git mutations or deployment by the builder.
+
+Chris initially directed proceeding, then explicitly paused Section 4 before implementation to correct the gallery full-photo exit. Resume only at Chris’s direction.

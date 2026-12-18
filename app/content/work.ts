@@ -23,6 +23,7 @@ export interface GalleryCopy {
   readonly collectionsLabel: string;
   readonly moreViews: string;
   readonly openFullPhoto: string;
+  readonly closeFullPhoto: string;
   readonly exploreService: string;
   readonly previous: string;
   readonly next: string;
@@ -36,6 +37,7 @@ export const GALLERY: GalleryCopy = {
   collectionsLabel: "Photo collections",
   moreViews: "Photos in this collection",
   openFullPhoto: "Open full photograph",
+  closeFullPhoto: "Close photograph",
   exploreService: "Explore this service",
   previous: "Previous",
   next: "Next",
