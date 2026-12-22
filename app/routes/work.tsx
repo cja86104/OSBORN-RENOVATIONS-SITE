@@ -7,14 +7,14 @@ import { Exhibition } from "../components/work/GalleryWall.tsx";
 import { EXHIBITION } from "../content/exhibition.ts";
 import { PROJECTS } from "../content/projects.ts";
 import { WORK_PAGE } from "../content/work.ts";
+import { canonicalLink } from "../site-config.ts";
 import styles from "./work.module.css";
 
 export function meta(): MetaDescriptor[] {
   return [
     { title: `${WORK_PAGE.heading} | Osborn Renovations` },
     { name: "description", content: EXHIBITION.length > 0 ? WORK_PAGE.galleryDescription : WORK_PAGE.description },
-    // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink("/work"),
   ];
 }
 

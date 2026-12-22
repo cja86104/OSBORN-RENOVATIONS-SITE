@@ -129,11 +129,11 @@ describe("home route", () => {
     expect(html).toContain(COMPANY.serviceArea);
   });
 
-  it("titles the page with the company name and keeps it out of search until the real domain is live", () => {
+  it("titles the page with the company name and names its public address", () => {
     expect(homeMeta()).toEqual([
       { title: "Osborn Renovations" },
       { name: "description", content: HOME.description },
-      { name: "robots", content: "noindex, nofollow" },
+      { tagName: "link", rel: "canonical", href: "https://www.johnosbornrenovations.com/" },
       { "script:ld+json": businessJsonLd(COMPANY) },
     ]);
   });

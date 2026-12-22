@@ -45,7 +45,8 @@ test("the work index shows the first collection as the current item of the set",
   expect(response?.status()).toBe(200);
   await expect(page.getByRole("heading", { level: 1, name: "Our Work" })).toBeVisible();
   await expect(page).toHaveTitle("Our Work | Osborn Renovations");
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.johnosbornrenovations.com/work");
   const current = page.getByRole("navigation", { name: "Photo collections" }).locator("a[aria-current]");
   await expect(current).toHaveCount(1);
   await expect(current).toHaveAttribute("aria-current", "true");
@@ -62,7 +63,8 @@ for (const category of EXHIBITION) {
     expect(response?.status()).toBe(200);
     await expect(page.getByRole("heading", { level: 1, name: collectionName(category) })).toBeVisible();
     await expect(page).toHaveTitle(`${collectionName(category)} | Our Work | Osborn Renovations`);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+    await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.johnosbornrenovations.com/work/gallery/" + category.slug);
     const current = page.getByRole("navigation", { name: "Photo collections" }).locator("a[aria-current]");
     await expect(current).toHaveCount(1);
     await expect(current).toHaveAttribute("aria-current", "page");

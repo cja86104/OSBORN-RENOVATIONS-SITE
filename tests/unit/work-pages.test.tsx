@@ -104,10 +104,10 @@ describe("project page", () => {
 });
 
 describe("portfolio routes", () => {
-  it("keep the portfolio out of search engines with its own title and description", () => {
+  it("give the portfolio its own title, description and public address", () => {
     const tags = workMeta();
     expect(tags).toContainEqual({ title: "Our Work | Osborn Renovations" });
-    expect(tags).toContainEqual({ name: "robots", content: "noindex, nofollow" });
+    expect(tags).toContainEqual({ tagName: "link", rel: "canonical", href: "https://www.johnosbornrenovations.com/work" });
     expect(tags.some((tag) => "name" in tag && tag.name === "description")).toBe(true);
   });
 

@@ -84,11 +84,11 @@ describe("services page", () => {
     expect(html).toContain(`href="tel:${COMPANY.phone.tel}"`);
   });
 
-  it("has its own title and description and is never indexed", () => {
+  it("has its own title and description and names its public address", () => {
     expect(meta()).toEqual([
       { title: "Services | Osborn Renovations" },
       { name: "description", content: SERVICES_PAGE.description },
-      { name: "robots", content: "noindex, nofollow" },
+      { tagName: "link", rel: "canonical", href: "https://www.johnosbornrenovations.com/services" },
     ]);
   });
 });

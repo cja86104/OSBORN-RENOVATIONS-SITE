@@ -15,6 +15,7 @@ import { EXHIBITION_RELEASES } from "./config/exhibition-releases.ts";
 import { EXHIBIT_RELEASES } from "./config/service-exhibit-releases.ts";
 import { photoFileProblems } from "./config/check-photos.ts";
 import { finalizeStaticOutput } from "./config/finalize-static-output.ts";
+import { writeDiscoveryFiles } from "./config/write-discovery-files.ts";
 
 // A project list that fails its checks (a street address, an unknown service, a missing release
 // record) stops the build here, before anything is published.
@@ -53,6 +54,8 @@ export default {
   buildDirectory: IS_REVIEW_BUILD ? "build-review" : "build",
   prerender: [...PRERENDERED_PATHS, ...(IS_REVIEW_BUILD ? ["/review/navigation", "/review/anatomy", "/review/work", "/review/detail-room"] : [])],
   async buildEnd({ reactRouterConfig }) {
-    await finalizeStaticOutput(join(reactRouterConfig.buildDirectory, "client"));
+    const clientDir = join(reactRouterConfig.buildDirectory, "client");
+    await finalizeStaticOutput(clientDir);
+    await writeDiscoveryFiles(clientDir, PRERENDERED_PATHS);
   },
 } satisfies Config;

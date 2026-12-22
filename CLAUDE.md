@@ -27,6 +27,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Gallery full-photo correction (18 December 2026):** Chris paused The Detail Room Section 4 to fix the desktop and mobile full photograph link. Both the wall and filmstrip use `app/components/work/FullPhotoLink.tsx`: a native dialog with a visible Close photograph button, Escape dismissal and focus restoration. Keep the native released image URL for unenhanced or modified clicks, no full-size download until opened, and preserve the selected gallery photo and route. See docs/GALLERY-FULL-PHOTO-CORRECTION.md. Section 4 remains paused. Chris separately authorized fixing the Filmstrip hover regression; canvas data-wall-motion now reflects pending/settled real drawing, and the test waits for settlement and verifies an actual hover without motion elsewhere. See docs/GALLERY-HOVER-CORRECTION.md.
 
+**Launch (21 December 2026):** Chris directed that johnosbornrenovations.com go live today, without the Phase 6 form. The search-opening code is built; the domain, DNS and live checks are recorded in [docs/PHASE-08-LAUNCH.md](docs/PHASE-08-LAUNCH.md), including the Phase 8 items not yet done.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.
@@ -111,7 +113,7 @@ Project layout:
 - `tests/unit/`, `tests/build-output/`, `tests/e2e/`: Vitest unit, Vitest build-output, Playwright
 - `vercel.json`: static Vercel deployment of `build/client`, no rewrites
 - Relative TypeScript imports use explicit `.ts`/`.tsx` extensions.
-- Robots meta is set per route in `meta()`: every page stays `noindex, nofollow` until the real domain is live in Phase 8 (Chris, 2026-12-15, replacing the 11 December plan to open home in Phase 3); the not-found page keeps `noindex` permanently.
+- Search: every published page is open to search and carries one canonical link (`canonicalLink` in `app/site-config.ts`, on `SITE_ORIGIN` https://www.johnosbornrenovations.com); the not-found page keeps `noindex` permanently. The build writes `sitemap.xml` and `robots.txt` from `PRERENDERED_PATHS` (`config/write-discovery-files.ts`), and `vercel.json` sends `X-Robots-Tag: noindex` on every `.vercel.app` address (launch, 21 December 2026; see docs/PHASE-08-LAUNCH.md).
 - `engines.node` is `>=24 <25` (Vercel picks its own Node 24 patch); `.nvmrc` pins 24.24.0 locally.
 - Implementation decisions and the Vercel preview checklist are in docs/PHASE-01-FOUNDATION.md.
 

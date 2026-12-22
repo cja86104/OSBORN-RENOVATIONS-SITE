@@ -6,14 +6,14 @@ import { Kicker } from "../components/ui/Kicker.tsx";
 import { Surface } from "../components/ui/Surface.tsx";
 import { ABOUT } from "../content/about.ts";
 import { COMPANY } from "../content/company.ts";
+import { canonicalLink } from "../site-config.ts";
 import styles from "./about.module.css";
 
 export function meta(): MetaDescriptor[] {
   return [
     { title: "About | Osborn Renovations" },
     { name: "description", content: ABOUT.description },
-    // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink("/about"),
   ];
 }
 

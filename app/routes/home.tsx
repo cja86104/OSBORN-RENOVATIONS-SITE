@@ -15,6 +15,7 @@ import { COMPANY } from "../content/company.ts";
 import { HOME } from "../content/home.ts";
 import { PROJECTS } from "../content/projects.ts";
 import { businessJsonLd } from "../content/structured-data.ts";
+import { canonicalLink } from "../site-config.ts";
 import type { Route } from "./+types/home";
 import styles from "./home.module.css";
 
@@ -22,8 +23,7 @@ export function meta(): Route.MetaDescriptors {
   return [
     { title: "Osborn Renovations" },
     { name: "description", content: HOME.description },
-    // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink("/"),
     { "script:ld+json": businessJsonLd(COMPANY) },
   ];
 }

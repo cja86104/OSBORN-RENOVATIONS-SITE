@@ -90,16 +90,16 @@ describe("privacy and accessibility pages", () => {
     );
   });
 
-  it("have their own titles and descriptions and are never indexed", () => {
+  it("have their own titles and descriptions and name their public addresses", () => {
     expect(privacyMeta()).toEqual([
       { title: "Privacy | Osborn Renovations" },
       { name: "description", content: PRIVACY.description },
-      { name: "robots", content: "noindex, nofollow" },
+      { tagName: "link", rel: "canonical", href: "https://www.johnosbornrenovations.com/privacy" },
     ]);
     expect(accessibilityMeta()).toEqual([
       { title: "Accessibility | Osborn Renovations" },
       { name: "description", content: ACCESSIBILITY.description },
-      { name: "robots", content: "noindex, nofollow" },
+      { tagName: "link", rel: "canonical", href: "https://www.johnosbornrenovations.com/accessibility" },
     ]);
   });
 });

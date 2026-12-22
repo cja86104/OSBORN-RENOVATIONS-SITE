@@ -566,7 +566,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | Gallery hover regression correction | Implemented; acceptance requested (18 December 2026) | Actual render settlement signal; corrected hover test waits for settlement and targets a real photo. Original pixel equality retained and nearby change required in Wall and Filmstrip. Local gates: 366 unit, 26 build-output passed and 1 existing conditional skip, 93 gallery browser passes and 29 existing device-specific skips (zero failures). See docs/GALLERY-HOVER-CORRECTION.md. Section 4 remains paused. |
 | 6 - Website intake | Authorized (Chris, 16 December 2026); independent workstream | Approved Phase 6 design and plan in docs/superpowers. No intake acceptance claimed by the visual refinement. |
 | 7 · Contractor OS integration | Planned | None |
-| 8 · Hardening | Planned | None |
+| 8 · Hardening | Launch part built; acceptance requested (21 December 2026) | Pages opened to search, canonical links, sitemap.xml, robots.txt, `.vercel.app` kept out of search. Local gates: npm run verify (369 unit, 28 build-output + 1 existing conditional skip). Security headers, social share image, formal accessibility and performance checks outstanding. See docs/PHASE-08-LAUNCH.md. |
 | 9 · Commissioning | Planned | None |
 
 ## 16 · Amendment history
@@ -610,6 +610,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-17 | v1.0.33 The Detail Room, Section 3 | Chris authorized continuing after Section 2B. Existing Services route integrates all 17 original specimens via native fragments, one rendered board at any time, 68 static explanations, desktop rail and mobile inline layout. No additional routes, facts, dependencies, media or renderer; initial budgets pass. CSS native target before scroll fixes WebKit navigation. Local gates passed and acceptance requested; full Playwright, physical iPhone, formal review and Vercel outstanding. Section 4 requires separate authorization; no release. |
 | 2026-12-18 | v1.0.34 Gallery full-photo correction | Chris paused Detail Room Section 4 to fix the inability to exit a full photograph. Native dialog for normal clicks, with explicit close and Escape; unchanged native fallback, existing released largest derivative and selection. No asset, dependency or release change. Acceptance requested. |
 | 2026-12-18 | v1.0.35 Gallery hover regression correction | Chris authorized resolving the separate Filmstrip hover finding. Fixed sampling of an unfinished mode transition and the missed Wall hover by exposing actual render settlement and aiming at a real photo. No change to transition, assets, packages or deployment. Section 4 remains paused. |
+| 2026-12-21 | v1.0.36 Launch: open to search | Chris directed that johnosbornrenovations.com go live today. www.johnosbornrenovations.com is the canonical host (D09). Every page except the 404 opened to search with a canonical link; sitemap and robots.txt generated at build; Vercel addresses kept out of search. The Phase 6 form stays unpublished. No package, asset, wording or intake change. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 

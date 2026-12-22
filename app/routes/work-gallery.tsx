@@ -2,6 +2,7 @@ import { type MetaDescriptor, useLocation } from "react-router";
 import { Exhibition } from "../components/work/GalleryWall.tsx";
 import { EXHIBITION, exhibitionCategory } from "../content/exhibition.ts";
 import { galleryCategoryDescription, galleryCategoryTitle } from "../content/work.ts";
+import { canonicalLink } from "../site-config.ts";
 import NotFound, { meta as notFoundMeta } from "./not-found.tsx";
 
 function collectionFor(pathname: string) {
@@ -15,7 +16,7 @@ export function meta({ location }: { location: { readonly pathname: string } }):
   return [
     { title: galleryCategoryTitle(category.name) },
     { name: "description", content: galleryCategoryDescription(category.name) },
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink(location.pathname),
   ];
 }
 

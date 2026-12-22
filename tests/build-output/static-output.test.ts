@@ -14,9 +14,9 @@ import { PRERENDERED_PATHS } from "../../app/site-routes.ts";
 
 // Run through `npm run test:build`, which builds first.
 const CLIENT_DIR = join(import.meta.dirname, "..", "..", "build", "client");
-const HOME_ROBOTS_META = '<meta name="robots" content="noindex, nofollow"/>';
-// The not-found page too: every page is noindex, nofollow until the real domain is live (Phase 8).
-const NOT_FOUND_ROBOTS_META = HOME_ROBOTS_META;
+// Only the not-found page is kept out of search; every other page names its address on the real domain.
+const NOT_FOUND_ROBOTS_META = '<meta name="robots" content="noindex, nofollow"/>';
+const SITE = "https://www.johnosbornrenovations.com";
 const KIB = 1024;
 
 function countRobotsMetas(html: string): number {
@@ -224,8 +224,7 @@ describe("static build output", () => {
       expect(html, heading).toContain(heading.replaceAll("'", "&#x27;"));
     }
     expect(html).toContain('<html lang="en">');
-    expect(html).toContain(HOME_ROBOTS_META);
-    expect(countRobotsMetas(html)).toBe(1);
+    expect(countRobotsMetas(html)).toBe(0);
   });
 
   it("home carries the Anatomy of a Build as text, with no 3D in the page itself", async () => {
@@ -280,7 +279,7 @@ describe("static build output", () => {
     );
   });
 
-  it("gives every page its own title, keeps it out of search and shows the phone and registration", async () => {
+  it("gives every page its own title and shows the phone and registration", async () => {
     const htmlFiles = (await listFiles(CLIENT_DIR)).filter((file) => file.endsWith(".html"));
     const titles = new Set<string>();
     for (const file of htmlFiles) {
@@ -288,13 +287,31 @@ describe("static build output", () => {
       const title = /<title>([^<]+)<\/title>/.exec(html)?.[1];
       expect(title, `${file} title`).toBeDefined();
       titles.add(title ?? "");
-      expect(html, `${file} robots`).toContain(file === "404.html" ? NOT_FOUND_ROBOTS_META : HOME_ROBOTS_META);
-      expect(countRobotsMetas(html), `${file} robots count`).toBe(1);
       expect(html, `${file} registration`).toContain(`PA Home Improvement Contractor Registration ${COMPANY.registration}`);
       expect(html, `${file} phone`).toContain(`href="tel:${COMPANY.phone.tel}"`);
       expect(html, `${file} phone text`).toContain(COMPANY.phone.display);
     }
     expect(titles.size, "unique titles").toBe(htmlFiles.length);
+  });
+
+  it("opens every page except the 404 to search, each with its one address on the real domain", async () => {
+    for (const path of PRERENDERED_PATHS.filter((entry) => entry !== "/404")) {
+      const file = path === "/" ? "index.html" : `${path.slice(1)}/index.html`;
+      const html = await readClientFile(file);
+      expect(countRobotsMetas(html), `${file} robots`).toBe(0);
+      const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]*)"\/>/g)].map((match) => match[1]);
+      expect(canonicals, `${file} canonical`).toEqual([`${SITE}${path}`]);
+    }
+    const notFound = await readClientFile("404.html");
+    expect(notFound).toContain(NOT_FOUND_ROBOTS_META);
+    expect(notFound).not.toContain('rel="canonical"');
+  });
+
+  it("lists every public page, and only those, in the sitemap that robots.txt points to", async () => {
+    const sitemap = await readClientFile("sitemap.xml");
+    const listed = [...sitemap.matchAll(/<loc>([^<]*)<\/loc>/g)].map((match) => match[1]);
+    expect(listed).toEqual(PRERENDERED_PATHS.filter((path) => path !== "/404").map((path) => `${SITE}${path}`));
+    expect(await readClientFile("robots.txt")).toBe(`User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
   });
 
   it("gives every page except the 404 its own description", async () => {

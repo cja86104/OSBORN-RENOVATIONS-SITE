@@ -7,14 +7,14 @@ import { Surface } from "../components/ui/Surface.tsx";
 import { COMPANY } from "../content/company.ts";
 import { SERVICE_DIVISIONS } from "../content/service-divisions.ts";
 import { SERVICES_PAGE } from "../content/services.ts";
+import { canonicalLink } from "../site-config.ts";
 import styles from "./services.module.css";
 
 export function meta(): MetaDescriptor[] {
   return [
     { title: "Services | Osborn Renovations" },
     { name: "description", content: SERVICES_PAGE.description },
-    // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink("/services"),
   ];
 }
 

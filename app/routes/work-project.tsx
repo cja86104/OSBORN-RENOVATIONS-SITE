@@ -1,6 +1,7 @@
 import { type MetaDescriptor, useLocation } from "react-router";
 import { ProjectPage } from "../components/work/ProjectPage.tsx";
 import { PROJECTS, type Project } from "../content/projects.ts";
+import { canonicalLink } from "../site-config.ts";
 import NotFound, { meta as notFoundMeta } from "./not-found.tsx";
 
 /** The project whose page this address is (/work/<slug>, with or without a trailing slash). */
@@ -17,8 +18,7 @@ export function meta({ location }: { location: { readonly pathname: string } }):
   return [
     { title: `${project.title} | Osborn Renovations` },
     { name: "description", content: project.summary },
-    // Kept out of search engines until the real domain is live in Phase 8 (Chris, 2026-12-15).
-    { name: "robots", content: "noindex, nofollow" },
+    canonicalLink(location.pathname),
   ];
 }
 
