@@ -9,6 +9,7 @@ declare const styles: {
   readonly legend: string;
   readonly links: string;
   readonly number: string;
+  readonly sawdust: string;
   readonly section: string;
   readonly stage: string;
   readonly stages: string;

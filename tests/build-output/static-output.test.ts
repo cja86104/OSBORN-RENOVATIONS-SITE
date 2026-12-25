@@ -404,6 +404,13 @@ describe("static build output", () => {
         expect(html).not.toMatch(/<link[^>]+rel="preload"[^>]+services\/exhibits\//);
         continue;
       }
+      if (image.startsWith("textures/sawdust-")) {
+        // Decoration behind the Anatomy chapters (Chris, 2026-12-24): lazy in every chapter, own caps below.
+        const tags = [...html.matchAll(/<img [^>]*>/g)].filter((match) => match[0].includes(`src="/${image}"`));
+        for (const [tag] of tags) expect(tag).toContain('loading="lazy"');
+        expect(html).not.toMatch(/<link[^>]+rel="preload"[^>]+textures\/sawdust-/);
+        continue;
+      }
       media += (await stat(join(CLIENT_DIR, image))).size;
     }
     for (const icon of referenced(/<link rel="icon" href="([^"]+)"/g)) {
@@ -528,6 +535,21 @@ describe("static build output", () => {
       expect(html.toLowerCase()).toContain(`srcset="/${small} 720w, /${large} 1440w"`);
     }
     expect(largest).toBeLessThanOrEqual(300 * KIB);
+  });
+
+  it("ships two sawdust pictures for the seven Anatomy chapters, decorative, lazy and small", async () => {
+    const names = ["sawdust-a-1040.webp", "sawdust-b-1040.webp"];
+    expect((await listFiles(CLIENT_DIR)).filter((file) => file.startsWith("textures/")).sort()).toEqual(names.map((name) => `textures/${name}`));
+    let bytes = 0;
+    for (const name of names) bytes += (await stat(join(CLIENT_DIR, "textures", name))).size;
+    expect(bytes, "both sawdust pictures").toBeLessThanOrEqual(180 * KIB);
+    const html = await readClientFile("index.html");
+    const tags = [...html.matchAll(/<img [^>]*src="\/textures\/sawdust-[^>]*>/g)].map((match) => match[0]);
+    expect(tags).toHaveLength(BEATS.length);
+    for (const tag of tags) {
+      expect(tag).toContain('alt=""');
+      expect(tag).toContain('loading="lazy"');
+    }
   });
 
   it("lists every image slot still waiting for its photo, and shows Image coming soon nowhere else", async () => {

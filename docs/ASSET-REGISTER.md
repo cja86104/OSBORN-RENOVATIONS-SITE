@@ -32,6 +32,12 @@ Register as of Phase 4 (checked 15 December 2026 against the shipped files; Phas
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Portrait of John Osborn | Osborn-supplied photo, private intake ID G45 | 4:5 crop, 720 x 900 WebP; his living room replaced with a plain gray backdrop made from the site's own concrete texture; John himself is not retouched | Chris, 2026-12-24 | `public/about/john-osborn-720.webp` | Descriptive alt | Home interior removed; no EXIF | Set `ABOUT.portrait.photo` to null, list the waiting slot in the build-output test, delete the file |
 
+## Sawdust behind the Anatomy chapters (24 December 2026)
+
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sawdust, two pictures | Chris's own Canva image, supplied 24 December 2026; its lettering and stone removed, leaving the sawdust on black; the second is the same picture mirrored across its diagonal | Decoration, never presented as Osborn work | Chris, 2026-12-24 | `public/textures/sawdust-a-1040.webp`, `public/textures/sawdust-b-1040.webp` | Decorative (empty alt, hidden from screen readers) | None | Remove the sawdust layer from `AnatomySection.tsx` and its styles, delete both files |
+
 ## Published assets (Phase 4)
 
 | Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |

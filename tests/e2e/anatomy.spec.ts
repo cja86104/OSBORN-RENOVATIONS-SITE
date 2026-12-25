@@ -144,6 +144,69 @@ test("desktop chapters follow their content rather than each occupying an entire
   await expect.poll(async () => (await anatomy.locator("[data-anatomy]").boundingBox())?.y ?? Infinity).toBeCloseTo(0, 0);
 });
 
+for (const width of [1440, 390, 320]) {
+  test(`each chapter keeps its sawdust to itself and its words readable at ${String(width)}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    const chapters = page.locator("#anatomy-of-a-build article");
+    await expect(chapters).toHaveCount(7);
+    // The stage would cover the chapters on phones.
+    await page.addStyleTag({ content: "[data-anatomy] { visibility: hidden !important; } #anatomy-of-a-build article * { color: transparent !important; }" });
+    for (const chapter of await chapters.all()) {
+      const picture = chapter.locator("img");
+      await picture.evaluate(async (element) => {
+        if (!(element instanceof HTMLImageElement)) throw new Error("sawdust is not an image");
+        element.loading = "eager";
+        await element.decode();
+      });
+      const own = await chapter.evaluate((element) => {
+        const layer = element.querySelector("img")?.parentElement;
+        if (!layer) throw new Error("sawdust layer missing");
+        const [a, b] = [element.getBoundingClientRect(), layer.getBoundingClientRect()];
+        return { clipped: getComputedStyle(layer).overflow, inside: b.top >= a.top - 1 && b.bottom <= a.bottom + 1 };
+      });
+      expect(own).toEqual({ clipped: "hidden", inside: true });
+      // The words are transparent, so the picture holds only what is behind them.
+      const shot = (await chapter.screenshot()).toString("base64");
+      const readings = await chapter.evaluate(async (element, data) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${data}`;
+        await image.decode();
+        const canvas = document.createElement("canvas");
+        canvas.width = image.naturalWidth;
+        canvas.height = image.naturalHeight;
+        const context = canvas.getContext("2d");
+        if (context === null) throw new Error("no 2D canvas");
+        context.drawImage(image, 0, 0);
+        const box = element.getBoundingClientRect();
+        const scale = canvas.width / box.width;
+        const linear = (value: number): number => (value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4);
+        const light = (r: number, g: number, b: number): number => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+        const chalk = light(240, 239, 235);
+        return [...element.querySelectorAll("p, h3, dt, dd, a")].flatMap((words) => {
+          const range = document.createRange();
+          range.selectNodeContents(words);
+          return [...range.getClientRects()].filter((line) => line.width >= 1 && line.height >= 1).map((line) => {
+            const pixels = context.getImageData((line.x - box.x) * scale, (line.y - box.y) * scale, Math.ceil(line.width * scale), Math.ceil(line.height * scale)).data;
+            const levels: number[] = [];
+            for (let i = 0; i < pixels.length; i += 4) levels.push(light(pixels[i] ?? 0, pixels[i + 1] ?? 0, pixels[i + 2] ?? 0));
+            levels.sort((x, y) => x - y);
+            // The brightest twentieth of a line may be a passing fleck; the rest must meet WCAG AA.
+            const behind = levels[Math.floor(levels.length * 0.95)] ?? 1;
+            return { words: words.textContent.slice(0, 40), large: words.tagName === "H3", contrast: (chalk + 0.05) / (behind + 0.05) };
+          });
+        });
+      }, shot);
+      expect(readings.length).toBeGreaterThan(5);
+      for (const reading of readings) {
+        expect(reading.contrast, reading.words).toBeGreaterThanOrEqual(reading.large ? 3 : 4.5);
+      }
+    }
+  });
+}
+
 /** The lazily loaded 3D code (three.js and the scene) is one chunk named after its entry module. */
 const ENGINE_CHUNK = "**/assets/engine-*.js";
 

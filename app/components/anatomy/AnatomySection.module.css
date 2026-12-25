@@ -99,16 +99,18 @@
 }
 
 .chapters {
+  --chapters-start: var(--gutter);
+  --chapters-end: var(--gutter);
   grid-row: 1;
   grid-column: 1;
-  padding-inline: var(--gutter);
+  padding-inline: var(--chapters-start) var(--chapters-end);
 }
 
 .chapter {
+  position: relative;
   display: grid;
   align-content: start;
   gap: var(--space-3);
-  max-width: 34rem;
   min-height: calc(100dvh - var(--stage-height));
   padding-block: var(--space-6);
   border-bottom: 1px solid var(--surface-rule);
@@ -116,6 +118,52 @@
 
 .chapter:last-child {
   border-bottom: 0;
+}
+
+.chapter > * {
+  position: relative;
+  max-width: 34rem;
+}
+
+/* Each chapter has its own sawdust, cut off at the chapter's own edges so it never runs into the next.
+   The pictures are sawdust on black: screen leaves the granite showing wherever they are black.
+   Full strength beside the heading only; the mask dims it behind the paragraphs (contrast is tested)
+   and fades it out before the chapter ends. */
+.sawdust {
+  position: absolute;
+  inset-block: 0;
+  inset-inline: calc(-1 * var(--chapters-start)) calc(-1 * var(--chapters-end));
+  max-width: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+  mask-image:
+    linear-gradient(to bottom, black 6rem, rgb(0 0 0 / 30%) 9rem, rgb(0 0 0 / 26%) 60%, transparent 92%),
+    linear-gradient(to right, rgb(0 0 0 / 45%) 30%, black 68%);
+  mask-composite: intersect;
+  pointer-events: none;
+}
+
+.sawdust img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: auto;
+  transform-origin: top right;
+}
+
+/* A turned picture is also raised, so its tilted top edge stays above the chapter's own edge. */
+.chapter:nth-child(3) .sawdust img { transform: translateY(-9%) scale(1.35) rotate(-3deg); }
+.chapter:nth-child(4) .sawdust img { transform: translateY(-14%) scale(1.3) rotate(-5deg); }
+.chapter:nth-child(5) .sawdust img { transform: scale(1.15, 0.9); }
+.chapter:nth-child(6) .sawdust img { transform: scale(1.1, 0.8); }
+.chapter:nth-child(7) .sawdust img { transform: translateY(-9%) scale(1.7) rotate(-2deg); }
+
+/* A soft shadow keeps stray flecks from touching the letters. */
+.number,
+.title,
+.text,
+.details {
+  text-shadow: 0 0 0.3em rgb(0 0 0 / 75%), 0 0 0.15em rgb(0 0 0 / 60%);
 }
 
 .number {
@@ -257,9 +305,9 @@
   }
 
   .chapters {
+    --chapters-end: var(--space-6);
     grid-row: 1;
     grid-column: 1;
-    padding-inline: var(--gutter) var(--space-6);
   }
 
   .stage {

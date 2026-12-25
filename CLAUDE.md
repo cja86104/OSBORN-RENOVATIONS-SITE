@@ -35,6 +35,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Promise color and Area line (24 December 2026):** John's promise at the foot of the home page is new-lumber yellow (`--new-lumber`, for that quote only, on graphite; unit test). The contact block's Area line (Home and About) reads "Carlisle, PA and surrounding areas" (`SERVICE_AREA_LABEL`); the verified 30-mile fact and the structured data are unchanged. Chris confirmed the 3D house stays as it is.
 
+**Sawdust behind the Anatomy chapters (24 December 2026):** each of the seven chapters in "From the ground up" has its own sawdust layer (`.sawdust` in `AnatomySection`), clipped to that chapter so none runs into the next. Two lazy pictures in `public/textures/` (180 KiB cap together, tested on their own and not counted in the 500 KiB first-visit budget; being lazy they never delay the opening, but desktop Chrome fetches them soon after the page opens because the section is close), varied per chapter by CSS. The mask and text shadow keep the words readable; an e2e test measures it at three widths, so rerun `tests/e2e/anatomy.spec.ts` after changing either. The 3D house is unchanged.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.

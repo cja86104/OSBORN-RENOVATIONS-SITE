@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router";
 import { scrollTargetForStage, stageIndex } from "../../anatomy/progress.ts";
 import { ANATOMY, BEATS, TRADE_LEGEND } from "../../content/anatomy.ts";
+import type { Photo } from "../../content/photos.ts";
 import { SERVICES } from "../../content/services.ts";
 import { DisplayHeading } from "../ui/DisplayHeading.tsx";
 import { Kicker } from "../ui/Kicker.tsx";
@@ -24,14 +25,24 @@ function reducedMotion(): boolean {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** Sawdust behind each chapter (decoration): two pictures, turned and scaled differently per chapter
+ * by the stylesheet. Lazy: they download as the section comes near, never ahead of the opening. */
+const SAWDUST_A: Photo = { src: "/textures/sawdust-a-1040.webp", width: 1040, height: 968, alt: "" };
+const SAWDUST_B: Photo = { src: "/textures/sawdust-b-1040.webp", width: 1040, height: 1118, alt: "" };
+
 /** The chapters never change, so scrolling (which re-renders the section every frame) skips them. */
 const Chapters = memo(function Chapters() {
-  return BEATS.map((beat) => (
+  return BEATS.map((beat, index) => {
+    const sawdust = index % 2 === 0 ? SAWDUST_A : SAWDUST_B;
+    return (
     <article
       key={beat.id}
       className={styles.chapter}
       {...(beat.chip === null ? {} : { [STAGE_CHAPTER_ATTRIBUTE]: "" })}
     >
+      <div className={styles.sawdust} aria-hidden="true">
+        <img src={sawdust.src} width={sawdust.width} height={sawdust.height} alt={sawdust.alt} loading="lazy" decoding="async" />
+      </div>
       <p className={styles.number}>{beat.number}</p>
       <h3 className={styles.title}>{beat.title}</h3>
       <p className={styles.text}>{beat.text}</p>
@@ -63,7 +74,8 @@ const Chapters = memo(function Chapters() {
         </ul>
       )}
     </article>
-  ));
+    );
+  });
 });
 
 /**
