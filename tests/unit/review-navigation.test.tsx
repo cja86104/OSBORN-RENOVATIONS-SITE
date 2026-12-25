@@ -1,7 +1,7 @@
 import { renderToString } from "react-dom/server";
 import { createRoutesStub } from "react-router";
 import { describe, expect, it } from "vitest";
-import { FOOTER_LEGAL_NAV, PRIMARY_NAV } from "../../app/components/navigation/nav-items.ts";
+import { FOOTER_LEGAL_NAV, HEADER_NAV } from "../../app/components/navigation/nav-items.ts";
 import { showsSiteShell } from "../../app/components/navigation/site-shell.ts";
 import buttonStyles from "../../app/components/ui/ButtonLink.module.css";
 import type { Material } from "../../app/components/ui/Surface.tsx";
@@ -32,7 +32,7 @@ describe("navigation review page", () => {
 
   it("points every header and footer item at an anchor that exists on the page", () => {
     const html = renderReviewPage();
-    for (const { label } of [...PRIMARY_NAV, ...FOOTER_LEGAL_NAV]) {
+    for (const { label } of [...HEADER_NAV, ...FOOTER_LEGAL_NAV]) {
       const anchor = anchorFor(label);
       expect(html, `${label} link`).toMatch(new RegExp(`href="[^"]*#${anchor}"`));
       expect(html.split(`id="${anchor}"`).length - 1, `${label} anchor`).toBe(1);

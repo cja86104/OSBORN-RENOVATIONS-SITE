@@ -4,7 +4,7 @@ import { expect, expectNoHorizontalOverflow, test } from "./fixtures.ts";
 // Runs only against the review build (npm run build:review), where every navigation item has a
 // destination on /review/navigation. Projects: review-desktop (Chromium) and review-mobile (iPhone 15, WebKit).
 const REVIEW_PATH = "/review/navigation";
-const HEADER_ITEMS = ["Services", "Our Work", "About", "Client Portal", "Request an Estimate", "Call or text"];
+const HEADER_ITEMS = ["Home", "Services", "Our Work", "About", "Client Portal", "Request an Estimate", "Call or text"];
 const PHONE = { width: 390, height: 844 };
 // The inline header starts at 64em: 1024px at the browser's default 16px font, more with a larger one.
 const DESKTOP_WIDTHS = [1024, 1100, 1280, 1440];

@@ -59,6 +59,20 @@ test("not-found page hydrates at a nested unknown URL and navigates without a re
   expect(keptMarker).toBe(true);
 });
 
+test("Home is the first item at the top of the page and leads back to the home page", async ({ page }) => {
+  await page.goto("/services");
+  const menu = page.locator("header").getByRole("button", { name: "Menu" });
+  // Inline on a wide screen; first in the Menu on a phone.
+  const wide = await page.evaluate(() => matchMedia("(min-width: 64em)").matches);
+  if (!wide) await menu.click();
+  const nav = page.getByRole("navigation", { name: wide ? "Main" : "Main menu", exact: true });
+  await expect(nav.getByRole("link").first()).toHaveText("Home");
+  await nav.getByRole("link", { name: "Home", exact: true }).click();
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("heading", { level: 1, name: "TEAMWORK MAKES THE DREAM WORK." })).toBeVisible();
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
 test("keyboard users can skip straight to the page content", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop-chromium", "Tab navigation is a desktop keyboard behaviour");
   await page.goto("/");

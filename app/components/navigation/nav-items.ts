@@ -22,7 +22,7 @@ export interface NavItem {
 
 const NOT_FOUND_PATH = "/404";
 
-/** Primary navigation, in the approved order (spec §3.7). */
+/** Primary navigation, shared by the header and footer, in the approved order (spec §3.7). */
 export const PRIMARY_NAV: readonly NavItemDefinition[] = [
   { label: "Services", destination: { kind: "page", path: "/services" }, emphasis: "link" },
   { label: "Our Work", destination: { kind: "page", path: "/work" }, emphasis: "link" },
@@ -31,6 +31,12 @@ export const PRIMARY_NAV: readonly NavItemDefinition[] = [
   { label: "Request an Estimate", destination: { kind: "page", path: "/request-estimate" }, emphasis: "button" },
   // Until the estimate form exists (Phase 6), calling or texting John is how a visitor gets in touch.
   { label: "Call or text", destination: { kind: "phone" }, emphasis: "button" },
+];
+
+/** The header and phone menu: Home first, because not every visitor knows the wordmark leads there (Chris, 2026-12-25). */
+export const HEADER_NAV: readonly NavItemDefinition[] = [
+  { label: "Home", destination: { kind: "page", path: "/" }, emphasis: "link" },
+  ...PRIMARY_NAV,
 ];
 
 /** Legal links shown in the footer once their pages exist. */

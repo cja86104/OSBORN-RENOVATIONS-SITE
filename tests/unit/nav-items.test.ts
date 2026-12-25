@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   FOOTER_LEGAL_NAV,
+  HEADER_NAV,
   PRIMARY_NAV,
   availableNavItems,
   isPhoneItem,
@@ -29,6 +30,16 @@ describe("navigation definitions", () => {
     expect(PRIMARY_NAV.filter((item) => item.emphasis === "button").map((item) => item.label)).toEqual([
       "Request an Estimate",
       "Call or text",
+    ]);
+  });
+
+  it("starts the header with Home, then the primary items", () => {
+    expect(HEADER_NAV).toEqual([
+      { label: "Home", destination: { kind: "page", path: "/" }, emphasis: "link" },
+      ...PRIMARY_NAV,
+    ]);
+    expect(availableNavItems(HEADER_NAV, ["/", "/404"], { clientPortalUrl: null, phoneTel: null })).toEqual([
+      { label: "Home", href: "/", external: false, emphasis: "link", kind: "page" },
     ]);
   });
 

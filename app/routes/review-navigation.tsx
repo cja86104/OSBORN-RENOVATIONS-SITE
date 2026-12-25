@@ -3,6 +3,7 @@ import { SiteFooter } from "../components/navigation/SiteFooter.tsx";
 import { SiteHeader } from "../components/navigation/SiteHeader.tsx";
 import {
   FOOTER_LEGAL_NAV,
+  HEADER_NAV,
   PRIMARY_NAV,
   type NavItem,
   type NavItemDefinition,
@@ -41,7 +42,8 @@ function reviewItems(definitions: readonly NavItemDefinition[]): NavItem[] {
   }));
 }
 
-const HEADER_ITEMS = reviewItems(PRIMARY_NAV);
+const HEADER_ITEMS = reviewItems(HEADER_NAV);
+const FOOTER_ITEMS = reviewItems(PRIMARY_NAV);
 const LEGAL_ITEMS = reviewItems(FOOTER_LEGAL_NAV);
 
 interface ReviewSection {
@@ -53,7 +55,7 @@ interface ReviewSection {
 }
 
 const SECTIONS: readonly ReviewSection[] = [
-  { material: "granite", name: "Granite", tone: "on-dark", landing: ["Services"] },
+  { material: "granite", name: "Granite", tone: "on-dark", landing: ["Home", "Services"] },
   { material: "steel", name: "Steel", tone: "on-dark", landing: ["Our Work"] },
   { material: "concrete", name: "Concrete", tone: "on-light", landing: ["About"] },
   { material: "paper", name: "Paper", tone: "on-light", landing: ["Client Portal"] },
@@ -116,7 +118,7 @@ export default function ReviewNavigation() {
           );
         })}
       </main>
-      <SiteFooter items={HEADER_ITEMS} legal={LEGAL_ITEMS} company={COMPANY} />
+      <SiteFooter items={FOOTER_ITEMS} legal={LEGAL_ITEMS} company={COMPANY} />
     </>
   );
 }

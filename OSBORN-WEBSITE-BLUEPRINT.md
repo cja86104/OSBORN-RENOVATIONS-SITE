@@ -108,7 +108,7 @@ flowchart TD
 
 ### 04.1 · Global navigation
 
-Proposed primary navigation: **Services · Our Work · About · Client Portal · Request an Estimate**. Logo leads home. Services opens keyboard-accessible service navigation. Estimate remains a prominent but restrained action. On narrow screens use a real menu button with focus management, Escape dismissal, readable menu items and no horizontal spill.
+Proposed primary navigation: **Home (header and phone menu) · Services · Our Work · About · Client Portal · Request an Estimate**. Logo leads home. Services opens keyboard-accessible service navigation. Estimate remains a prominent but restrained action. On narrow screens use a real menu button with focus management, Escape dismissal, readable menu items and no horizontal spill.
 
 Portal entry is conditional on confirmed availability. No login modal, iframe, pretend portal or auth duplication. When no portal is configured, remove its action and provide a real approved contact route for existing customers. Maintain a stable website entry route if external links use it.
 
@@ -617,6 +617,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-24 | v1.0.40 Sawdust behind the Anatomy chapters | At Chris's request, from his Canva picture: a sawdust layer behind each of the seven homepage chapters, each clipped to its own chapter. Two lazy decorative pictures (180 KiB cap together, separate from the unchanged first-visit budgets). No wording, model, stage or route change. |
 | 2026-12-24 | v1.0.41 New-lumber color extended | At Chris's request: the home page headline, the borders of the Anatomy chapters' service links, and the page links in the header, phone menu and footer use the new-lumber color of John's promise. Color only; no wording, layout or route change. |
 | 2026-12-24 | v1.0.42 A color for every trade | At Chris's request, chosen from three mockups: each of the five service divisions on the Services page has its own color on its plate, heading band, service names and drawing. Color and heading bands only; no wording, service, anchor or route change. |
+| 2026-12-25 | v1.0.43 Home in the header | At Chris's request: "Home" is the first item in the header and phone menu, because not every visitor knows the logo leads home. The logo link and the footer are unchanged. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 
