@@ -33,7 +33,7 @@ export default function Services() {
             <p className={styles.indexLabel}>Explore our services</p>
             <ul className={styles.plates}>
               {SERVICE_DIVISIONS.map((division) => (
-                <li key={division.id}>
+                <li key={division.id} data-division={division.id}>
                   <Surface material="graphite" as="div" className={styles.plate}>
                     <a href={`#division-${division.id}`} className={styles.plateLink}>
                       <span className={styles.plateName}>{division.name}</span>

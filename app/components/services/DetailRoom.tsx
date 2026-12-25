@@ -47,14 +47,18 @@ export function DetailRoom() {
 
   return (
     <div className={styles.room} data-enhanced={enhanced ? "" : undefined} data-stale-target={staleTarget ? "" : undefined}>
-      {SPECIMEN_DIVISIONS.map((division, index) => {
+      {SPECIMEN_DIVISIONS.map((division) => {
         const activeDivision = division.id === selection.divisionId;
         const scheduleStyle: ScheduleStyle = { "--service-count": division.entries.length };
         return (
           <Surface key={division.id} id={"division-" + division.id}
-            material={index % 2 === 0 ? "paper" : "concrete"} className={styles.division}>
-            <div className="container">
-              <h2 className={styles.divisionName}>{division.name}</h2>
+            material="paper" division={division.id} className={styles.division}>
+            <div className={styles.band} data-division-band="">
+              <div className="container">
+                <h2 className={styles.divisionName}>{division.name}</h2>
+              </div>
+            </div>
+            <div className={"container " + styles.sheet}>
               <div className={styles.schedule} style={scheduleStyle} data-active={enhanced && activeDivision ? "" : undefined}>
                 {division.entries.map(({ service, specimen }, serviceIndex) => {
                   const selected = selection.serviceSlug === service.slug;

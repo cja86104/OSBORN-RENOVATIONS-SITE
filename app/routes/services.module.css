@@ -43,7 +43,8 @@
   text-transform: uppercase;
 }
 
-/* Five real destinations read as stacked architectural material plates rather than cards. */
+/* Five real destinations read as stacked architectural material plates rather than cards,
+   each in the colour of the division it leads to. */
 .plates {
   display: grid;
   gap: var(--space-2);
@@ -53,8 +54,7 @@
 }
 
 .plate {
-  border: 1px solid var(--surface-control);
-  border-inline-start-width: var(--space-2);
+  border-inline-start: var(--space-2) solid var(--division-edge);
   box-shadow: var(--space-1) var(--space-1) 0 var(--surface-recess);
 }
 
@@ -65,7 +65,8 @@
   gap: var(--space-3);
   min-height: 4rem;
   padding: var(--space-3) var(--space-4);
-  background-color: var(--surface-recess);
+  background-color: var(--division-color);
+  color: var(--on-division);
   text-decoration: none;
   transition: background-color 180ms ease;
 }
@@ -76,7 +77,7 @@
 
 .plateLink:hover,
 .plateLink:focus-visible {
-  background-color: var(--surface-raised);
+  background-color: var(--division-shade);
 }
 
 .plateName {
@@ -112,7 +113,8 @@
 }
 
 .contactSection {
-  border-top: 1px solid var(--surface-rule);
+  border-top: var(--space-4) solid transparent;
+  border-image: var(--division-spectrum) 1;
 }
 
 @media (min-width: 64em) {

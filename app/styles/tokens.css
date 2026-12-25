@@ -26,6 +26,14 @@
      links. For granite and graphite only; it is unreadable on paper or concrete. */
   --new-lumber: #efc470;
 
+  /* A colour for every service division on the Services page (Chris, 2026-12-24): its plate, heading
+     band, service names, and drawing. Used through app/styles/divisions.css. */
+  --division-transform: #17706e;
+  --division-build: #a4422a;
+  --division-protect: #2c5282;
+  --division-power-and-connect: #6a3f73;
+  --division-finish-and-restore: #4c6b2f;
+
   /* Type */
   --font-display: "Antonio", "Arial Narrow", sans-serif;
   --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;

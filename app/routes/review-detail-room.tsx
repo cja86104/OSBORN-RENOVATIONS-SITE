@@ -24,7 +24,7 @@ export default function ReviewDetailRoom() {
         </div>
       </Surface>
       {SPECIMEN_DIVISIONS.map((division) => (
-        <section key={division.id} id={"division-" + division.id} className={styles.division} aria-labelledby={"heading-" + division.id}>
+        <section key={division.id} id={"division-" + division.id} className={styles.division} data-division={division.id} aria-labelledby={"heading-" + division.id}>
           <Surface material="steel" as="div" className={styles.divisionHeading}>
             <div className="container">
               <h2 id={"heading-" + division.id} className={styles.divisionName}>{division.name}</h2>

@@ -10,6 +10,7 @@
   min-width: 0;
   padding: var(--space-2);
   border: 1px solid var(--surface-rule);
+  border-top: var(--space-2) solid var(--division-color, var(--surface-rule));
 }
 
 .board {
@@ -37,15 +38,15 @@
 }
 
 .face[data-finish="floor"] {
-  --face-top: var(--surface-specimen-soft);
-  --face-front: var(--surface-specimen-shadow);
-  --face-right: var(--surface-specimen-midtone);
+  --face-top: var(--division-face-soft, var(--surface-specimen-soft));
+  --face-front: var(--division-face-lit, var(--surface-specimen-shadow));
+  --face-right: var(--division-face-mid, var(--surface-specimen-midtone));
 }
 
 .face[data-finish="tile"] {
-  --face-top: var(--surface-specimen-lit);
-  --face-front: var(--surface-specimen-soft);
-  --face-right: var(--surface-specimen-midtone);
+  --face-top: var(--division-face-pale, var(--surface-specimen-lit));
+  --face-front: var(--division-face-soft, var(--surface-specimen-soft));
+  --face-right: var(--division-face-mid, var(--surface-specimen-midtone));
 }
 
 .face[data-finish="wall"] {
@@ -55,9 +56,9 @@
 }
 
 .face[data-finish="cabinet"] {
-  --face-top: var(--surface-specimen-soft);
-  --face-front: var(--surface-specimen-midtone);
-  --face-right: var(--surface-specimen-shadow);
+  --face-top: var(--division-face-lit, var(--surface-specimen-soft));
+  --face-front: var(--division-color, var(--surface-specimen-midtone));
+  --face-right: var(--division-face-deep, var(--surface-specimen-shadow));
 }
 
 .face[data-finish="stone"],
@@ -86,9 +87,9 @@
 }
 
 .face[data-finish="insulation"] {
-  --face-top: var(--surface-specimen-soft);
-  --face-front: var(--surface-specimen-midtone);
-  --face-right: var(--surface-specimen-shadow);
+  --face-top: var(--division-face-pale, var(--surface-specimen-soft));
+  --face-front: var(--division-face-soft, var(--surface-specimen-midtone));
+  --face-right: var(--division-face-mid, var(--surface-specimen-shadow));
 }
 
 .face[data-finish="glass"] {
@@ -96,6 +97,18 @@
   --face-front: var(--surface-specimen-soft);
   --face-right: var(--surface-specimen-lit);
   opacity: 0.46;
+}
+
+/* Where the trade's own work is neither floor, tile nor cabinet, it carries the division's colour:
+   roof shingles, a new home's roof, and the pipes, panels and ducts of Power & Connect. */
+.face[data-part^="shingle-"],
+.face[data-part^="cover-"],
+[data-division="build"] .face[data-part="roof-left"],
+[data-division="build"] .face[data-part="roof-right"],
+[data-division="power-and-connect"] .face[data-finish="metal"] {
+  --face-top: var(--division-face-lit, var(--surface-specimen-midtone));
+  --face-front: var(--division-color, var(--surface-specimen-shadow));
+  --face-right: var(--division-face-deep, var(--surface-specimen-deep));
 }
 
 .face[data-face="top"] {
@@ -143,8 +156,8 @@
   transform: translate(-50%, -50%);
   border: 1px solid var(--on-surface);
   border-radius: 50%;
-  background: var(--surface-recess);
-  color: var(--on-surface);
+  background: var(--division-color, var(--surface-recess));
+  color: var(--on-division, var(--on-surface));
   font-size: var(--text-label);
   font-weight: 700;
 }
@@ -182,6 +195,8 @@
   aspect-ratio: 1;
   border: 1px solid var(--surface-control);
   border-radius: 50%;
+  background: var(--division-color, transparent);
+  color: var(--on-division, inherit);
   font-size: var(--text-label);
   font-weight: 700;
 }

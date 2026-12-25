@@ -1,0 +1,60 @@
+/*
+ * One colour for each service division (Chris, 2026-12-24). Any element with data-division carries
+ * its division's colour and the shades made from it; the Services page's plates, bands, sheets and
+ * drawings read only these. Lettering on --division-color and --division-shade is --on-division.
+ * The unit test checks every pairing, so change a colour in tokens.css, never here.
+ */
+:root {
+  /* The five colours in page order, as one band. */
+  --division-spectrum: linear-gradient(
+    to right,
+    var(--division-transform) 0 20%,
+    var(--division-build) 20% 40%,
+    var(--division-protect) 40% 60%,
+    var(--division-power-and-connect) 60% 80%,
+    var(--division-finish-and-restore) 80%
+  );
+}
+
+[data-division="transform"] {
+  --division-color: var(--division-transform);
+}
+
+[data-division="build"] {
+  --division-color: var(--division-build);
+}
+
+[data-division="protect"] {
+  --division-color: var(--division-protect);
+}
+
+[data-division="power-and-connect"] {
+  --division-color: var(--division-power-and-connect);
+}
+
+[data-division="finish-and-restore"] {
+  --division-color: var(--division-finish-and-restore);
+}
+
+[data-division] {
+  --on-division: var(--color-chalk);
+  /* The sheet behind a division's services, a plate's lit edge, and a plate under the pointer. */
+  --division-tint: color-mix(in srgb, var(--division-color) 8%, white);
+  --division-edge: color-mix(in srgb, var(--division-color) 50%, var(--color-chalk));
+  --division-shade: color-mix(in srgb, var(--division-color) 78%, var(--color-graphite));
+  --division-selected: white;
+  /* Drawing faces only, never text: from palest to deepest. */
+  --division-face-pale: color-mix(in srgb, var(--division-color) 25%, white);
+  --division-face-soft: color-mix(in srgb, var(--division-color) 45%, white);
+  --division-face-mid: color-mix(in srgb, var(--division-color) 60%, white);
+  --division-face-lit: color-mix(in srgb, var(--division-color) 80%, white);
+  --division-face-deep: color-mix(in srgb, var(--division-color) 70%, black);
+}
+
+/* A division's sheet: white tinted with its colour, and its controls and rules drawn in it. */
+.material-paper[data-division] {
+  --surface-control: var(--division-color);
+  --surface-rule: color-mix(in srgb, var(--division-color) 35%, transparent);
+  background-color: var(--division-tint);
+  background-image: none;
+}

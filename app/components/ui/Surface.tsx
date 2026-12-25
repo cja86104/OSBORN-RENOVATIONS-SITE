@@ -9,14 +9,16 @@ interface SurfaceProps {
   as?: "section" | "div" | "main" | "header" | "footer";
   id?: string;
   className?: string;
+  /** A service division id: the surface takes that division's colour (app/styles/divisions.css). */
+  division?: string;
   children: ReactNode;
 }
 
 /** A section of the page made of one material; children inherit its readable text, rule and focus colours. */
-export function Surface({ material, as: Element = "section", id, className, children }: SurfaceProps) {
+export function Surface({ material, as: Element = "section", id, className, division, children }: SurfaceProps) {
   const classes = [`material-${material}`, styles.surface, className].filter((name) => name !== undefined).join(" ");
   return (
-    <Element id={id} className={classes}>
+    <Element id={id} className={classes} data-division={division}>
       {children}
     </Element>
   );

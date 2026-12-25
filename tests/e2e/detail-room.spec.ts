@@ -33,6 +33,29 @@ for (const width of [320, 390, 768, 1280]) {
   });
 }
 
+test("each division keeps one colour from its plate through its heading, service names and drawing", async ({ page }) => {
+  const seen = new Set<string>();
+  for (const division of SERVICE_DIVISIONS) {
+    await page.goto("about:blank");
+    await page.goto(`/services#division-${division.id}`);
+    const section = page.locator(`#division-${division.id}`);
+    await expect(section.locator("[data-marker]")).toHaveCount(4);
+    const band = await section.locator("h2").evaluate((heading) => {
+      const strip = heading.closest("[data-division-band]");
+      if (!strip) throw new Error("The heading has no division band");
+      return { colour: getComputedStyle(strip).backgroundColor, full: strip.getBoundingClientRect().width === document.documentElement.clientWidth };
+    });
+    expect(band.full, division.id).toBe(true);
+    const plate = page.locator(`nav a[href="#division-${division.id}"]`);
+    // Polled: the plate eases back from its hover colour.
+    await expect(plate).toHaveCSS("background-color", band.colour);
+    await expect(section.locator("h3 a").first()).toHaveCSS("color", band.colour);
+    await expect(section.locator("[data-marker]").first()).toHaveCSS("background-color", band.colour);
+    seen.add(band.colour);
+  }
+  expect(seen.size).toBe(SERVICE_DIVISIONS.length);
+});
+
 test("direct links to all 17 verified services scroll to the correct unchanged anchors", async ({ page }) => {
   for (const service of SERVICES) {
     await page.goto("about:blank");
@@ -90,6 +113,9 @@ test("selection replaces one visible board, synchronizes history, and lays out b
   await expect(page.locator('[data-specimen="kitchens"]')).toBeVisible();
   await expect(kitchen).toHaveAttribute("aria-current", "location");
   await expect(page.locator("[data-specimen-board]")).toHaveCount(1);
+  // The chosen service, and only that one, is lit white on its division's sheet.
+  await expect(page.locator("#kitchens")).toHaveCSS("background-color", "rgb(255, 255, 255)");
+  await expect(page.locator("#bathrooms")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
   const layout = await page.locator('[data-detail-for="kitchens"]').evaluate((panel) => {
     const article = document.getElementById("kitchens");
     if (!article) throw new Error("Missing service article");
