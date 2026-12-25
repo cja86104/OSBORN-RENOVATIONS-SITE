@@ -72,8 +72,13 @@ describe("filmstrip selection", () => {
       if (category === undefined) throw new Error(service + " missing");
       return collectionFrame(category);
     };
-    // Other work holds only landscape photos; the others hold at least one portrait photo.
-    expect(frame("other-work")).toBe("landscape");
+    // Every collection holds at least one portrait photo; without its portraits, one is landscape.
+    const other = exhibitionCategory("other-work");
+    if (other === undefined) throw new Error("other-work missing");
+    const landscapes = other.photos.filter((entry) => entry.photo.width > entry.photo.height);
+    expect(landscapes.length).toBeGreaterThan(0);
+    expect(collectionFrame({ ...other, photos: landscapes })).toBe("landscape");
+    expect(frame("other-work")).toBe("portrait");
     expect(frame("kitchens")).toBe("portrait");
     expect(frame("bathrooms")).toBe("portrait");
     expect(frame("basements")).toBe("portrait");

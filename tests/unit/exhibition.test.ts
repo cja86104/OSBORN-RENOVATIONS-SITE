@@ -12,7 +12,7 @@ describe("P2 exhibition catalog", () => {
     expect(EXHIBITION.map((category) => category.slug)).toEqual(["kitchens", "bathrooms", "basements", "other-work"]);
     expect(EXHIBITION.map((category) => category.name)).toEqual(["Kitchens", "Bathrooms", "Basements", "Other work"]);
     expect(EXHIBITION.map((category) => category.service)).toEqual(["kitchens", "bathrooms", "basements", null]);
-    expect(EXHIBITION.map((category) => category.photos.length)).toEqual([43, 33, 25, 1]);
+    expect(EXHIBITION.map((category) => category.photos.length)).toEqual([50, 53, 25, 9]);
     expect(EXHIBITION.map((category) => category.featuredPhotoId)).toEqual(["blue-island", "freestanding-tub", "daylight-and-stairs", "living-area"]);
     for (const category of EXHIBITION) {
       expect(category.photos.some((photo) => photo.id === category.featuredPhotoId), category.slug).toBe(true);

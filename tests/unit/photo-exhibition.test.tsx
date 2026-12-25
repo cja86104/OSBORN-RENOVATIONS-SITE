@@ -57,9 +57,12 @@ describe("prerendered photo strip", () => {
   });
 
   it("frames every photo of a mixed collection in the same shape, from the first render", () => {
-    // Basements leads with a landscape photo but also holds a portrait one.
+    // Basements and Other work each lead with a landscape photo but also hold a portrait one.
     expect(renderCollection("basements")).toMatch(/data-orientation="portrait"/);
-    expect(renderCollection("other-work")).toMatch(/data-orientation="landscape"/);
+    expect(renderCollection("other-work")).toMatch(/data-orientation="portrait"/);
+    const landscapes = exhibitionCategory("other-work")?.photos.filter((entry) => entry.photo.width > entry.photo.height) ?? [];
+    expect(landscapes.length).toBeGreaterThan(0);
+    expect(renderCollection("other-work", { photos: landscapes })).toMatch(/data-orientation="landscape"/);
   });
 
   it("shows the open-in-place arrow on strip titles before the script runs, as they open the photograph", () => {

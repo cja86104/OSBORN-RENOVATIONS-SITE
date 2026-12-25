@@ -29,6 +29,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Launch (21 December 2026):** Chris directed that johnosbornrenovations.com go live today, without the Phase 6 form. The search-opening code is built; the domain, DNS and live checks are recorded in [docs/PHASE-08-LAUNCH.md](docs/PHASE-08-LAUNCH.md), including the Phase 8 items not yet done.
 
+**Logo in John's colors and photo round three (24 December 2026):** Chris supplied the client's color eagle (red #E8401A, gray #525854, yellow #F0C505, white), which replaces the one-color eagle in both wordmarks, the favicon and the home-screen icon; the lettering is unchanged. 35 new photos joined the gallery, now 137: Kitchens 50, Bathrooms 53, Basements 25, Other work 9. Five older rooms (inventory G36-G40) are held until Chris confirms whether they are before photos. The physical phone, full Playwright and live-site checks are Chris's.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.
@@ -140,7 +142,7 @@ Environment: Chris works on Windows 11 with PowerShell, VS Code and GitHub Deskt
 
 ## Brand and design system (Phase 2)
 
-Osborn's identity is grey (John's crew calls him "Osborn grey"). The Osborn Grey palette (Chris, 11 December 2026): graphite #242526, granite #393A39, steel #565857, osborn-grey #828480, pewter #B4B6B2, concrete #D6D5D0, chalk #F0EFEB, plus the real Osborn wordmark and eagle emblem (recoloured only). Headlines Antonio 700, body Hanken Grotesk, both self-hosted. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent colour needs Chris's approval.
+Osborn's identity is grey (John's crew calls him "Osborn grey"). The Osborn Grey palette (Chris, 11 December 2026): graphite #242526, granite #393A39, steel #565857, osborn-grey #828480, pewter #B4B6B2, concrete #D6D5D0, chalk #F0EFEB, plus the real Osborn wordmark: chalk or graphite lettering with the eagle emblem always in John's own colors (Chris, 24 December 2026), never recoloured. Headlines Antonio 700, body Hanken Grotesk, both self-hosted. Allen Code Co.'s orange (#f97316) is Chris's own brand and is **not** used on this client site. Any accent colour needs Chris's approval.
 
 Rules for every page and component:
 - Hex colours exist only in `app/styles/tokens.css` (test-enforced). Everything else uses the tokens.
@@ -149,7 +151,7 @@ Rules for every page and component:
 - Component styles live in the component's `.module.css` with a generated declaration (`npm run css-types`).
 - Buttons are square, at least 44 × 44 px, with a visible focus ring on every surface; control borders use `--surface-control`; motion is off under reduced motion.
 - Breakpoints that depend on text width are in em (the header switches at 64em), so they follow the visitor's default font size. `MobileMenu`'s `DESKTOP_QUERY` must match the header's breakpoint.
-- The home page is about 8 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
+- The home page is about 5 KiB under its 500 KiB fonts-and-images budget (README "Build baseline"): any new texture, font weight or above-the-fold image needs something else to shrink first.
 - A navigation item appears only when its destination exists (`availableNavItems`); never add a link to a page that is not published.
 - Phones show a compact "Call" link beside Menu (the "Call or text" nav item); the footer shows the phone, "Carlisle, PA" and the line `PA Home Improvement Contractor Registration PA080439 · Insured` on every page.
 
@@ -167,7 +169,7 @@ Rules for every page and component:
 
 The originals stay in `C:\workspace\OSBORN-RENOVATIONS-PHOTOS` (private, read-only); the source list and exporter are local and gitignored in `.superpowers/gallery/` (`sources.json`, `export.py`, `srgb.icc`).
 1. Add each new photo's inventory row (sorted folder + `photo-inventory.csv`, as John's earlier batches).
-2. In `sources.json`, add one entry per photo: `inventoryId`, `collection`, `publicId` (kebab-case, unique), `label`, `caption`, `alt` (written from what the photo shows; Chris approves wording). For a new collection, add `{ slug, name, service (published service or null), featuredPhotoId }` to `collections` and its slug to `EXHIBITION_SLUGS`. Leave `authorization` out: the export assigns the next `REL-2026-NNN`.
+2. In `sources.json`, add one entry per photo: `inventoryId`, `collection`, `publicId` (kebab-case, unique), `label`, `caption`, `alt` (written from what the photo shows; Chris approves wording). For a new collection, add `{ slug, name, service (published service or null), featuredPhotoId }` to `collections` and its slug to `EXHIBITION_SLUGS`. Add `crop` (left, top, right, bottom as fractions) only to remove something that is not the work, such as a finger over the lens. Leave `authorization` out: the export assigns the next `REL-2026-NNN`.
 3. Run `python3 .superpowers/gallery/export.py` from the repo root (needs Python 3 + Pillow; `--photos <folder>` if the originals are elsewhere). It writes the WebPs, `app/content/exhibition.ts` data, `config/exhibition-releases.ts` and the asset-register rows between the gallery markers; re-running with an unchanged list rewrites nothing. Photos already released keep their exact files (only wording follows the list); `--reencode` re-encodes them, which changes published files, so use it only on purpose. It reports any stale file for removal.
 4. Update the collection counts pinned in `tests/unit/exhibition.test.ts` and, for a new collection, the gallery paths in the route tests and `WORK_PAGE.galleryDescription`.
 5. Run `npm run verify` (the release gate checks every file, digest, size cap and register row).

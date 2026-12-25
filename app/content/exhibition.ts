@@ -1059,6 +1059,174 @@ export const EXHIBITION: readonly ExhibitionCategory[] = [
           "height": 1072,
           "alt": "A kitchen with a gray shiplap island, white cabinets and a black range hood."
         }
+      },
+      {
+        "id": "sage-white-kitchen",
+        "label": "Sage and white cabinets",
+        "caption": "Sage base cabinets, white uppers and black hardware around a dark wood island top.",
+        "photo": {
+          "src": "/work/gallery/kitchens/sage-white-kitchen-720.webp",
+          "srcSet": "/work/gallery/kitchens/sage-white-kitchen-720.webp 720w, /work/gallery/kitchens/sage-white-kitchen-1440.webp 1440w",
+          "width": 720,
+          "height": 540,
+          "alt": "A kitchen with sage green lower cabinets, white upper cabinets and a dark wood island top."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/sage-white-kitchen-thumb.webp",
+          "width": 320,
+          "height": 240,
+          "alt": "A kitchen with sage green lower cabinets, white upper cabinets and a dark wood island top."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/sage-white-kitchen-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A kitchen with sage green lower cabinets, white upper cabinets and a dark wood island top."
+        }
+      },
+      {
+        "id": "dark-wood-island-top",
+        "label": "Dark wood island top",
+        "caption": "A broad dark wood island top facing the range and white upper cabinets.",
+        "photo": {
+          "src": "/work/gallery/kitchens/dark-wood-island-top-720.webp",
+          "srcSet": "/work/gallery/kitchens/dark-wood-island-top-720.webp 720w, /work/gallery/kitchens/dark-wood-island-top-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A dark wood island top in a kitchen with sage lower and white upper cabinets."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/dark-wood-island-top-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A dark wood island top in a kitchen with sage lower and white upper cabinets."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/dark-wood-island-top-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A dark wood island top in a kitchen with sage lower and white upper cabinets."
+        }
+      },
+      {
+        "id": "light-wood-kitchen-pendants",
+        "label": "Light wood kitchen and pendants",
+        "caption": "Slab-front wood cabinets, a veined peninsula top and a cluster of open-frame pendants.",
+        "photo": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-pendants-720.webp",
+          "srcSet": "/work/gallery/kitchens/light-wood-kitchen-pendants-720.webp 720w, /work/gallery/kitchens/light-wood-kitchen-pendants-1440.webp 1440w",
+          "width": 720,
+          "height": 540,
+          "alt": "A light wood kitchen with white appliances, a veined countertop and hanging pendants."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-pendants-thumb.webp",
+          "width": 320,
+          "height": 240,
+          "alt": "A light wood kitchen with white appliances, a veined countertop and hanging pendants."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-pendants-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A light wood kitchen with white appliances, a veined countertop and hanging pendants."
+        }
+      },
+      {
+        "id": "light-wood-kitchen-sink-wall",
+        "label": "Light wood sink wall",
+        "caption": "Wood cabinets, open shelves and a rose-toned tile backsplash around the sink.",
+        "photo": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-sink-wall-720.webp",
+          "srcSet": "/work/gallery/kitchens/light-wood-kitchen-sink-wall-720.webp 720w, /work/gallery/kitchens/light-wood-kitchen-sink-wall-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A light wood kitchen with a dark faucet, open shelves and wood-look flooring."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-sink-wall-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A light wood kitchen with a dark faucet, open shelves and wood-look flooring."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/light-wood-kitchen-sink-wall-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A light wood kitchen with a dark faucet, open shelves and wood-look flooring."
+        }
+      },
+      {
+        "id": "light-wood-range-wall",
+        "label": "Light wood range wall",
+        "caption": "Wood cabinets and rose-toned tile around the range.",
+        "photo": {
+          "src": "/work/gallery/kitchens/light-wood-range-wall-720.webp",
+          "srcSet": "/work/gallery/kitchens/light-wood-range-wall-720.webp 720w, /work/gallery/kitchens/light-wood-range-wall-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A white range and microwave between light wood cabinets with a rose-toned backsplash."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/light-wood-range-wall-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A white range and microwave between light wood cabinets with a rose-toned backsplash."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/light-wood-range-wall-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A white range and microwave between light wood cabinets with a rose-toned backsplash."
+        }
+      },
+      {
+        "id": "wood-kitchen-platform",
+        "label": "Wood kitchen and raised platform",
+        "caption": "Wood cabinets, a mosaic backsplash and a raised wood platform by the window.",
+        "photo": {
+          "src": "/work/gallery/kitchens/wood-kitchen-platform-720.webp",
+          "srcSet": "/work/gallery/kitchens/wood-kitchen-platform-720.webp 720w, /work/gallery/kitchens/wood-kitchen-platform-1440.webp 1440w",
+          "width": 720,
+          "height": 540,
+          "alt": "An open kitchen with wood cabinets, stainless appliances and a raised wood platform."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/wood-kitchen-platform-thumb.webp",
+          "width": 320,
+          "height": 240,
+          "alt": "An open kitchen with wood cabinets, stainless appliances and a raised wood platform."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/wood-kitchen-platform-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "An open kitchen with wood cabinets, stainless appliances and a raised wood platform."
+        }
+      },
+      {
+        "id": "open-knee-space-sink",
+        "label": "Sink with open knee space",
+        "caption": "A granite sink counter with open knee space beneath, beside a raised wood platform.",
+        "photo": {
+          "src": "/work/gallery/kitchens/open-knee-space-sink-720.webp",
+          "srcSet": "/work/gallery/kitchens/open-knee-space-sink-720.webp 720w, /work/gallery/kitchens/open-knee-space-sink-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A kitchen sink counter open underneath, with a dishwasher and mosaic tile backsplash."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/kitchens/open-knee-space-sink-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A kitchen sink counter open underneath, with a dishwasher and mosaic tile backsplash."
+        },
+        "large": {
+          "src": "/work/gallery/kitchens/open-knee-space-sink-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A kitchen sink counter open underneath, with a dishwasher and mosaic tile backsplash."
+        }
       }
     ]
   },
@@ -1854,6 +2022,486 @@ export const EXHIBITION: readonly ExhibitionCategory[] = [
           "height": 1280,
           "alt": "A floating white double sink under two backlit mirrors."
         }
+      },
+      {
+        "id": "blue-stone-look-tub",
+        "label": "Blue stone-look bath",
+        "caption": "A freestanding tub on blue stone-look tile with a pebble shower floor.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/blue-stone-look-tub-720.webp",
+          "srcSet": "/work/gallery/bathrooms/blue-stone-look-tub-720.webp 720w, /work/gallery/bathrooms/blue-stone-look-tub-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A blue stone-look tiled bathroom with a freestanding tub, toilet and pebble shower floor."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/blue-stone-look-tub-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A blue stone-look tiled bathroom with a freestanding tub, toilet and pebble shower floor."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/blue-stone-look-tub-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A blue stone-look tiled bathroom with a freestanding tub, toilet and pebble shower floor."
+        }
+      },
+      {
+        "id": "pebble-floor-open-shower",
+        "label": "Open shower with pebble floor",
+        "caption": "An open shower with a pebble floor, grab bars and two recessed niches.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/pebble-floor-open-shower-720.webp",
+          "srcSet": "/work/gallery/bathrooms/pebble-floor-open-shower-720.webp 720w, /work/gallery/bathrooms/pebble-floor-open-shower-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "An open shower with a pebble floor and blue stone-look wall tile."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/pebble-floor-open-shower-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "An open shower with a pebble floor and blue stone-look wall tile."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/pebble-floor-open-shower-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "An open shower with a pebble floor and blue stone-look wall tile."
+        }
+      },
+      {
+        "id": "navy-bath-tub",
+        "label": "Navy bath and freestanding tub",
+        "caption": "A freestanding tub under the window, with white tile below navy walls.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/navy-bath-tub-720.webp",
+          "srcSet": "/work/gallery/bathrooms/navy-bath-tub-720.webp 720w, /work/gallery/bathrooms/navy-bath-tub-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A freestanding white tub and a wood stool in a bathroom with navy walls."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/navy-bath-tub-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A freestanding white tub and a wood stool in a bathroom with navy walls."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/navy-bath-tub-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A freestanding white tub and a wood stool in a bathroom with navy walls."
+        }
+      },
+      {
+        "id": "navy-bath-glass-shower",
+        "label": "Navy bath, glass shower",
+        "caption": "A glass shower with white tile and a hexagon floor beside the tub.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/navy-bath-glass-shower-720.webp",
+          "srcSet": "/work/gallery/bathrooms/navy-bath-glass-shower-720.webp 720w, /work/gallery/bathrooms/navy-bath-glass-shower-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A frameless glass shower with white tile next to a freestanding tub and navy walls."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/navy-bath-glass-shower-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A frameless glass shower with white tile next to a freestanding tub and navy walls."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/navy-bath-glass-shower-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A frameless glass shower with white tile next to a freestanding tub and navy walls."
+        }
+      },
+      {
+        "id": "glass-shower-to-tub",
+        "label": "Glass shower to tub",
+        "caption": "White wall tile, a hexagon shower floor and the freestanding tub beyond.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/glass-shower-to-tub-720.webp",
+          "srcSet": "/work/gallery/bathrooms/glass-shower-to-tub-720.webp 720w, /work/gallery/bathrooms/glass-shower-to-tub-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A glass-enclosed white tile shower with a freestanding tub in the background."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/glass-shower-to-tub-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A glass-enclosed white tile shower with a freestanding tub in the background."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/glass-shower-to-tub-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A glass-enclosed white tile shower with a freestanding tub in the background."
+        }
+      },
+      {
+        "id": "marble-look-gray-niche",
+        "label": "Marble-look shower, gray niche",
+        "caption": "Marble-look wall tile, a gray tile niche and a slide-bar handheld.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/marble-look-gray-niche-720.webp",
+          "srcSet": "/work/gallery/bathrooms/marble-look-gray-niche-720.webp 720w, /work/gallery/bathrooms/marble-look-gray-niche-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A marble-look tiled shower with a gray subway tile niche and corner shelves."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/marble-look-gray-niche-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A marble-look tiled shower with a gray subway tile niche and corner shelves."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/marble-look-gray-niche-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A marble-look tiled shower with a gray subway tile niche and corner shelves."
+        }
+      },
+      {
+        "id": "olive-vanity-lit-mirrors",
+        "label": "Green-gray vanity and lit mirrors",
+        "caption": "A green-gray double vanity with a veined white top and two lit mirrors.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/olive-vanity-lit-mirrors-720.webp",
+          "srcSet": "/work/gallery/bathrooms/olive-vanity-lit-mirrors-720.webp 720w, /work/gallery/bathrooms/olive-vanity-lit-mirrors-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A double vanity with rectangular sinks, brushed fixtures and two lit mirrors."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/olive-vanity-lit-mirrors-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A double vanity with rectangular sinks, brushed fixtures and two lit mirrors."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/olive-vanity-lit-mirrors-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A double vanity with rectangular sinks, brushed fixtures and two lit mirrors."
+        }
+      },
+      {
+        "id": "olive-vanity-stone-floor",
+        "label": "Green-gray vanity and gray floor tile",
+        "caption": "Large gray floor tile, a green-gray vanity and the shower entry.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/olive-vanity-stone-floor-720.webp",
+          "srcSet": "/work/gallery/bathrooms/olive-vanity-stone-floor-720.webp 720w, /work/gallery/bathrooms/olive-vanity-stone-floor-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A bathroom with gray floor tile, a toilet and a green-gray vanity beside a tiled shower."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/olive-vanity-stone-floor-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A bathroom with gray floor tile, a toilet and a green-gray vanity beside a tiled shower."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/olive-vanity-stone-floor-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A bathroom with gray floor tile, a toilet and a green-gray vanity beside a tiled shower."
+        }
+      },
+      {
+        "id": "wide-lit-mirror-vanity",
+        "label": "Wide lit mirror",
+        "caption": "One wide lit mirror over a double vanity with matte black faucets.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/wide-lit-mirror-vanity-720.webp",
+          "srcSet": "/work/gallery/bathrooms/wide-lit-mirror-vanity-720.webp 720w, /work/gallery/bathrooms/wide-lit-mirror-vanity-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A double vanity with oval sinks and black faucets under a large lit mirror."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/wide-lit-mirror-vanity-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A double vanity with oval sinks and black faucets under a large lit mirror."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/wide-lit-mirror-vanity-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A double vanity with oval sinks and black faucets under a large lit mirror."
+        }
+      },
+      {
+        "id": "herringbone-tub-wall",
+        "label": "Herringbone tub wall",
+        "caption": "White herringbone tile around a curved tub and a window.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/herringbone-tub-wall-720.webp",
+          "srcSet": "/work/gallery/bathrooms/herringbone-tub-wall-720.webp 720w, /work/gallery/bathrooms/herringbone-tub-wall-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A curved white bathtub with white herringbone wall tile and a frosted window."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/herringbone-tub-wall-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A curved white bathtub with white herringbone wall tile and a frosted window."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/herringbone-tub-wall-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A curved white bathtub with white herringbone wall tile and a frosted window."
+        }
+      },
+      {
+        "id": "hexagon-floor-tub",
+        "label": "Hexagon floor and tub",
+        "caption": "Large gray hexagon floor tile leading to the tub.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-tub-720.webp",
+          "srcSet": "/work/gallery/bathrooms/hexagon-floor-tub-720.webp 720w, /work/gallery/bathrooms/hexagon-floor-tub-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A bathroom with gray hexagon floor tile, a dark vanity and a white tub."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-tub-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A bathroom with gray hexagon floor tile, a dark vanity and a white tub."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-tub-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A bathroom with gray hexagon floor tile, a dark vanity and a white tub."
+        }
+      },
+      {
+        "id": "hexagon-floor-curtain",
+        "label": "Hexagon floor and dark vanity",
+        "caption": "A dark vanity with a veined white top and large hexagon floor tile.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-curtain-720.webp",
+          "srcSet": "/work/gallery/bathrooms/hexagon-floor-curtain-720.webp 720w, /work/gallery/bathrooms/hexagon-floor-curtain-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A bathroom with a dark vanity, patterned shower curtain and gray hexagon floor."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-curtain-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A bathroom with a dark vanity, patterned shower curtain and gray hexagon floor."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/hexagon-floor-curtain-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A bathroom with a dark vanity, patterned shower curtain and gray hexagon floor."
+        }
+      },
+      {
+        "id": "black-frame-sliding-shower",
+        "label": "Black-framed sliding shower",
+        "caption": "A sliding glass shower with black hardware, white tile above and a wood-look floor.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/black-frame-sliding-shower-720.webp",
+          "srcSet": "/work/gallery/bathrooms/black-frame-sliding-shower-720.webp 720w, /work/gallery/bathrooms/black-frame-sliding-shower-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A walk-in shower with sliding glass doors, a black handheld shower and grab bar."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/black-frame-sliding-shower-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A walk-in shower with sliding glass doors, a black handheld shower and grab bar."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/black-frame-sliding-shower-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A walk-in shower with sliding glass doors, a black handheld shower and grab bar."
+        }
+      },
+      {
+        "id": "shower-with-fold-seat",
+        "label": "Shower with folding seat",
+        "caption": "Sliding glass, a black grab bar and a folding wood seat.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/shower-with-fold-seat-720.webp",
+          "srcSet": "/work/gallery/bathrooms/shower-with-fold-seat-720.webp 720w, /work/gallery/bathrooms/shower-with-fold-seat-1317.webp 1317w",
+          "width": 720,
+          "height": 787,
+          "alt": "A white shower with black-trimmed sliding glass doors and a folding wood seat."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/shower-with-fold-seat-thumb.webp",
+          "width": 320,
+          "height": 350,
+          "alt": "A white shower with black-trimmed sliding glass doors and a folding wood seat."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/shower-with-fold-seat-1317.webp",
+          "width": 1317,
+          "height": 1440,
+          "alt": "A white shower with black-trimmed sliding glass doors and a folding wood seat."
+        }
+      },
+      {
+        "id": "teal-linen-cabinet",
+        "label": "Teal linen cabinet",
+        "caption": "A tall teal linen cabinet with black pulls beside the window.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/teal-linen-cabinet-720.webp",
+          "srcSet": "/work/gallery/bathrooms/teal-linen-cabinet-720.webp 720w, /work/gallery/bathrooms/teal-linen-cabinet-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A tall teal built-in cabinet next to a window with black towel bars."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/teal-linen-cabinet-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A tall teal built-in cabinet next to a window with black towel bars."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/teal-linen-cabinet-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A tall teal built-in cabinet next to a window with black towel bars."
+        }
+      },
+      {
+        "id": "glass-tub-mosaic-stripe",
+        "label": "Glass tub enclosure",
+        "caption": "A glass-enclosed tub on a tiled deck, with mosaic running down the wall and deck.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/glass-tub-mosaic-stripe-720.webp",
+          "srcSet": "/work/gallery/bathrooms/glass-tub-mosaic-stripe-720.webp 720w, /work/gallery/bathrooms/glass-tub-mosaic-stripe-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A bathtub with a glass enclosure, white tile and a vertical mosaic stripe."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/glass-tub-mosaic-stripe-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A bathtub with a glass enclosure, white tile and a vertical mosaic stripe."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/glass-tub-mosaic-stripe-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A bathtub with a glass enclosure, white tile and a vertical mosaic stripe."
+        }
+      },
+      {
+        "id": "mosaic-stripe-niches",
+        "label": "Mosaic stripe and niches",
+        "caption": "A vertical mosaic stripe with built-in niches over the tub.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/mosaic-stripe-niches-720.webp",
+          "srcSet": "/work/gallery/bathrooms/mosaic-stripe-niches-720.webp 720w, /work/gallery/bathrooms/mosaic-stripe-niches-1403.webp 1403w",
+          "width": 720,
+          "height": 739,
+          "alt": "White tiled tub walls with a vertical mosaic stripe holding recessed niches."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/mosaic-stripe-niches-thumb.webp",
+          "width": 320,
+          "height": 329,
+          "alt": "White tiled tub walls with a vertical mosaic stripe holding recessed niches."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/mosaic-stripe-niches-1403.webp",
+          "width": 1403,
+          "height": 1440,
+          "alt": "White tiled tub walls with a vertical mosaic stripe holding recessed niches."
+        }
+      },
+      {
+        "id": "stone-look-walk-in",
+        "label": "Stone-look walk-in shower",
+        "caption": "A stone-look walk-in shower with a mosaic floor, rain head and handheld.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/stone-look-walk-in-720.webp",
+          "srcSet": "/work/gallery/bathrooms/stone-look-walk-in-720.webp 720w, /work/gallery/bathrooms/stone-look-walk-in-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A walk-in shower with tan stone-look tile, a mosaic floor and dark fixtures."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/stone-look-walk-in-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A walk-in shower with tan stone-look tile, a mosaic floor and dark fixtures."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/stone-look-walk-in-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A walk-in shower with tan stone-look tile, a mosaic floor and dark fixtures."
+        }
+      },
+      {
+        "id": "tiled-tub-deck",
+        "label": "Tiled tub deck",
+        "caption": "A soaking tub in a tiled deck with a wood-paneled front, under the windows.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/tiled-tub-deck-720.webp",
+          "srcSet": "/work/gallery/bathrooms/tiled-tub-deck-720.webp 720w, /work/gallery/bathrooms/tiled-tub-deck-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A drop-in tub with a stone-look tile deck below a row of windows."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/tiled-tub-deck-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A drop-in tub with a stone-look tile deck below a row of windows."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/tiled-tub-deck-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A drop-in tub with a stone-look tile deck below a row of windows."
+        }
+      },
+      {
+        "id": "sliding-shower-before-paint",
+        "label": "Sliding glass shower, before paint",
+        "caption": "The tile and sliding glass in place, with the ceiling and trim still to be finished.",
+        "photo": {
+          "src": "/work/gallery/bathrooms/sliding-shower-before-paint-720.webp",
+          "srcSet": "/work/gallery/bathrooms/sliding-shower-before-paint-720.webp 720w, /work/gallery/bathrooms/sliding-shower-before-paint-1440.webp 1440w",
+          "width": 720,
+          "height": 540,
+          "alt": "A marble-look shower with a mosaic band, in a bathroom still taped for painting."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/bathrooms/sliding-shower-before-paint-thumb.webp",
+          "width": 320,
+          "height": 240,
+          "alt": "A marble-look shower with a mosaic band, in a bathroom still taped for painting."
+        },
+        "large": {
+          "src": "/work/gallery/bathrooms/sliding-shower-before-paint-1440.webp",
+          "width": 1440,
+          "height": 1080,
+          "alt": "A marble-look shower with a mosaic band, in a bathroom still taped for painting."
+        }
       }
     ]
   },
@@ -2487,6 +3135,198 @@ export const EXHIBITION: readonly ExhibitionCategory[] = [
           "width": 1280,
           "height": 960,
           "alt": "An empty living room with wood-look flooring, two windows and a ceiling fan."
+        }
+      },
+      {
+        "id": "stone-look-fireplace-mantel",
+        "label": "Fireplace wall and mantel",
+        "caption": "Dark stone-look panels, a linear fireplace and a rough wood mantel between blue doors.",
+        "photo": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-mantel-720.webp",
+          "srcSet": "/work/gallery/other-work/stone-look-fireplace-mantel-720.webp 720w, /work/gallery/other-work/stone-look-fireplace-mantel-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A dark stone-look fireplace wall with a wood mantel and two blue doors."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-mantel-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A dark stone-look fireplace wall with a wood mantel and two blue doors."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-mantel-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A dark stone-look fireplace wall with a wood mantel and two blue doors."
+        }
+      },
+      {
+        "id": "stone-look-fireplace-wall",
+        "label": "Fireplace wall and blue doors",
+        "caption": "A linear fireplace set in dark stone-look panels, beside a raised wood platform.",
+        "photo": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-wall-720.webp",
+          "srcSet": "/work/gallery/other-work/stone-look-fireplace-wall-720.webp 720w, /work/gallery/other-work/stone-look-fireplace-wall-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A linear fireplace in a dark stone-look wall between two blue doors."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-wall-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A linear fireplace in a dark stone-look wall between two blue doors."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/stone-look-fireplace-wall-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A linear fireplace in a dark stone-look wall between two blue doors."
+        }
+      },
+      {
+        "id": "platform-floating-shelves",
+        "label": "Raised platform and floating shelves",
+        "caption": "A raised wood platform with paneled front below wraparound floating shelves.",
+        "photo": {
+          "src": "/work/gallery/other-work/platform-floating-shelves-720.webp",
+          "srcSet": "/work/gallery/other-work/platform-floating-shelves-720.webp 720w, /work/gallery/other-work/platform-floating-shelves-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A raised wood platform in a corner with two long wood shelves above."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/platform-floating-shelves-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A raised wood platform in a corner with two long wood shelves above."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/platform-floating-shelves-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A raised wood platform in a corner with two long wood shelves above."
+        }
+      },
+      {
+        "id": "sliding-glass-room-divider",
+        "label": "Sliding glass room divider",
+        "caption": "Black-framed sliding glass under a wood header divides two rooms.",
+        "photo": {
+          "src": "/work/gallery/other-work/sliding-glass-room-divider-720.webp",
+          "srcSet": "/work/gallery/other-work/sliding-glass-room-divider-720.webp 720w, /work/gallery/other-work/sliding-glass-room-divider-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "Black-framed sliding glass panels between two rooms with wood-look flooring."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/sliding-glass-room-divider-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "Black-framed sliding glass panels between two rooms with wood-look flooring."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/sliding-glass-room-divider-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "Black-framed sliding glass panels between two rooms with wood-look flooring."
+        }
+      },
+      {
+        "id": "bedroom-sink-cabinet",
+        "label": "Bedroom with sink cabinet",
+        "caption": "A wood sink cabinet with a dark stone top against a navy wall.",
+        "photo": {
+          "src": "/work/gallery/other-work/bedroom-sink-cabinet-720.webp",
+          "srcSet": "/work/gallery/other-work/bedroom-sink-cabinet-720.webp 720w, /work/gallery/other-work/bedroom-sink-cabinet-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A bedroom with a navy wall, a wood sink cabinet and wood-look flooring."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/bedroom-sink-cabinet-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A bedroom with a navy wall, a wood sink cabinet and wood-look flooring."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/bedroom-sink-cabinet-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A bedroom with a navy wall, a wood sink cabinet and wood-look flooring."
+        }
+      },
+      {
+        "id": "wood-trimmed-doorway",
+        "label": "Wood-trimmed doorway",
+        "caption": "A wood-trimmed doorway opening onto a bright hall with plank flooring.",
+        "photo": {
+          "src": "/work/gallery/other-work/wood-trimmed-doorway-720.webp",
+          "srcSet": "/work/gallery/other-work/wood-trimmed-doorway-720.webp 720w, /work/gallery/other-work/wood-trimmed-doorway-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A doorway with wood trim looking down a light gray hallway."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/wood-trimmed-doorway-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A doorway with wood trim looking down a light gray hallway."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/wood-trimmed-doorway-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A doorway with wood trim looking down a light gray hallway."
+        }
+      },
+      {
+        "id": "hall-plank-floor",
+        "label": "Hall and plank floor",
+        "caption": "Wood-look plank flooring running the length of a gray hall.",
+        "photo": {
+          "src": "/work/gallery/other-work/hall-plank-floor-720.webp",
+          "srcSet": "/work/gallery/other-work/hall-plank-floor-720.webp 720w, /work/gallery/other-work/hall-plank-floor-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A gray hallway with wood-look plank flooring leading to a wood-trimmed doorway."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/hall-plank-floor-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A gray hallway with wood-look plank flooring leading to a wood-trimmed doorway."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/hall-plank-floor-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A gray hallway with wood-look plank flooring leading to a wood-trimmed doorway."
+        }
+      },
+      {
+        "id": "utility-room-wash-station",
+        "label": "Utility room wash station",
+        "caption": "A tiled wash station with a low shower base and steel sink beside the laundry.",
+        "photo": {
+          "src": "/work/gallery/other-work/utility-room-wash-station-720.webp",
+          "srcSet": "/work/gallery/other-work/utility-room-wash-station-720.webp 720w, /work/gallery/other-work/utility-room-wash-station-1080.webp 1080w",
+          "width": 720,
+          "height": 960,
+          "alt": "A utility room with a tiled wash area, steel sink, washer and dryer."
+        },
+        "thumbnail": {
+          "src": "/work/gallery/other-work/utility-room-wash-station-thumb.webp",
+          "width": 320,
+          "height": 427,
+          "alt": "A utility room with a tiled wash area, steel sink, washer and dryer."
+        },
+        "large": {
+          "src": "/work/gallery/other-work/utility-room-wash-station-1080.webp",
+          "width": 1080,
+          "height": 1440,
+          "alt": "A utility room with a tiled wash area, steel sink, washer and dryer."
         }
       }
     ]
