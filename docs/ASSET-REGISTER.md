@@ -9,7 +9,7 @@ Register as of Phase 4 (checked 15 December 2026 against the shipped files; Phas
 | Osborn wordmark and eagle emblem (company logo) | Contractor OS repo `docs/design/2026-12-08-locked-mockups/osborn-wordmark-navy.png` and `osborn-eagle-emblem.png` | **Approved** by Chris, 11 December 2026, as the actual company logo; chalk and graphite recolours approved for the public site. Since 24 December 2026 the eagle is John's color version, supplied by Chris; the one-color eagle is no longer used. No vector version exists | See published assets below |
 | Architectural scene geometry, materials and stills | Phase 4: procedural house in code (`app/anatomy/`), three.js 0.187.0 (MIT, approved by Chris 2026-12-15); no model files | **Created** (Phase 4); stills listed below | Shown only as an illustration, captioned as not an Osborn project |
 | Web fonts | Phase 2 typography | **Approved** by Chris, 11 December 2026: Antonio and Hanken Grotesk via Fontsource 5.3.1, OFL-1.1 | See published assets below |
-| Photo of John Osborn (About page) | To be supplied by John (questionnaire Q 4.8) | Not received; not in repository. The About page shows its slot as "Image coming soon" (the only placeholder allowed, Chris, 2026-12-16; listed by the build-output test) | Entry below with John's permission before publication; then set `ABOUT.portrait.photo` and remove its line from the pending-slots test |
+| Photo of John Osborn (About page) | Supplied through Chris, 24 December 2026 (private intake ID G45) | **Published** at Chris's request; see "Owner portrait" below | None outstanding |
 | Actual Osborn project photos / before-after pairs | Phase 5 editorial portfolio (built 16 December 2026; publishes with the first project) | No approved publication assets recorded | Owner release and homeowner consent recorded privately (IDs in `app/content/project-releases.ts`); accurate caption and alt text; WebP under `public/work/<slug>/` with a row below per file (`public/work/<slug>/<file>`; the build refuses a photo without one); withdrawal: delete the entry, its release record and its files, rebuild |
 | Contractor OS public projection | Optional Phase 7 interface | No verified app publication contract | Recorded consent and owner release for each public derivative; version and revocation |
 
@@ -25,6 +25,12 @@ Register as of Phase 4 (checked 15 December 2026 against the shipped files; Phas
 | Concrete texture (1800, 900 wide) | As above | As above | Chris, 2026-12-11 | `app/styles/textures/concrete-1800.jpg`, `concrete-900.jpg` | Decorative background | None | As above |
 | Antonio 700 (latin) | Fontsource `@fontsource/antonio` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2, with the package's woff fallback, in build assets | — | — | Remove package and imports |
 | Hanken Grotesk variable | Fontsource `@fontsource-variable/hanken-grotesk` 5.3.1 | OFL-1.1 | Chris, 2026-12-11 | Self-hosted woff2 (latin, latin-ext and vietnamese subsets) in build assets | — | — | Remove package and imports |
+
+## Owner portrait (24 December 2026)
+
+| Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Portrait of John Osborn | Osborn-supplied photo, private intake ID G45 | 4:5 crop, 720 x 900 WebP; his living room replaced with a plain gray backdrop made from the site's own concrete texture; John himself is not retouched | Chris, 2026-12-24 | `public/about/john-osborn-720.webp` | Descriptive alt | Home interior removed; no EXIF | Set `ABOUT.portrait.photo` to null, list the waiting slot in the build-output test, delete the file |
 
 ## Published assets (Phase 4)
 
@@ -54,7 +60,7 @@ Chris confirmed the owner supplied and cleared the photos for public and private
 
 | Asset identifier | Source and owner | Approved revision / licence | Approval | Public file | Accessibility | Identifying-data review | Removal |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Kitchen exhibit | Osborn-owned photograph, private intake ID E14 | 3:2 crop, 720 x 480 WebP | Chris, 2026-12-16; private authorization record | `public/services/exhibits/kitchen-720.webp` | Descriptive room alt and caption | No visible identifying information; no EXIF | Clear selection, corresponding build-only authorization, delete both variants, restore pending slot and rebuild |
+| Kitchen exhibit | Osborn-owned photograph, private intake ID G06 (replaced E14 on 24 December 2026) | 3:2 crop, 720 x 480 WebP | Chris, 2026-12-24; private authorization record | `public/services/exhibits/kitchen-720.webp` | Descriptive room alt and caption | No visible identifying information; no EXIF | Clear selection, corresponding build-only authorization, delete both variants, restore pending slot and rebuild |
 | Kitchen exhibit large | Same source | 1440 x 960 WebP | Same | `public/services/exhibits/kitchen-1440.webp` | Same | Same | Same |
 | Bathroom exhibit | Osborn-owned photograph, private intake ID C02 | 3:2 crop, 720 x 480 WebP | Chris, 2026-12-16; private authorization record | `public/services/exhibits/bathroom-720.webp` | Descriptive room alt and caption | Right mirror reflection obscured for privacy; no EXIF; fixtures unaltered | Clear selection, corresponding build-only authorization, delete both variants, restore pending slot and rebuild |
 | Bathroom exhibit large | Same source | 1440 x 960 WebP | Same | `public/services/exhibits/bathroom-1440.webp` | Same | Same | Same |

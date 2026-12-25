@@ -17,6 +17,8 @@ const PALETTE = new Map<string, string>([
 const MATERIALS = ["graphite", "granite", "steel", "concrete", "paper"];
 /** The 3D house's trade colours (Phase 4): swatches beside their names in the Systems stage. */
 const TRADES = ["trade-hot", "trade-cold", "trade-power", "trade-air"];
+/** The home page's blueprint sheets (Chris, 2026-12-24): paper and line. */
+const BLUEPRINT = ["blueprint-paper", "blueprint-line"];
 const HEX_COLOUR = /#[0-9a-f]{3,8}\b/gi;
 
 interface Rgb {
@@ -145,7 +147,7 @@ describe("design tokens", () => {
       [...tokens.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1] ?? "", (m[2] ?? "").toLowerCase()]),
     );
     expect(defined).toEqual(PALETTE);
-    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size + TRADES.length);
+    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size + TRADES.length + BLUEPRINT.length);
   });
 
   it("defines the four trade colours of the 3D house, each clear against every part of granite", async () => {
@@ -157,6 +159,20 @@ describe("design tokens", () => {
       for (const background of backgrounds) {
         expect(contrast(hexToRgb(hex ?? "#000000"), background), trade).toBeGreaterThanOrEqual(3);
       }
+    }
+  });
+
+  it("defines blueprint paper and line, readable on each other and used only by the explorer's drawings", async () => {
+    const tokens = await readStyles("tokens.css");
+    const [paper, line] = BLUEPRINT.map((name) => new RegExp(String.raw`--${name}:\s*(#[0-9a-f]{6})\s*;`, "i").exec(tokens)?.[1]);
+    if (paper === undefined || line === undefined) throw new Error("blueprint tokens missing");
+    const sheet = hexToRgb(paper);
+    expect(contrast(hexToRgb(line), sheet)).toBeGreaterThanOrEqual(4.5);
+    // Lettering can cross a grid line: 18% line over the paper.
+    expect(contrast(hexToRgb(line), mix(hexToRgb(line), 0.18, sheet))).toBeGreaterThanOrEqual(4.5);
+    for (const file of await cssFilesUnder(APP_DIR)) {
+      if (file === join(STYLES_DIR, "tokens.css") || file.endsWith("ServiceExplorer.module.css")) continue;
+      expect((await readFile(file, "utf8")).includes("--blueprint-"), relative(APP_DIR, file)).toBe(false);
     }
   });
 

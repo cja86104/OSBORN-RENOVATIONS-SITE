@@ -16,6 +16,11 @@
   --trade-power: #f4c22b;
   --trade-air: #c9ced2;
 
+  /* The blueprint drawings on the home page (Chris, 2026-12-24): blue paper, pale lines and lettering.
+     For the drawing sheets only, never for page surfaces, text or controls. */
+  --blueprint-paper: #1d4e89;
+  --blueprint-line: #eaf2fb;
+
   /* Type */
   --font-display: "Antonio", "Arial Narrow", sans-serif;
   --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;

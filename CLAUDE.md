@@ -31,6 +31,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Logo in John's colors and photo round three (24 December 2026):** Chris supplied the client's color eagle (red #E8401A, gray #525854, yellow #F0C505, white), which replaces the one-color eagle in both wordmarks, the favicon and the home-screen icon; the lettering is unchanged. 35 new photos joined the gallery, now 137: Kitchens 50, Bathrooms 53, Basements 25, Other work 9. Five older rooms (inventory G36-G40) are held until Chris confirms whether they are before photos. The physical phone, full Playwright and live-site checks are Chris's.
 
+**Portrait, homepage kitchen and blueprint color (24 December 2026):** John's portrait is on About (`public/about/john-osborn-720.webp`, his living room replaced by a plain gray backdrop); no image slot is waiting. The homepage kitchen exhibit is now photo G06 (REL-2026-141). The two drawings in the home page's "What can we build for you?" section are blueprint sheets, using `--blueprint-paper` and `--blueprint-line`, which only `ServiceExplorer.module.css` may use (unit test).
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.

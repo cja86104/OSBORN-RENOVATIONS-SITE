@@ -18,6 +18,21 @@
 .introduction h2 { max-width: 15ch; }
 .introduction p { max-width: 60ch; margin: 0; }
 
+/* Both drawings are blueprint sheets: blue paper with pale lines. Everything drawn on them takes its
+   colours from these, so the sheets restate the surface colours instead of each line choosing one. */
+.bridge,
+.board {
+  --surface-recess: var(--blueprint-paper);
+  --surface-raised: color-mix(in srgb, var(--blueprint-line) 30%, var(--blueprint-paper));
+  --surface-control: var(--blueprint-line);
+  --surface-rule: color-mix(in srgb, var(--blueprint-line) 18%, transparent);
+  --on-surface: var(--blueprint-line);
+  --on-surface-muted: var(--blueprint-line);
+  background-color: var(--surface-recess);
+  background-image: linear-gradient(var(--surface-rule) 1px, transparent 1px), linear-gradient(to right, var(--surface-rule) 1px, transparent 1px);
+  background-size: 2rem 2rem;
+}
+
 .bridge {
   position: relative;
   align-self: stretch;
@@ -25,7 +40,7 @@
   max-width: 26rem;
   min-height: 8rem;
   margin-inline: auto;
-  border-bottom: 1px solid var(--surface-rule);
+  border: 1px solid var(--surface-control);
   padding: var(--space-3) var(--space-4);
 }
 
@@ -123,11 +138,8 @@
   position: relative;
   display: grid;
   gap: var(--space-2);
-  background-color: var(--surface-recess);
-  background-image: linear-gradient(var(--surface-rule) 1px, transparent 1px), linear-gradient(to right, var(--surface-rule) 1px, transparent 1px);
-  background-size: 2rem 2rem;
   border: 1px solid var(--surface-control);
-  box-shadow: inset 0 0 0 4px var(--surface-raised), inset 0 0 32px var(--surface-recess), 0 14px 26px color-mix(in srgb, var(--surface-recess) 75%, transparent);
+  box-shadow: inset 0 0 0 4px var(--surface-raised), inset 0 0 32px var(--surface-recess), 0 14px 26px color-mix(in srgb, var(--surface-overlay) 75%, transparent);
   padding: var(--space-4);
 }
 

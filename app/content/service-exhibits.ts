@@ -23,10 +23,10 @@ export const SERVICE_EXHIBITS: readonly ServiceExhibit[] = [
         src: "/services/exhibits/kitchen-720.webp",
         srcSet: "/services/exhibits/kitchen-720.webp 720w, /services/exhibits/kitchen-1440.webp 1440w",
         width: 720, height: 480,
-        alt: "Kitchen with light cabinetry, a dark island, patterned tile backsplash and stainless steel appliances.",
+        alt: "Open kitchen with wood cabinets, a wood range hood, gray mosaic tile backsplash, dark countertops and stainless steel appliances.",
       },
       label: "Kitchen renovation",
-      caption: "Cabinetry, island, patterned backsplash and pendant lighting.",
+      caption: "Wood cabinetry, mosaic backsplash, dark countertops and plank flooring.",
     },
   },
   {

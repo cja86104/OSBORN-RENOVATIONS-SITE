@@ -9,10 +9,10 @@ export interface ExhibitRelease {
 
 export const EXHIBIT_RELEASES: Readonly<Partial<Record<ExhibitService, ExhibitRelease>>> = {
   kitchens: {
-    authorization: "REL-2026-001",
+    authorization: "REL-2026-141",
     files: {
-      "/services/exhibits/kitchen-720.webp": "a2d889e3538a8b656760d39df2b69ac5959d5a120f12cf4c5d8c3e227579ed93",
-      "/services/exhibits/kitchen-1440.webp": "2dfeb55aafa8d7cb86080ea1e61cc0518a93b9373cdd8a4265522a64ea9bc25c",
+      "/services/exhibits/kitchen-720.webp": "17e344babffb4d318cb3a0275b6101ad015f1223e3c58741122d19e261b357cd",
+      "/services/exhibits/kitchen-1440.webp": "b4c5d7ca29930902d41106dcee9ff1c9c3b6f9fb7c54b228d12ba888b46d2565",
     },
   },
   bathrooms: {

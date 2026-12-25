@@ -18,12 +18,13 @@ function render(): string {
 }
 
 describe("about portrait", () => {
-  it("has John's portrait slot, waiting for his photo", () => {
+  it("shows John's photo, described, with no waiting slot left", () => {
     expect(ABOUT.portrait.label).toBe("Photo of John Osborn");
-    expect(ABOUT.portrait.photo).toBeNull();
     const html = render();
-    expect(html).toContain('data-image-pending="Photo of John Osborn"');
-    expect(html).toContain(">Image coming soon<");
+    expect(html).toContain('src="/about/john-osborn-720.webp"');
+    expect(html).toContain('alt="John Osborn, owner of Osborn Renovations, smiling in a dark gray company pullover."');
+    expect(html).not.toContain("data-image-pending");
+    expect(html).not.toContain("Image coming soon");
   });
 });
 

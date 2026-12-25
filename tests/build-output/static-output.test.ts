@@ -541,10 +541,9 @@ describe("static build output", () => {
       const words = (html.match(/>Image coming soon</g) ?? []).length;
       expect(words, `${file}: "Image coming soon" outside an image slot`).toBe(slots);
     }
-    // Waiting for John's photos (Chris, 2026-12-16). Remove a line here when its photo is added.
-    expect(pending.sort()).toEqual([
-      "about/index.html: Photo of John Osborn",
-    ].sort());
+    // No slot is waiting (John's portrait arrived 2026-12-24). List a new waiting slot here as "<file>: <label>".
+    expect(pending.sort()).toEqual([]);
+    expect(await exists(join(CLIENT_DIR, "about", "john-osborn-720.webp")), "John's portrait").toBe(true);
   });
 
   it.runIf(PROJECTS.length === 0 && EXHIBITION.length === 0)("publishes no portfolio while there are no projects or gallery collections", async () => {
