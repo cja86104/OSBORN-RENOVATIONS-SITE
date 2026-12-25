@@ -33,6 +33,8 @@ Phase 1 (Foundation and quality gates) was accepted by Chris on 11 December 2026
 
 **Portrait, homepage kitchen and blueprint color (24 December 2026):** John's portrait is on About (`public/about/john-osborn-720.webp`, his living room replaced by a plain gray backdrop); no image slot is waiting. The homepage kitchen exhibit is now photo G06 (REL-2026-141). The two drawings in the home page's "What can we build for you?" section are blueprint sheets, using `--blueprint-paper` and `--blueprint-line`, which only `ServiceExplorer.module.css` may use (unit test).
 
+**Promise color and Area line (24 December 2026):** John's promise at the foot of the home page is new-lumber yellow (`--new-lumber`, for that quote only, on graphite; unit test). The contact block's Area line (Home and About) reads "Carlisle, PA and surrounding areas" (`SERVICE_AREA_LABEL`); the verified 30-mile fact and the structured data are unchanged. Chris confirmed the 3D house stays as it is.
+
 ## Hard rules (non-negotiable)
 
 - **Never guess.** This is a live client build, not a playground. When asked to check something, look at the actual files and report only what they show. If a detail, client fact, contract or asset is missing, stop that piece of work and ask.

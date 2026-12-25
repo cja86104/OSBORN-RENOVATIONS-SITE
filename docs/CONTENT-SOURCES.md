@@ -23,7 +23,7 @@ Every fact on the public site is recorded here with its source. The site shows a
 | Web email | john@johnosbornrenovations.com | Q 2.3, 9.8, P, E | Shown on the site (`email.verified`); estimate requests are emailed here from Phase 6. |
 | Location shown | Carlisle, PA (city and state only) | Q 2.4 | Mailing address supplied (Q 2.5) but private: not published, not stored here. |
 | Hours | 8 a.m.–5 p.m., Monday to Sunday | Q 2.6, P | |
-| Service area | Within 30 miles of Carlisle | Q 2.9 | |
+| Service area | Within 30 miles of Carlisle | Q 2.9 | The Area line in the contact block reads "Carlisle, PA and surrounding areas" (Chris, 24 December 2026) |
 | Not served | Downtown Harrisburg (Harrisburg otherwise served) | Q 2.10, P | Not stated on pages; for the Phase 6 estimate form. |
 | Clients | Homes and commercial | Q 2.11 | |
 | Response promise | We'll get back to you within 2 days. | Q 2.8, 7.6, P | |

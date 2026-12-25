@@ -1,5 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const APP_DIR = join(import.meta.dirname, "..", "..", "app");
@@ -147,7 +147,7 @@ describe("design tokens", () => {
       [...tokens.matchAll(/--color-([a-z-]+):\s*(#[0-9a-f]{6})\s*;/gi)].map((m) => [m[1] ?? "", (m[2] ?? "").toLowerCase()]),
     );
     expect(defined).toEqual(PALETTE);
-    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size + TRADES.length + BLUEPRINT.length);
+    expect(tokens.match(HEX_COLOUR)?.length).toBe(PALETTE.size + TRADES.length + BLUEPRINT.length + 1);
   });
 
   it("defines the four trade colours of the 3D house, each clear against every part of granite", async () => {
@@ -174,6 +174,19 @@ describe("design tokens", () => {
       if (file === join(STYLES_DIR, "tokens.css") || file.endsWith("ServiceExplorer.module.css")) continue;
       expect((await readFile(file, "utf8")).includes("--blueprint-"), relative(APP_DIR, file)).toBe(false);
     }
+  });
+
+  it("defines new lumber, readable on every part of graphite and used only for the home page's promise", async () => {
+    const hex = /--new-lumber:\s*(#[0-9a-f]{6})\s*;/i.exec(await readStyles("tokens.css"))?.[1];
+    if (hex === undefined) throw new Error("--new-lumber missing");
+    for (const background of await worstCaseBackgrounds(materialDeclarations(await readStyles("materials.css"), "graphite"))) {
+      expect(contrast(hexToRgb(hex), background)).toBeGreaterThanOrEqual(4.5);
+    }
+    const users: string[] = [];
+    for (const file of await cssFilesUnder(APP_DIR)) {
+      if ((await readFile(file, "utf8")).includes("var(--new-lumber)")) users.push(basename(file));
+    }
+    expect(users).toEqual(["home.module.css"]);
   });
 
   it("keeps raw hex colours out of every stylesheet except tokens.css", async () => {

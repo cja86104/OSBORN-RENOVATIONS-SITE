@@ -21,6 +21,10 @@
   --blueprint-paper: #1d4e89;
   --blueprint-line: #eaf2fb;
 
+  /* New lumber (Chris, 2026-12-24): the yellow of fresh framing wood, for John's promise at the foot
+     of the home page only. It needs a graphite surface; it is unreadable on paper or concrete. */
+  --new-lumber: #efc470;
+
   /* Type */
   --font-display: "Antonio", "Arial Narrow", sans-serif;
   --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", system-ui, sans-serif;

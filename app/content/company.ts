@@ -59,5 +59,8 @@ export const COMPANY: CompanyFacts = {
 /** The service area as it reads mid-sentence: "within 30 miles of Carlisle". */
 export const SERVICE_AREA_IN_SENTENCE = inSentence(COMPANY.serviceArea);
 
+/** The Area line beside the hours (Chris, 2026-12-24); the verified radius remains unchanged. */
+export const SERVICE_AREA_LABEL = `${COMPANY.locality}, ${COMPANY.region} and surrounding areas`;
+
 /** Editorial service-area wording approved by Chris; the verified radius remains unchanged. */
 export const PUBLIC_SERVICE_AREA = `${COMPANY.locality}, ${COMPANY.region}, and the surrounding areas`;

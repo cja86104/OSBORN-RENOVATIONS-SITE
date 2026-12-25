@@ -1,4 +1,4 @@
-import type { CompanyFacts } from "../../content/company.ts";
+import { SERVICE_AREA_LABEL, type CompanyFacts } from "../../content/company.ts";
 import styles from "./ContactBlock.module.css";
 
 /** How to reach John: phone (call or text), email once confirmed, reply promise, hours and area. */
@@ -22,7 +22,7 @@ export function ContactBlock({ company }: { company: CompanyFacts }) {
         </div>
         <div>
           <dt>Area</dt>
-          <dd>{company.serviceArea}</dd>
+          <dd>{SERVICE_AREA_LABEL}</dd>
         </div>
         <div>
           <dt>Work</dt>

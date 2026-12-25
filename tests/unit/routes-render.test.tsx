@@ -126,7 +126,8 @@ describe("home route", () => {
     }
     expect(html).toContain(escapeHtml(COMPANY.responsePromise));
     expect(html).toContain(COMPANY.hours.display);
-    expect(html).toContain(COMPANY.serviceArea);
+    expect(html).toContain("Carlisle, PA and surrounding areas");
+    expect(html).not.toContain(COMPANY.serviceArea);
   });
 
   it("titles the page with the company name and names its public address", () => {
