@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-target);
-  color: var(--on-surface);
+  color: var(--new-lumber);
   text-decoration: none;
 }
 

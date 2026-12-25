@@ -21,8 +21,9 @@
   --blueprint-paper: #1d4e89;
   --blueprint-line: #eaf2fb;
 
-  /* New lumber (Chris, 2026-12-24): the yellow of fresh framing wood, for John's promise at the foot
-     of the home page only. It needs a graphite surface; it is unreadable on paper or concrete. */
+  /* New lumber (Chris, 2026-12-24): the yellow of fresh framing wood: the home page headline, John's
+     promise, the borders of the Anatomy chapters' service links, and the header, menu and footer page
+     links. For granite and graphite only; it is unreadable on paper or concrete. */
   --new-lumber: #efc470;
 
   /* Type */

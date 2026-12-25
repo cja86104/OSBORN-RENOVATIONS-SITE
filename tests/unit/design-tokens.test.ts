@@ -176,17 +176,19 @@ describe("design tokens", () => {
     }
   });
 
-  it("defines new lumber, readable on every part of graphite and used only for the home page's promise", async () => {
+  it("defines new lumber, readable on every part of granite and graphite and used only where approved", async () => {
     const hex = /--new-lumber:\s*(#[0-9a-f]{6})\s*;/i.exec(await readStyles("tokens.css"))?.[1];
     if (hex === undefined) throw new Error("--new-lumber missing");
-    for (const background of await worstCaseBackgrounds(materialDeclarations(await readStyles("materials.css"), "graphite"))) {
-      expect(contrast(hexToRgb(hex), background)).toBeGreaterThanOrEqual(4.5);
+    for (const material of ["granite", "graphite"]) {
+      for (const background of await worstCaseBackgrounds(materialDeclarations(await readStyles("materials.css"), material))) {
+        expect(contrast(hexToRgb(hex), background), material).toBeGreaterThanOrEqual(4.5);
+      }
     }
     const users: string[] = [];
     for (const file of await cssFilesUnder(APP_DIR)) {
       if ((await readFile(file, "utf8")).includes("var(--new-lumber)")) users.push(basename(file));
     }
-    expect(users).toEqual(["home.module.css"]);
+    expect(users.sort()).toEqual(["AnatomySection.module.css", "NavItemLink.module.css", "home.module.css"]);
   });
 
   it("keeps raw hex colours out of every stylesheet except tokens.css", async () => {

@@ -615,6 +615,7 @@ Do not fill gaps with fabricated Osborn company facts. A missing fact blocks the
 | 2026-12-24 | v1.0.38 Portrait, homepage kitchen, blueprint color | At Chris's request: John's portrait on About with a plain gray backdrop in place of his living room; the homepage kitchen exhibit replaced with photo G06; the two drawings in the home page's service explorer shown as blue blueprint sheets with pale lines (two new tokens, limited to those drawings). No package, route or wording change beyond the photo captions. |
 | 2026-12-24 | v1.0.39 Promise color and Area line | At Chris's request: John's promise at the foot of the home page in new-lumber yellow (one token, that quote only), and the contact block's Area line as "Carlisle, PA and surrounding areas". The verified service radius, structured data and 3D house are unchanged. |
 | 2026-12-24 | v1.0.40 Sawdust behind the Anatomy chapters | At Chris's request, from his Canva picture: a sawdust layer behind each of the seven homepage chapters, each clipped to its own chapter. Two lazy decorative pictures (180 KiB cap together, separate from the unchanged first-visit budgets). No wording, model, stage or route change. |
+| 2026-12-24 | v1.0.41 New-lumber color extended | At Chris's request: the home page headline, the borders of the Anatomy chapters' service links, and the page links in the header, phone menu and footer use the new-lumber color of John's promise. Color only; no wording, layout or route change. |
 
 **End of canonical blueprint. No implementation beyond the authorized phase.**
 
